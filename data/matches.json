@@ -1,85 +1,27 @@
 [
  {
-  "url": "https://www.jobs.ac.uk/job/DTV244",
-  "title": "Associate Lecturer",
-  "employer": "University of York",
-  "salary": "£38,448 to £46,970 per year.",
-  "grade": "起薪 £38,448（按薪资推断）",
-  "closes": "4th January 2027",
+  "url": "https://www.jobs.ac.uk/job/DTI962",
+  "title": "Lecturer in Biochemistry",
+  "employer": "Aston University",
+  "salary": "£39,560 to £57,666 per annum.",
+  "grade": "Grade 8/9",
+  "closes": "4th December 2026",
   "match": "possible",
-  "score": 5,
+  "score": 6,
   "reasons": [
-   "职位描述涉及：biochem",
-   "含实验/实践教学"
+   "标题学科：biochem",
+   "院系：Biosciences is driven by an ambitious research and",
+   "描述涉及：biochem, biophys"
   ],
-  "flags": [],
+  "flags": [
+   "科研要求较高：research funding, world-leading research"
+  ],
   "role": "research",
-  "source": "jobs.ac.uk 搜索: teaching associate biochemistry",
+  "source": "jobs.ac.uk 搜索: lecturer biochemistry",
   "sources": [
-   "jobs.ac.uk 搜索: teaching associate biochemistry"
+   "jobs.ac.uk 搜索: lecturer biochemistry"
   ],
   "first_seen": "2026-12-04",
-  "first_seen_at": "2026-12-04 03:02 UTC"
- },
- {
-  "url": "https://jobs.royalholloway.ac.uk/rss/click.aspx?ref=1126-385",
-  "title": "Teaching Fellow in Playwriting and Screenwriting",
-  "employer": "Royal Holloway",
-  "salary": "",
-  "grade": "未注明级别/薪资，请人工核对",
-  "closes": "",
-  "match": "possible",
-  "score": 5,
-  "reasons": [
-   "对应届博士友好：early-career"
-  ],
-  "flags": [],
-  "role": "teaching",
-  "source": "Royal Holloway 官网 RSS",
-  "sources": [
-   "Royal Holloway 官网 RSS"
-  ],
-  "first_seen": "2026-12-04",
-  "first_seen_at": "2026-12-04 03:02 UTC"
- },
- {
-  "url": "https://www.jobs.ac.uk/job/DTU140",
-  "title": "Teaching Fellow in Physical Geography",
-  "employer": "Keele University",
-  "salary": "£38,448",
-  "grade": "起薪 £38,448（按薪资推断）",
-  "closes": "14th December 2026",
-  "match": "possible",
-  "score": 4,
-  "reasons": [],
-  "flags": [],
-  "role": "teaching",
-  "source": "jobs.ac.uk 搜索: teaching fellow life sciences",
-  "sources": [
-   "jobs.ac.uk 搜索: teaching fellow life sciences"
-  ],
-  "first_seen": "2026-12-04",
-  "first_seen_at": "2026-12-04 03:02 UTC"
- },
- {
-  "url": "https://jobs.leeds.ac.uk/rss/click.aspx?ref=ESLSS1144",
-  "title": "Lecturer in Disability Studies (Teaching & Research)",
-  "employer": "University of Leeds",
-  "salary": "£51,753 - £59,966 p",
-  "grade": "Grade 8",
-  "closes": "",
-  "match": "possible",
-  "score": 4,
-  "reasons": [
-   "含实验/实践教学"
-  ],
-  "flags": [],
-  "role": "teaching",
-  "source": "Leeds 官网 RSS",
-  "sources": [
-   "Leeds 官网 RSS"
-  ],
-  "first_seen": "2026-12-04",
-  "first_seen_at": "2026-12-04 03:02 UTC"
+  "first_seen_at": "2026-12-04 04:56 UTC"
  }
 ]

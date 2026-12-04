@@ -40,7 +40,7 @@
   "last_error": ""
  },
  "jobs.ac.uk 搜索: education and scholarship biosciences": {
-  "fails": 2,
+  "fails": 3,
   "last_count": 0,
   "last_error": "返回 0 条",
   "warned_on": "2026-12-04"
@@ -51,7 +51,7 @@
   "last_error": ""
  },
  "LinkedIn 职位提醒邮件": {
-  "fails": 2,
+  "fails": 3,
   "last_count": 0,
   "last_error": "未配置 IMAP_USER/IMAP_PASS（或 SMTP_USER/SMTP_PASS）",
   "warned_on": "2026-12-04"
@@ -182,9 +182,9 @@
   "last_error": ""
  },
  "QUB 官网": {
-  "fails": 0,
+  "fails": 1,
   "last_count": 114,
-  "last_error": ""
+  "last_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.qub.ac.uk/jobs/\", waiting until \"networkidle\"\n"
  },
  "St Andrews 官网": {
   "fails": 0,
@@ -192,7 +192,7 @@
   "last_error": ""
  },
  "Dundee 官网": {
-  "fails": 2,
+  "fails": 3,
   "last_count": 0,
   "last_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.dundee.ac.uk/jobs\", waiting until \"networkidle\"\n",
   "warned_on": "2026-12-04"
@@ -228,8 +228,9 @@
   "last_error": ""
  },
  "jobs.ac.uk 搜索: departmental lecturer": {
-  "fails": 1,
+  "fails": 2,
   "last_count": 0,
-  "last_error": "返回 0 条"
+  "last_error": "返回 0 条",
+  "warned_on": "2026-12-04"
  }
 }
