@@ -50,25 +50,25 @@ sources:
   - {name: "Exeter 官网", type: page, render: true, url: "https://jobs.exeter.ac.uk/", employer: "University of Exeter", link_pattern: 'jobs\.exeter\.ac\.uk/\d+/'}
   - {name: "Cardiff 官网", type: page, render: true, url: "https://jobs.cardiff.ac.uk/", employer: "Cardiff University", link_pattern: 'jobs\.cardiff\.ac\.uk/\d+/'}
 
-  # ---- 大学官网：上次只抓到网站导航，这次换成真正的招聘系统地址（待第二次运行确认）----
+  # ---- 大学官网：招聘系统（2026-12-04 第二次运行确认可用）----
   - {name: "Birmingham 官网（Oracle 招聘系统）", type: oracle, host: "edzz.fa.em3.oraclecloud.com", site: "CX_6001", employer: "University of Birmingham"}
-  - {name: "Durham 官网（Oracle 招聘系统）", type: oracle, host: "ehjb.fa.em2.oraclecloud.com", site: "DurhamUniversity", employer: "Durham University"}
   - {name: "Edinburgh 官网（Oracle 招聘系统）", type: oracle, host: "elxw.fa.em3.oraclecloud.com", site: "CX_1001", employer: "University of Edinburgh"}
-  - {name: "Sheffield 官网（学术岗列表）", type: page, render: true, url: "https://jobsite.sheffield.ac.uk/go/Academic%2C-Research-and-Teaching-Careers/9366655/", employer: "University of Sheffield", link_pattern: '/job/[^/]+/\d+/?'}
-  - {name: "Newcastle 官网（学术岗列表）", type: page, render: true, url: "https://jobs.ncl.ac.uk/go/AcademicClinical-Academic-Careers/3963801/", employer: "Newcastle University", link_pattern: '/job/[^/]+/\d+/?'}
-  - {name: "York 官网（当前职位列表）", type: page, render: true, url: "https://jobs.york.ac.uk/wd_portal.list?p_web_site_id=3885&p_function=map&p_title=Current%20jobs", employer: "University of York"}
-  - {name: "Nottingham 官网（职位列表）", type: page, render: true, url: "https://jobs.nottingham.ac.uk/vacancies.aspx", employer: "University of Nottingham"}
-  - {name: "Glasgow 官网（招聘系统）", type: page, render: true, url: "https://jobs.gla.ac.uk/", employer: "University of Glasgow"}
-  - {name: "Oxford 官网（招聘系统）", type: page, render: true, url: "https://jobs.ox.ac.uk/", employer: "University of Oxford"}
-  - {name: "Warwick 官网（职位列表）", type: page, render: true, url: "https://warwick.ac.uk/vacancies", employer: "University of Warwick"}
-  - {name: "St Andrews 官网", type: page, render: true, url: "https://www.st-andrews.ac.uk/jobs/", employer: "University of St Andrews"}
-  - {name: "QUB 官网", type: page, render: true, url: "https://www.qub.ac.uk/jobs/", employer: "Queen's University Belfast"}
-  - {name: "Dundee 官网", type: page, render: true, url: "https://www.dundee.ac.uk/jobs", employer: "University of Dundee"}
+  - {name: "Durham 官网（Oracle 招聘系统）", type: oracle, host: "ehjb.fa.em2.oraclecloud.com", site: "DurhamUniversity", employer: "Durham University"}
+  - {name: "Glasgow 官网（招聘系统）", type: page, render: true, url: "https://jobs.gla.ac.uk/", employer: "University of Glasgow", link_pattern: 'jobs\.gla\.ac\.uk/job/.+-\d{5,}'}
+  - {name: "Newcastle 官网（学术岗列表）", type: page, render: true, url: "https://jobs.ncl.ac.uk/go/AcademicClinical-Academic-Careers/3963801/", employer: "Newcastle University", link_pattern: '/job/[^/]+/\d+'}
+  - {name: "York 官网（当前职位列表）", type: page, render: true, url: "https://jobs.york.ac.uk/wd_portal.list?p_web_site_id=3885&p_function=map&p_title=Current%20jobs", employer: "University of York", link_pattern: '/vacancy/.+-\d+\.html'}
 
-  # ---- 暂时没找到可抓取的地址（这些学校仍会通过 jobs.ac.uk 覆盖）----
-  - {name: "Imperial 官网", type: page, render: true, url: "https://www.imperial.ac.uk/jobs/search-jobs/", employer: "Imperial College London", enabled: false}
-  - {name: "KCL 官网", type: page, render: true, url: "https://www.kcl.ac.uk/jobs", employer: "King's College London", enabled: false}
-  - {name: "Liverpool 官网", type: page, render: true, url: "https://www.liverpool.ac.uk/working-at-liverpool/vacancies/", employer: "University of Liverpool", enabled: false}
+  # ---- 大学官网：第三次调整（待下次运行确认）----
+  - {name: "Sheffield 官网（学术岗列表）", type: page, render: true, url: "https://jobsite.sheffield.ac.uk/go/Academic%2C-Research-and-Teaching-Careers/9366655/", employer: "University of Sheffield", link_pattern: '/job/[^/]+/\d+'}
+  - {name: "Nottingham 官网 RSS", type: rss, url: "https://jobs.nottingham.ac.uk/RSS/rss.aspx", employer: "University of Nottingham"}
+  - {name: "Nottingham 官网（分类列表）", type: page, render: true, url: "https://jobs.nottingham.ac.uk/vacancies.aspx", employer: "University of Nottingham", follow_pattern: 'vacancies\.aspx\?cat=\d+', link_pattern: 'vacanc(y|ies)\.aspx\?ref='}
+  - {name: "St Andrews 官网", type: page, render: true, url: "https://www.vacancies.st-andrews.ac.uk/", employer: "University of St Andrews", link_pattern: 'Vacancy/.*enc='}
+
+  # ---- 暂时停用：没找到可抓取的地址（这些学校的职位基本都会同步到 jobs.ac.uk）----
+  - {name: "Oxford 官网", type: page, render: true, url: "https://jobs.ox.ac.uk/", employer: "University of Oxford", enabled: false}
+  - {name: "Warwick 官网", type: page, render: true, url: "https://warwick.ac.uk/vacancies", employer: "University of Warwick", enabled: false}
+  - {name: "QUB 官网", type: page, render: true, url: "https://www.qub.ac.uk/jobs/", employer: "Queen's University Belfast", enabled: false}
+  - {name: "Dundee 官网", type: page, render: true, url: "https://www.dundee.ac.uk/jobs", employer: "University of Dundee", enabled: false}
   # 想加其他学校：照上面格式加一行（能找到 RSS 的优先用 type: rss）
 
 # ---------- 2. 职位名称（标题必须包含其一）----------
