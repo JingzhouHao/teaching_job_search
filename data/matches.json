@@ -23,7 +23,8 @@
   "deadline_msg": "⛔ 今天（英国时间）截止，通常当天 23:59 甚至更早关闭，很可能来不及",
   "source": "jobs.ac.uk 搜索: lecturer biochemistry",
   "sources": [
-   "jobs.ac.uk 搜索: lecturer biochemistry"
+   "jobs.ac.uk 搜索: lecturer biochemistry",
+   "Aston University 官网（自动发现）"
   ],
   "first_seen": "2026-12-04",
   "first_seen_at": "2026-12-04 07:11 UTC"

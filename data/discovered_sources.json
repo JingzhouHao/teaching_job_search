@@ -118,5 +118,110 @@
   ],
   "partial": [],
   "checked": "2026-12-04T22:02:55.240343+00:00"
+ },
+ "Aberystwyth University": {
+  "type": "page",
+  "url": "https://jobs.aber.ac.uk/en/vacancy/translator-simultaneous-written-translation-622073.html",
+  "render": false,
+  "count": 5,
+  "checked": "2026-12-04T22:27:45.339066+00:00",
+  "sig": "[[], [\"aber.ac.uk\"]]"
+ },
+ "Aston University": {
+  "type": "rss",
+  "url": "https://jobs.aston.ac.uk/RSS/rss.aspx",
+  "count": 20,
+  "checked": "2026-12-04T22:27:45.339066+00:00",
+  "sig": "[[], [\"aston.ac.uk\"]]"
+ },
+ "Bangor University": {
+  "type": null,
+  "tried": [
+   "https://jobs.bangor.ac.uk/RSS/rss.aspx",
+   "https://vacancies.bangor.ac.uk/RSS/rss.aspx",
+   "https://www.bangor.ac.uk/jobs/RSS/rss.aspx",
+   "https://hr-jobs.bangor.ac.uk/RSS/rss.aspx",
+   "https://recruitment.bangor.ac.uk/RSS/rss.aspx",
+   "https://jobs.bangor.ac.uk/",
+   "https://www.bangor.ac.uk/jobs",
+   "https://www.bangor.ac.uk/jobs/vacancies",
+   "https://www.bangor.ac.uk/vacancies",
+   "https://vacancies.bangor.ac.uk/",
+   "https://www.bangor.ac.uk/about/jobs",
+   "https://www.bangor.ac.uk/work-with-us",
+   "https://hr-jobs.bangor.ac.uk/",
+   "https://jobs.bangor.ac.uk/ApplicantGuide.pdf",
+   "https://jobs.bangor.ac.uk/searchagent.php.en?ID=QLYFK026203F3VBQB7V68LOTX&LG=UK&mask=stdext&backpage=1",
+   "https://jobs.bangor.ac.uk/index.php.cy",
+   "https://jobs.bangor.ac.uk/index.php.en",
+   "https://jobs.bangor.ac.uk/internal/index.php.en",
+   "https://jobs.bangor.ac.uk/FAQ.pdf",
+   "https://jobs.bangor.ac.uk/login.php.en"
+  ],
+  "partial": [
+   {
+    "type": "page",
+    "url": "https://jobs.bangor.ac.uk/",
+    "render": true,
+    "count": 1
+   },
+   {
+    "type": "page",
+    "url": "https://jobs.bangor.ac.uk/searchagent.php.en?ID=QLYFK026203F3VBQB7V68LOTX&LG=UK&mask=stdext&backpage=1",
+    "render": false,
+    "count": 1
+   },
+   {
+    "type": "page",
+    "url": "https://jobs.bangor.ac.uk/index.php.cy",
+    "render": true,
+    "count": 1
+   },
+   {
+    "type": "page",
+    "url": "https://jobs.bangor.ac.uk/index.php.en",
+    "render": true,
+    "count": 1
+   }
+  ],
+  "checked": "2026-12-04T22:27:45.339066+00:00",
+  "sig": "[[], [\"bangor.ac.uk\"]]"
+ },
+ "Birkbeck, University of London": {
+  "type": "page",
+  "url": "https://www.bbk.ac.uk/jobs",
+  "render": true,
+  "count": 6,
+  "checked": "2026-12-04T22:27:45.339066+00:00",
+  "sig": "[[], [\"bbk.ac.uk\"]]"
+ },
+ "Brunel University of London": {
+  "type": null,
+  "tried": [
+   "https://jobs.brunel.ac.uk/RSS/rss.aspx",
+   "https://vacancies.brunel.ac.uk/RSS/rss.aspx",
+   "https://www.brunel.ac.uk/jobs/RSS/rss.aspx",
+   "https://hr-jobs.brunel.ac.uk/RSS/rss.aspx",
+   "https://recruitment.brunel.ac.uk/RSS/rss.aspx",
+   "https://jobs.brunel.ac.uk/",
+   "https://www.brunel.ac.uk/jobs",
+   "https://www.brunel.ac.uk/jobs/vacancies",
+   "https://www.brunel.ac.uk/vacancies",
+   "https://vacancies.brunel.ac.uk/",
+   "https://www.brunel.ac.uk/about/jobs",
+   "https://www.brunel.ac.uk/work-with-us",
+   "https://hr-jobs.brunel.ac.uk/"
+  ],
+  "partial": [],
+  "checked": "2026-12-04T22:27:45.339066+00:00",
+  "sig": "[[], [\"brunel.ac.uk\"]]"
+ },
+ "Heriot-Watt University": {
+  "type": "oracle",
+  "host": "enzj.fa.em3.oraclecloud.com",
+  "site": "CX",
+  "count": 19,
+  "checked": "2026-12-04T22:27:45.339066+00:00",
+  "sig": "[[], [\"hw.ac.uk\"]]"
  }
 }
