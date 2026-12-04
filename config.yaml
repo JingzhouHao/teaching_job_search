@@ -23,6 +23,13 @@ sources:
   - {name: "jobs.ac.uk 搜索: teaching associate biochemistry", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=teaching+associate+biochemistry&sortOrder=1&pageSize=100"}
   - {name: "jobs.ac.uk 搜索: education and scholarship biosciences", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=education+and+scholarship+biosciences&sortOrder=1&pageSize=100"}
   - {name: "jobs.ac.uk 搜索: teaching and scholarship biochemistry", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=teaching+and+scholarship+biochemistry&sortOrder=1&pageSize=100"}
+  - {name: "jobs.ac.uk 搜索: lecturer biochemistry", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=lecturer+biochemistry&sortOrder=1&pageSize=100"}
+  - {name: "jobs.ac.uk 搜索: lecturer biophysics", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=lecturer+biophysics&sortOrder=1&pageSize=100"}
+  - {name: "jobs.ac.uk 搜索: lecturer molecular biology", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=lecturer+molecular+biology&sortOrder=1&pageSize=100"}
+  - {name: "jobs.ac.uk 搜索: lecturer biosciences", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=lecturer+biosciences&sortOrder=1&pageSize=100"}
+  - {name: "jobs.ac.uk 搜索: lecturer structural biology", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=lecturer+structural+biology&sortOrder=1&pageSize=100"}
+  - {name: "jobs.ac.uk 搜索: assistant professor biochemistry", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=assistant+professor+biochemistry&sortOrder=1&pageSize=100"}
+  - {name: "jobs.ac.uk 搜索: departmental lecturer", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=departmental+lecturer+biochemistry&sortOrder=1&pageSize=100"}
 
   # ---- LinkedIn（通过你邮箱里的 LinkedIn 职位提醒邮件）----
   - {name: "LinkedIn 职位提醒邮件", type: email_alerts, senders: ["linkedin.com"], days_back: 3, folder: "INBOX", enabled: true}
@@ -61,6 +68,7 @@ sources:
   # 想加其他学校：照上面格式加一行（能找到 RSS 的优先用 type: rss）
 
 # ---------- 2. 职位名称（标题必须包含其一）----------
+# 目标：博士毕业后第一份以教学为主的大学职位
 title_keywords:
   - "teaching fellow"
   - "teaching associate"
@@ -71,15 +79,36 @@ title_keywords:
   - "education & scholarship"
   - "teaching-focused"
   - "teaching focused"
-  - "lecturer (teaching"
-  - "learning and teaching fellow"
+  - "teaching track"
+  - "(teaching"                  # 如 Assistant Professor (Teaching)
   - "lecturer (education"
   - "(education and"
   - "education-focused"
   - "education focused"
+  - "learning and teaching fellow"
 
-# 标题含以下任意词则排除
+# 教学+科研的 Lecturer / Assistant Professor 岗：能积累教学经验，通知中单独标注
+# 只收标题写了对口/生命科学学科、或只写 "Lecturer" 没写学科的（避免收到法律、历史等）
+include_lecturer_roles: true
+lecturer_title_keywords:
+  - "lecturer"
+  - "assistant professor"
+
+# 标题含以下任意词则排除（资深岗位、非教学岗位、学生岗位）
+# 另外：标题含 professor 但不是 assistant professor 的一律排除（代码里处理）
 title_exclude:
+  - "senior"
+  - "principal"
+  - "reader"
+  - "head of"
+  - "director"
+  - "lead"
+  - "manager"
+  - "coordinator"
+  - "technician"
+  - "research fellow"
+  - "research associate"
+  - "postdoc"
   - "graduate teaching"
   - "phd"
   - "studentship"
@@ -87,31 +116,153 @@ title_exclude:
   - "a-level"
   - "a level"
   - "school teacher"
-  - "professor"            # 想看 Associate Professor (Teaching) 就删掉这一行
-  - "research fellow"
 
-# ---------- 3. 学科 ----------
-# 标题命中 = 强匹配；仅在正文命中 = 可能匹配
-subject_keywords:
-  - "biochem"
-  - "biophys"
-  - "molecular bio"
-  - "molecular bioscience"
-  - "molecular and cell"
-  - "molecular & cell"
-  - "cell biology"
-  - "structural biology"
-  - "bioscience"
-  - "biological science"
-  - "life science"
-  - "biomedical science"
-  - "protein"
-  - "biology"
+# ---------- 3. 与你背景的匹配度打分 ----------
+# 依据：生物物理博士（单分子、NMR、蛋白质生化），2 年本科/研究生课程 TA，2027 年 5 月毕业
+# 规则改动后把 filter_version 加 1，下次运行会按新规则重新筛选全部在招职位
+filter_version: 3
+profile:
+  threshold_strong: 7          # ≥7 分：高度匹配
+  threshold_keep: 4            # 4–6 分：可以考虑；<4 分不通知
+  threshold_keep_email: 2      # LinkedIn 邮件只有标题，门槛放低
+
+  # 对口方向：标题命中 +5；仅在描述中出现，每个 +1（最多 +4）
+  core_keywords:
+    - "biochem"
+    - "biophys"
+    - "molecular bio"
+    - "molecular and cell"
+    - "molecular & cell"
+    - "cell and molecular"
+    - "molecular science"
+    - "structural biology"
+    - "protein"
+    - "enzym"
+    - "biomolecul"
+    - "biological chemistry"
+    - "chemical biology"
+    - "physical chemistry"
+    - "molecular genetics"
+    - "nucleic acid"
+    - "spectroscop"
+    - "macromolecul"
+
+  # 综合方向（标题命中 +2）
+  generic_keywords:
+    - "bioscience"
+    - "biological science"
+    - "life science"
+    - "biology"
+    - "biomedical science"
+
+  # 实验教学（描述命中 +1）
+  lab_keywords:
+    - "laboratory teaching"
+    - "laboratory classes"
+    - "practical classes"
+    - "practicals"
+    - "lab-based"
+    - "laboratory-based"
+    - "research project"
+    - "project supervision"
+
+  # 对应届博士友好（描述命中 +2）
+  early_career_phrases:
+    - "near completion"
+    - "nearing completion"
+    - "close to completion"
+    - "about to complete"
+    - "submitted their phd"
+    - "awaiting"
+    - "early career"
+    - "early-career"
+    - "recently completed"
+    - "or be close to"
+    - "appointed at grade 6"
+
+  # 教学+科研岗：科研要求过高（每个 -2，最多 -4，并提示）
+  research_heavy_phrases:
+    - "independent research programme"
+    - "independent research program"
+    - "independent research group"
+    - "establish a research group"
+    - "establish your own research"
+    - "research funding"
+    - "grant income"
+    - "external funding"
+    - "postdoctoral experience"
+    - "post-doctoral experience"
+    - "international reputation"
+    - "high-impact publications"
+    - "world-leading research"
+
+  # 教学+科研岗：明显侧重教学（+1）
+  teaching_emphasis_phrases:
+    - "primarily teaching"
+    - "focus on teaching"
+    - "teaching-led"
+    - "majority of your time"
+    - "education and student experience"
+    - "pedagogic research"
+    - "scholarship of teaching"
+
+  # 标题偏离你的方向（每个 -4）
+  off_field_title:
+    - "ecology"
+    - "zoology"
+    - "plant"
+    - "marine"
+    - "evolution"
+    - "conservation"
+    - "environmental"
+    - "anatomy"
+    - "physiology"
+    - "pharmacology"
+    - "pharmacy"
+    - "neuroscience"
+    - "psychology"
+    - "sport"
+    - "exercise"
+    - "nursing"
+    - "midwifery"
+    - "forensic"
+    - "veterinary"
+    - "animal"
+    - "agricultur"
+    - "food"
+    - "nutrition"
+    - "clinical"
+    - "medical education"
+    - "dentistry"
+    - "immunology"
+    - "microbiology"
+    - "parasitology"
+    - "infection"
+
+  # 要求资深教学经验（描述命中每个 -2，最多 -6，并在通知里提示）
+  senior_requirement_phrases:
+    - "substantial teaching experience"
+    - "substantial experience of teaching"
+    - "substantial experience in teaching"
+    - "significant teaching experience"
+    - "significant experience of teaching"
+    - "extensive teaching experience"
+    - "extensive experience of teaching"
+    - "proven track record"
+    - "established track record"
+    - "sustained record"
+    - "senior fellowship"
+    - "sfhea"
+    - "module leadership"
+    - "programme leadership"
 
 # ---------- 4. 级别 ----------
 grade_min: 6
 grade_max: 8
 # 广告里没写 Grade 时，按起薪判断（GBP/年；大致覆盖 2025-26 年 Grade 6 起点到 Grade 8 顶点）
+# 个别学校级别整体高一档（Cambridge 的 Grade 7–9 约等于他校 6–8）
+grade_max_by_employer:
+  "University of Cambridge": 9
 salary_fallback_min: 31000
 salary_fallback_max: 62000
 
@@ -175,7 +326,7 @@ universities:
 # ---------- 6. 通知 ----------
 notify:
   github_issue: true          # 每天新职位开一个 Issue（GitHub 会发邮件给你）
-  github_mention: "JingzhouHao"          # 填你的 GitHub 用户名（不带@），确保收到邮件提醒
+  github_mention: "JingzhouHao"  # GitHub 用户名（不带@），确保收到邮件提醒
   email: true                 # 若配置了 SMTP secrets 则额外发邮件
   notify_when_empty: false    # 没有新职位时也发一条"无新职位"
   warn_after_failures: 2      # 某来源连续失败几次后提醒你（防止静默漏报）
