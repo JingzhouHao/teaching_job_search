@@ -40,7 +40,7 @@ sources:
   - {name: "Bath 官网 RSS", type: rss, url: "https://www.bath.ac.uk/jobs/rss/rss.aspx", employer: "University of Bath"}
   - {name: "Royal Holloway 官网 RSS", type: rss, url: "https://jobs.royalholloway.ac.uk/RSS/rss.aspx", employer: "Royal Holloway, University of London"}
   - {name: "Oxford 各学院联合招聘页（Conference of Colleges）", type: cards, url: "https://collegevacancies.site.ox.ac.uk/academic-vacancies", heading: "h3", employer: "University of Oxford", skip_grade_check: true, partial: true}
-  - {name: "Cambridge 各学院及附属机构招聘页", type: page, render: true, url: "https://www.jobs.cam.ac.uk/college/", employer: "University of Cambridge", link_pattern: 'jobs\.cam\.ac\.uk/job/\d+', skip_grade_check: true}
+  - {name: "Cambridge 各学院及附属机构招聘页", type: table, url: "https://www.jobs.cam.ac.uk/college/", employer: "University of Cambridge", skip_grade_check: true, partial: true}
   - {name: "Cambridge 生物科学学院 RSS", type: rss, url: "http://www.jobs.cam.ac.uk/job/?unit=u00199&format=rss", employer: "University of Cambridge"}
 
   # ---- 大学官网：列表页（已确认能抓到职位链接）----
