@@ -93,20 +93,81 @@ def dedup_key(title, employer):
 
 
 # ================================================================ filters
-def title_ok(title):
+def classify_title(title):
+    """返回 "teaching"（教学为主）/ "research"（教学+科研 Lecturer）/ None（不要）"""
     t = low(title)
     if not t or any(x in t for x in CFG["title_exclude"]):
-        return False
-    return any(k in t for k in CFG["title_keywords"])
+        return None
+    if "professor" in t and "assistant professor" not in t:      # 只要入门级 Assistant Professor
+        return None
+    if any(k in t for k in CFG["title_keywords"]):
+        return "teaching"
+    if CFG.get("include_lecturer_roles") and any(k in t for k in CFG["lecturer_title_keywords"]):
+        P = CFG["profile"]
+        has_subject = any(k in t for k in P["core_keywords"] + P["generic_keywords"])
+        bare = not re.search(r"\b(in|of)\b", t)                  # 只写 "Lecturer"，没写学科
+        if has_subject or bare:
+            return "research"
+    return None
 
 
-def subject_level(title, body):
-    kws = CFG["subject_keywords"]
-    if any(k in low(title) for k in kws):
-        return "strong"
-    if any(k in low(body) for k in kws):
-        return "possible"
-    return ""
+def title_ok(title):
+    return classify_title(title) is not None
+
+
+def _hits(text, words):
+    t = low(text)
+    return [w for w in words if w in t]
+
+
+def score_job(title, body, from_email=False, role="teaching"):
+    """按你的背景给职位打分，返回 (分数, 匹配理由, 需注意事项)"""
+    P = CFG["profile"]
+    score, reasons, flags = 0, [], []
+    core_t = _hits(title, P["core_keywords"])
+    gen_t = _hits(title, P["generic_keywords"])
+    off_t = _hits(title, P["off_field_title"])
+    if core_t:
+        score += 5
+        reasons.append("标题对口：" + ", ".join(core_t[:3]))
+    elif gen_t:
+        score += 2
+        reasons.append("标题为综合生命科学")
+    elif not off_t:
+        score += 2                                   # 标题只写 "Teaching Fellow"，看描述
+    if off_t:
+        score -= 4 * len(off_t)
+        flags.append("标题偏其他方向：" + ", ".join(off_t))
+    if not from_email:
+        core_b = [w for w in _hits(body, P["core_keywords"]) if w not in core_t]
+        if core_b:
+            score += min(len(core_b) + 1, 5)
+            reasons.append("职位描述涉及：" + ", ".join(core_b[:5]))
+        elif not core_t and _hits(body, P["generic_keywords"]):
+            score += 1
+        if _hits(body, P["lab_keywords"]):
+            score += 1
+            reasons.append("含实验/实践教学")
+        early = _hits(body, P["early_career_phrases"])
+        if early:
+            score += 2
+            reasons.append("对应届博士友好：" + early[0])
+        senior = _hits(body, P["senior_requirement_phrases"])
+        if senior:
+            score -= min(2 * len(senior), 6)
+            flags.append("可能要求较资深经验：" + ", ".join(senior[:3]))
+        if role == "teaching":
+            score += 1
+        if role == "research":
+            heavy = _hits(body, P["research_heavy_phrases"])
+            if heavy:
+                score -= min(2 * len(heavy), 4)
+                flags.append("科研要求较高：" + ", ".join(heavy[:3]))
+            teach = _hits(body, P["teaching_emphasis_phrases"])
+            if teach:
+                score += 1
+                reasons.append("侧重教学：" + teach[0])
+    return score, reasons, flags
 
 
 def find_employer(text, hint=""):
@@ -145,9 +206,10 @@ def first_salary(text):
     return int(m.group(1) + m.group(2)) if m else None
 
 
-def grade_check(salary_line, head):
+def grade_check(salary_line, head, employer=""):
     g = grades_in(salary_line) or grades_in(head)
     lo, hi = CFG["grade_min"], CFG["grade_max"]
+    hi = CFG.get("grade_max_by_employer", {}).get(employer, hi)   # 如 Cambridge 级别整体高一档
     if g:
         label = "Grade " + "/".join(map(str, sorted(g)))
         return any(lo <= x <= hi for x in g), label
@@ -185,8 +247,11 @@ def parse_detail(url, fallback_title, render=False):
     if not salary:
         m = re.search(r"£\s?\d[\d,]{3,}[^.]{0,80}", head)
         salary = norm(m.group(0)) if m else ""
+    closes = grab("Closes") or grab("Closing Date")
+    m = re.search(r"\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]{3,9}\.?,?\s+\d{4}|\d{1,2}/\d{1,2}/\d{2,4}|[A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4}", closes)
+    closes = m.group(0) if m else closes[:40]
     return {"title": title or fallback_title, "head": head, "body": text[:15000],
-            "salary": salary, "closes": grab("Closes") or grab("Closing Date")}
+            "salary": salary, "closes": closes}
 
 
 # ================================================================ sources
@@ -284,12 +349,18 @@ def render_md(new, warnings):
     if new:
         lines += [f"**{STAMP}** 发现 **{len(new)}** 个新职位：", ""]
         for j in new:
-            tag = "✅ 强匹配" if j["match"] == "strong" else "🔍 可能相关"
-            lines += [f"### [{j['title']}]({j['url']})",
+            tag = "✅ 高度匹配" if j["match"] == "strong" else "🔍 可以考虑"
+            lines += [f"### {tag}（{j.get('score', '')} 分）[{j['title']}]({j['url']})",
+                      f"- 类型：{'教学岗' if j.get('role') != 'research' else '教学+科研 Lecturer 岗'}",
                       f"- 大学：{j['employer'] or '（未识别）'}",
                       f"- 级别/薪资：{j['grade']}；{j['salary']}",
                       f"- 截止：{j['closes'] or '见原文'}",
-                      f"- 来源：{j['source']}　{tag}", ""]
+                      f"- 来源：{j['source']}"]
+            if j.get("reasons"):
+                lines.append("- 匹配理由：" + "；".join(j["reasons"]))
+            if j.get("flags"):
+                lines.append("- ⚠️ 注意：" + "；".join(j["flags"]))
+            lines.append("")
     else:
         lines.append(f"{STAMP}：没有新的符合条件的职位。")
     if warnings:
@@ -333,8 +404,10 @@ def render_dashboard(matches, health):
             f"<tr data-new=\"{'1' if j['first_seen'] == TODAY else '0'}\">"
             f"<td>{e(j['first_seen'])}</td>"
             f"<td><a href=\"{e(j['url'])}\" target=\"_blank\" rel=\"noopener\">{e(j['title'])}</a>"
-            f"<span class=\"m {e(j['match'])}\">{'强匹配' if j['match'] == 'strong' else '可能相关'}</span>"
-            f"<br><small>来源：{e(srcs)}</small></td>"
+            f"<span class=\"m {e(j['match'])}\">{'高度匹配' if j['match'] == 'strong' else '可以考虑'}</span>"
+            f"<br><small>{'教学+科研 Lecturer 岗' if j.get('role') == 'research' else '教学岗'}；{e('；'.join(j.get('reasons', [])))}</small>"
+            + (f"<br><small class=\"bad\">⚠ {e('；'.join(j['flags']))}</small>" if j.get('flags') else "")
+            + f"<br><small>来源：{e(srcs)}</small></td>"
             f"<td>{e(j['employer'])}</td><td>{e(j['grade'])}<br><small>{e(j['salary'])}</small></td>"
             f"<td>{e(j['closes'])}</td></tr>")
     hrows = "".join(
@@ -353,6 +426,11 @@ def main():
     seen = load_json(DATA / "seen.json", {})
     matches = load_json(DATA / "matches.json", [])
     health = load_json(DATA / "health.json", {})
+    state = load_json(DATA / "state.json", {})
+    rescreen = state.get("filter_version") != CFG.get("filter_version")
+    if rescreen and seen:
+        print("[info] 筛选规则已更新：清空旧记录，按新规则重新筛选所有在招职位")
+        seen, matches = {}, []
     first_run = not seen
     by_dedup = {dedup_key(m["title"], m["employer"]): m for m in matches}
     new, fetched = [], 0
@@ -386,10 +464,7 @@ def main():
                 ctx = c.get("context", "")
                 d = {"title": c["title"], "head": ctx, "body": ctx, "salary": "",
                      "closes": "", }
-                grade_ok, grade_label = True, "LinkedIn 未显示级别，请点开核对"
-                g = grades_in(ctx)
-                if g:
-                    grade_ok, grade_label = grade_check(ctx, ctx)
+                d["salary_src"] = ctx
             else:
                 if fetched >= CFG["max_detail_fetches"]:
                     continue
@@ -400,15 +475,24 @@ def main():
                     print(f"  [warn] 详情页失败 {key}: {ex}")
                     continue
                 time.sleep(1)
-                grade_ok, grade_label = grade_check(d["salary"], d["head"])
 
-            why = ""
-            level = subject_level(d["title"], d["head"])
+            from_email = kind == "email_alerts"
+            role = classify_title(d["title"]) or classify_title(c["title"])
+            score, reasons, flags = score_job(d["title"], d["body"], from_email, role)
+            P = CFG["profile"]
+            keep_line = P["threshold_keep_email"] if from_email else P["threshold_keep"]
             employer = find_employer(d["head"], src.get("employer", ""))
-            if not title_ok(d["title"]):
+            if from_email:
+                grade_ok, grade_label = True, "LinkedIn 未显示级别，请点开核对"
+                if grades_in(d["salary_src"]):
+                    grade_ok, grade_label = grade_check(d["salary_src"], d["salary_src"], employer)
+            else:
+                grade_ok, grade_label = grade_check(d["salary"], d["head"], employer)
+            why = ""
+            if not role:
                 why = "title"
-            elif not level:
-                why = "subject"
+            elif score < keep_line:
+                why = f"score={score}"
             elif CFG["employer_filter"] and not employer:
                 why = "employer"
             elif not grade_ok:
@@ -417,6 +501,7 @@ def main():
             if why:
                 print(f"  - skip({why}): {d['title']}")
                 continue
+            level = "strong" if (score >= P["threshold_strong"] and not from_email) else "possible"
 
             dk = dedup_key(d["title"], employer)
             if dk in by_dedup:                       # 同一职位已从别的来源报过
@@ -428,10 +513,11 @@ def main():
                 continue
             job = {"url": key, "title": d["title"], "employer": employer, "salary": d["salary"],
                    "grade": grade_label, "closes": d["closes"], "match": level,
+                   "score": score, "reasons": reasons, "flags": flags, "role": role,
                    "source": name, "sources": [name], "first_seen": TODAY, "first_seen_at": STAMP}
             by_dedup[dk] = job
             new.append(job)
-            print(f"  + KEEP: {job['title']} | {employer} | {grade_label} | {name}")
+            print(f"  + KEEP[{score}]: {job['title']} | {employer} | {grade_label} | {name}")
 
     # 来源健康检查：连续失败 N 次就提醒（每个来源每天最多提醒一次）
     warnings = []
@@ -440,7 +526,7 @@ def main():
             warnings.append(f"{n}：{h.get('last_error', '')}")
             h["warned_on"] = TODAY
 
-    new.sort(key=lambda j: (j["match"] != "strong", j["employer"]))
+    new.sort(key=lambda j: -j.get("score", 0))
     body = render_md(new, warnings)
     print("\n" + body)
     if DRY:
@@ -448,13 +534,14 @@ def main():
 
     matches.extend(new)
     DATA.mkdir(exist_ok=True)
-    for fn, obj in (("seen.json", seen), ("matches.json", matches), ("health.json", health)):
+    state["filter_version"] = CFG.get("filter_version")
+    for fn, obj in (("seen.json", seen), ("matches.json", matches), ("health.json", health), ("state.json", state)):
         (DATA / fn).write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
     (DATA / "latest.md").write_text(body, encoding="utf-8")
     render_dashboard(matches, health)
 
     if new or warnings or CFG["notify"].get("notify_when_empty"):
-        prefix = "【首次运行·当前在招】" if first_run else ""
+        prefix = ("【新规则重新筛选·当前在招】" if rescreen else "【首次运行·当前在招】") if first_run else ""
         subject = (f"{prefix}Bioscience Teaching Fellow 新职位 {len(new)} 个（{STAMP}）" if new
                    else f"⚠️ 职位监控来源异常（{STAMP}）")
         if CFG["notify"].get("github_issue"):
