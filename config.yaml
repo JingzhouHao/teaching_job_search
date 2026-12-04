@@ -34,37 +34,41 @@ sources:
   # ---- LinkedIn（通过你邮箱里的 LinkedIn 职位提醒邮件）----
   - {name: "LinkedIn 职位提醒邮件", type: email_alerts, senders: ["linkedin.com"], days_back: 3, folder: "INBOX", enabled: true}
 
-  # ---- 大学官网：已核实存在的 RSS / 列表页 ----
+  # ---- 大学官网：RSS（已确认可用）----
   - {name: "Leeds 官网 RSS", type: rss, url: "https://jobs.leeds.ac.uk/rss/rss.aspx", employer: "University of Leeds"}
   - {name: "Southampton 官网 RSS", type: rss, url: "https://jobs.soton.ac.uk/RSS/rss.aspx", employer: "University of Southampton"}
   - {name: "Bath 官网 RSS", type: rss, url: "https://www.bath.ac.uk/jobs/rss/rss.aspx", employer: "University of Bath"}
   - {name: "Royal Holloway 官网 RSS", type: rss, url: "https://jobs.royalholloway.ac.uk/RSS/rss.aspx", employer: "Royal Holloway"}
-  - {name: "Cambridge 官网", type: page, url: "https://www.cam.ac.uk/jobs/search", employer: "University of Cambridge"}
   - {name: "Cambridge 生物科学学院 RSS", type: rss, url: "http://www.jobs.cam.ac.uk/job/?unit=u00199&format=rss", employer: "University of Cambridge"}
 
-  # ---- 大学官网：未验证（首次运行后看来源状态）----
-  - {name: "Oxford 官网", type: page, render: true, url: "https://my.corehr.com/pls/uoxrecruit/erq_search_package.search_form?p_company=10&p_internal_external=E", employer: "University of Oxford"}
-  - {name: "Imperial 官网", type: page, render: true, url: "https://www.imperial.ac.uk/jobs/search-jobs/", employer: "Imperial College London"}
-  - {name: "UCL 官网", type: page, render: true, url: "https://www.ucl.ac.uk/work-at-ucl/search-ucl-jobs", employer: "University College London"}
-  - {name: "KCL 官网", type: page, render: true, url: "https://www.kcl.ac.uk/jobs", employer: "King's College London"}
-  - {name: "Edinburgh 官网", type: page, render: true, url: "https://www.ed.ac.uk/jobs", employer: "University of Edinburgh"}
-  - {name: "Manchester 官网", type: page, render: true, url: "https://www.jobs.manchester.ac.uk/", employer: "University of Manchester"}
-  - {name: "Bristol 官网", type: page, render: true, url: "https://www.bristol.ac.uk/jobs/find/", employer: "University of Bristol"}
-  - {name: "Birmingham 官网", type: page, render: true, url: "https://www.birmingham.ac.uk/jobs", employer: "University of Birmingham"}
-  - {name: "Glasgow 官网", type: page, render: true, url: "https://www.gla.ac.uk/explore/jobs/", employer: "University of Glasgow"}
-  - {name: "Sheffield 官网", type: page, render: true, url: "https://www.sheffield.ac.uk/jobs", employer: "University of Sheffield"}
-  - {name: "Nottingham 官网", type: page, render: true, url: "https://jobs.nottingham.ac.uk/", employer: "University of Nottingham"}
-  - {name: "Newcastle 官网", type: page, render: true, url: "https://jobs.ncl.ac.uk/", employer: "Newcastle University"}
-  - {name: "Exeter 官网", type: page, render: true, url: "https://jobs.exeter.ac.uk/", employer: "University of Exeter"}
-  - {name: "Warwick 官网", type: page, render: true, url: "https://warwick.ac.uk/services/humanresources/jobsatwarwick/", employer: "University of Warwick"}
-  - {name: "York 官网", type: page, render: true, url: "https://jobs.york.ac.uk/", employer: "University of York"}
-  - {name: "Durham 官网", type: page, render: true, url: "https://www.durham.ac.uk/jobs/", employer: "Durham University"}
-  - {name: "Cardiff 官网", type: page, render: true, url: "https://jobs.cardiff.ac.uk/", employer: "Cardiff University"}
-  - {name: "Liverpool 官网", type: page, render: true, url: "https://www.liverpool.ac.uk/working-at-liverpool/vacancies/", employer: "University of Liverpool"}
-  - {name: "QMUL 官网", type: page, render: true, url: "https://www.qmul.ac.uk/jobs/vacancies/", employer: "Queen Mary University of London"}
+  # ---- 大学官网：列表页（已确认能抓到职位链接）----
+  - {name: "Cambridge 官网", type: page, url: "https://www.cam.ac.uk/jobs/search", employer: "University of Cambridge", link_pattern: 'cam\.ac\.uk/jobs/(?!term/|search)[a-z0-9-]+-[a-z]{2}\d{5}$'}
+  - {name: "Bristol 官网", type: page, render: true, url: "https://www.bristol.ac.uk/jobs/find/", employer: "University of Bristol", link_pattern: 'jobs/find/details\?jobId='}
+  - {name: "UCL 官网", type: page, render: true, url: "https://www.ucl.ac.uk/work-at-ucl/search-ucl-jobs", employer: "University College London", link_pattern: 'details\?jobId='}
+  - {name: "QMUL 官网", type: page, render: true, url: "https://www.qmul.ac.uk/jobs/vacancies/", employer: "Queen Mary University of London", link_pattern: '/opp/\d+'}
+  - {name: "Manchester 官网", type: page, render: true, url: "https://www.jobs.manchester.ac.uk/", employer: "University of Manchester", link_pattern: 'JobDetail\?JobId='}
+  - {name: "Exeter 官网", type: page, render: true, url: "https://jobs.exeter.ac.uk/", employer: "University of Exeter", link_pattern: 'jobs\.exeter\.ac\.uk/\d+/'}
+  - {name: "Cardiff 官网", type: page, render: true, url: "https://jobs.cardiff.ac.uk/", employer: "Cardiff University", link_pattern: 'jobs\.cardiff\.ac\.uk/\d+/'}
+
+  # ---- 大学官网：上次只抓到网站导航，这次换成真正的招聘系统地址（待第二次运行确认）----
+  - {name: "Birmingham 官网（Oracle 招聘系统）", type: oracle, host: "edzz.fa.em3.oraclecloud.com", site: "CX_6001", employer: "University of Birmingham"}
+  - {name: "Durham 官网（Oracle 招聘系统）", type: oracle, host: "ehjb.fa.em2.oraclecloud.com", site: "DurhamUniversity", employer: "Durham University"}
+  - {name: "Edinburgh 官网（Oracle 招聘系统）", type: oracle, host: "elxw.fa.em3.oraclecloud.com", site: "CX_1001", employer: "University of Edinburgh"}
+  - {name: "Sheffield 官网（学术岗列表）", type: page, render: true, url: "https://jobsite.sheffield.ac.uk/go/Academic%2C-Research-and-Teaching-Careers/9366655/", employer: "University of Sheffield", link_pattern: '/job/[^/]+/\d+/?'}
+  - {name: "Newcastle 官网（学术岗列表）", type: page, render: true, url: "https://jobs.ncl.ac.uk/go/AcademicClinical-Academic-Careers/3963801/", employer: "Newcastle University", link_pattern: '/job/[^/]+/\d+/?'}
+  - {name: "York 官网（当前职位列表）", type: page, render: true, url: "https://jobs.york.ac.uk/wd_portal.list?p_web_site_id=3885&p_function=map&p_title=Current%20jobs", employer: "University of York"}
+  - {name: "Nottingham 官网（职位列表）", type: page, render: true, url: "https://jobs.nottingham.ac.uk/vacancies.aspx", employer: "University of Nottingham"}
+  - {name: "Glasgow 官网（招聘系统）", type: page, render: true, url: "https://jobs.gla.ac.uk/", employer: "University of Glasgow"}
+  - {name: "Oxford 官网（招聘系统）", type: page, render: true, url: "https://jobs.ox.ac.uk/", employer: "University of Oxford"}
+  - {name: "Warwick 官网（职位列表）", type: page, render: true, url: "https://warwick.ac.uk/vacancies", employer: "University of Warwick"}
+  - {name: "St Andrews 官网", type: page, render: true, url: "https://www.st-andrews.ac.uk/jobs/", employer: "University of St Andrews"}
   - {name: "QUB 官网", type: page, render: true, url: "https://www.qub.ac.uk/jobs/", employer: "Queen's University Belfast"}
-  - {name: "St Andrews 官网", type: page, render: true, url: "https://www.st-andrews.ac.uk/hr/jobs/", employer: "University of St Andrews"}
   - {name: "Dundee 官网", type: page, render: true, url: "https://www.dundee.ac.uk/jobs", employer: "University of Dundee"}
+
+  # ---- 暂时没找到可抓取的地址（这些学校仍会通过 jobs.ac.uk 覆盖）----
+  - {name: "Imperial 官网", type: page, render: true, url: "https://www.imperial.ac.uk/jobs/search-jobs/", employer: "Imperial College London", enabled: false}
+  - {name: "KCL 官网", type: page, render: true, url: "https://www.kcl.ac.uk/jobs", employer: "King's College London", enabled: false}
+  - {name: "Liverpool 官网", type: page, render: true, url: "https://www.liverpool.ac.uk/working-at-liverpool/vacancies/", employer: "University of Liverpool", enabled: false}
   # 想加其他学校：照上面格式加一行（能找到 RSS 的优先用 type: rss）
 
 # ---------- 2. 职位名称（标题必须包含其一）----------
@@ -86,6 +90,7 @@ title_keywords:
   - "education-focused"
   - "education focused"
   - "learning and teaching fellow"
+  - "assistant teaching professor"     # Cambridge 新的教学岗名称
 
 # 教学+科研的 Lecturer / Assistant Professor 岗：能积累教学经验，通知中单独标注
 # 学科筛选规则同上：标题写了别的学科一律排除
@@ -121,7 +126,7 @@ title_exclude:
 # 你的背景：BA Biology（本科在 NMR 生化实验室）；PhD Biophysics（单分子荧光、AFM、染色质生化）；
 #           会蛋白表达纯化、活性测定，熟悉化学方法但不是合成化学；非动物/哺乳动物/临床背景
 # 改规则后把 filter_version 加 1，下次运行会按新规则重新筛选全部在招职位
-filter_version: 4
+filter_version: 5
 profile:
   threshold_strong: 8          # ≥8 分：高度匹配
   threshold_keep: 5            # 5–7 分：可以考虑；<5 分不通知
@@ -202,7 +207,9 @@ profile:
     - "associate lecturer"
     - "departmental lecturer"
     - "lecturer"
+    - "assistant teaching professor"
     - "assistant professor"
+    - "professor"
     - "university teacher"
     - "learning and teaching"
     - "teaching and scholarship"
@@ -352,6 +359,21 @@ profile:
     - "international reputation"
     - "high-impact publications"
     - "world-leading research"
+    - "research income"
+    - "grant funding"
+    - "grant applications"
+    - "grant capture"
+    - "secure funding"
+    - "securing funding"
+    - "attract funding"
+    - "principal investigator"
+    - "track record of publication"
+    - "record of publication"
+    - "publication record"
+    - "research excellence framework"
+    - "ref submission"
+    - "postdoctoral research experience"
+    - "independent research"
 
   # 教学+科研岗：明显侧重教学（+1）
   teaching_emphasis_phrases:
@@ -362,6 +384,52 @@ profile:
     - "education and student experience"
     - "pedagogic research"
     - "scholarship of teaching"
+
+# 通知里对每个风险词的解释（可自行补充）
+phrase_explanations:
+  "research funding": "要求能带来或马上申请到科研经费，通常意味着你曾以 PI/Co-I 身份拿过资助，应届博士一般不具备"
+  "external funding": "要求争取外部经费（如 UKRI、Wellcome），一般需要已有独立课题和申请经验"
+  "grant income": "以经费金额考核，通常面向已有经费记录的人"
+  "research income": "以科研经费收入考核，通常面向已有经费记录的人"
+  "grant funding": "要求有或能争取科研资助"
+  "grant applications": "要求独立撰写和主持经费申请"
+  "grant capture": "要求有成功申请经费的记录"
+  "secure funding": "要求能独立争取经费"
+  "securing funding": "要求能独立争取经费"
+  "attract funding": "要求能独立争取经费"
+  "world-leading research": "要求能产出 REF 4* 级别的研究，一般需要第一/通讯作者的高水平论文"
+  "international reputation": "要求在领域内已有国际知名度"
+  "high-impact publications": "要求有高影响力的第一/通讯作者论文"
+  "independent research group": "要求建立并领导自己的课题组（需要经费、项目和学生）"
+  "independent research programme": "要求有独立的研究方向和项目，通常在博士后阶段才形成"
+  "independent research program": "要求有独立的研究方向和项目，通常在博士后阶段才形成"
+  "independent research": "要求能独立开展研究，通常意味着已有自己的课题"
+  "establish a research group": "要求建立自己的课题组"
+  "establish your own research": "要求建立自己的研究方向和团队"
+  "postdoctoral experience": "明确要求博士后经历，应届博士不符合"
+  "post-doctoral experience": "明确要求博士后经历，应届博士不符合"
+  "postdoctoral research experience": "明确要求博士后经历，应届博士不符合"
+  "principal investigator": "要求担任或曾担任项目负责人"
+  "track record of publication": "要求有持续的论文发表记录，通常指多篇第一/通讯作者论文"
+  "record of publication": "要求有持续的论文发表记录"
+  "publication record": "要求有持续的论文发表记录"
+  "research excellence framework": "要求论文能提交 REF 评估，即高质量的近期论文"
+  "ref submission": "要求论文能提交 REF 评估"
+  "substantial teaching experience": "要求多年独立授课经历，TA 经历通常不够"
+  "substantial experience of teaching": "要求多年独立授课经历，TA 经历通常不够"
+  "substantial experience in teaching": "要求多年独立授课经历，TA 经历通常不够"
+  "significant teaching experience": "要求较多独立授课经历"
+  "significant experience of teaching": "要求较多独立授课经历"
+  "extensive teaching experience": "要求丰富的独立授课经历"
+  "extensive experience of teaching": "要求丰富的独立授课经历"
+  "proven track record": "要求已证实的业绩记录"
+  "established track record": "要求已证实的业绩记录"
+  "sustained record": "要求长期稳定的业绩记录"
+  "senior fellowship": "要求 SFHEA（高级教学资格），通常需要多年教学和带教经验"
+  "sfhea": "要求 SFHEA（高级教学资格），通常需要多年教学和带教经验"
+  "module leadership": "要求有担任课程负责人（module leader）的经历"
+  "programme leadership": "要求有负责整个学位项目的经历"
+
 
 # ---------- 4. 级别 ----------
 grade_min: 6
@@ -437,4 +505,7 @@ notify:
   email: true                 # 若配置了 SMTP secrets 则额外发邮件
   notify_when_empty: false    # 没有新职位时也发一条"无新职位"
   warn_after_failures: 2      # 某来源连续失败几次后提醒你（防止静默漏报）
+  deadline_urgent_days: 3     # 距截止 ≤3 天：紧急提醒，排在最前面，邮件标题也会标出
+  deadline_warn_days: 10      # 距截止 ≤10 天：提醒
+  skip_expired: true          # 已截止的不通知
 max_detail_fetches: 150       # 每次最多打开多少个职位详情页（超出的下次继续）
