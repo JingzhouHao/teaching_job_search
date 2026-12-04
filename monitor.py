@@ -93,21 +93,42 @@ def dedup_key(title, employer):
 
 
 # ================================================================ filters
+STOP = set("""in of the and for with to a an at on by post posts role roles position positions vacancy vacancies
+fixed term part time full month months year years maternity paternity parental cover grade level temporary permanent
+fte hours hourly sessional paid two three multiple various x ref job jobs new uk based""".split())
+
+
+def title_subject(title):
+    """判断标题里的学科：A=核心对口 B=综合生命科学 C=边缘 bare=没写学科 other=其他学科"""
+    P = CFG["profile"]
+    t = low(title)
+    off = _hits(t, P["off_field_title"])
+    if off:
+        return "other", off
+    for tier, key in (("A", "subject_tier_a"), ("B", "subject_tier_b"), ("C", "subject_tier_c")):
+        hits = _hits(t, P[key])
+        if hits:
+            return tier, hits
+    rest = t
+    for w in sorted(P["role_words"], key=len, reverse=True):
+        rest = rest.replace(w, " ")
+    words = [w for w in re.sub(r"[^a-z ]", " ", rest).split() if w not in STOP and len(w) > 2]
+    return ("bare", []) if not words else ("other", words)
+
+
 def classify_title(title):
     """返回 "teaching"（教学为主）/ "research"（教学+科研 Lecturer）/ None（不要）"""
     t = low(title)
     if not t or any(x in t for x in CFG["title_exclude"]):
         return None
-    if "professor" in t and "assistant professor" not in t:      # 只要入门级 Assistant Professor
+    if "professor" in t and "assistant professor" not in t:
+        return None
+    if title_subject(title)[0] == "other":             # 标题写了别的学科：直接不要
         return None
     if any(k in t for k in CFG["title_keywords"]):
         return "teaching"
     if CFG.get("include_lecturer_roles") and any(k in t for k in CFG["lecturer_title_keywords"]):
-        P = CFG["profile"]
-        has_subject = any(k in t for k in P["core_keywords"] + P["generic_keywords"])
-        bare = not re.search(r"\b(in|of)\b", t)                  # 只写 "Lecturer"，没写学科
-        if has_subject or bare:
-            return "research"
+        return "research"
     return None
 
 
@@ -115,59 +136,107 @@ def title_ok(title):
     return classify_title(title) is not None
 
 
+_RX = {}
+
+
+def _has(t, w):
+    """词首边界匹配：biochem 能匹配 biochemistry，但 rna 不会匹配 internal、sport 不会匹配 transport"""
+    if w not in _RX:
+        _RX[w] = re.compile(r"(?<![a-z])" + re.escape(w))
+    return bool(_RX[w].search(t))
+
+
 def _hits(text, words):
     t = low(text)
-    return [w for w in words if w in t]
+    return [w for w in words if _has(t, w)]
 
 
-def score_job(title, body, from_email=False, role="teaching"):
-    """按你的背景给职位打分，返回 (分数, 匹配理由, 需注意事项)"""
+DEPT_RE = re.compile(r"\b(?:school|department|faculty|division|institute|centre|center|college)\s+(?:of|for)\s+([A-Za-z][A-Za-z&,' -]{2,60})", re.I)
+PHD_RE = re.compile(r"\bph\.?\s?d\.?\b[^.;:]{0,60}?\bin\s+([a-z][a-z ,&/()-]{2,90})", re.I)
+
+
+def departments(head):
+    out = []
+    for m in DEPT_RE.finditer(head[:1500]):
+        d = re.split(r"\s(?:Location|Salary|Hours|Contract|Closes|Placed|Job|Ref|Reference|Grade|Based|Campus|We|The|This|Are|Is)\b", m.group(1))[0]
+        out.append(norm(d))
+    return out
+
+
+def score_job(title, head, body, from_email=False, role="teaching"):
+    """按你的背景打分。返回 (分数, 理由, 注意事项, 否决原因)"""
     P = CFG["profile"]
     score, reasons, flags = 0, [], []
-    core_t = _hits(title, P["core_keywords"])
-    gen_t = _hits(title, P["generic_keywords"])
-    off_t = _hits(title, P["off_field_title"])
-    if core_t:
-        score += 5
-        reasons.append("标题对口：" + ", ".join(core_t[:3]))
-    elif gen_t:
+    tier, hits = title_subject(title)
+    if tier == "other":
+        return 0, [], [], "标题学科不对口：" + " ".join(hits[:4])
+    score += {"A": 6, "B": 3, "C": 1, "bare": 0}[tier]
+    if hits:
+        reasons.append(f"标题学科：{', '.join(hits[:3])}")
+
+    if from_email:                                     # LinkedIn 邮件只有标题，没写学科的不报
+        if tier in ("bare", "C"):
+            return score, reasons, flags, "LinkedIn 标题未写对口学科"
+        return score + (1 if role == "teaching" else 0), reasons, flags, ""
+
+    # 院系
+    depts = departments(head)
+    bio_dept = [d for d in depts if _hits(d, P["bio_department_words"])]
+    if bio_dept:
         score += 2
-        reasons.append("标题为综合生命科学")
-    elif not off_t:
-        score += 2                                   # 标题只写 "Teaching Fellow"，看描述
-    if off_t:
-        score -= 4 * len(off_t)
-        flags.append("标题偏其他方向：" + ", ".join(off_t))
-    if not from_email:
-        core_b = [w for w in _hits(body, P["core_keywords"]) if w not in core_t]
-        if core_b:
-            score += min(len(core_b) + 1, 5)
-            reasons.append("职位描述涉及：" + ", ".join(core_b[:5]))
-        elif not core_t and _hits(body, P["generic_keywords"]):
+        reasons.append("院系：" + bio_dept[0][:50])
+    elif depts and tier in ("bare", "C"):
+        return score, reasons, flags, "院系不对口：" + depts[0][:50]
+
+    # 博士学位要求的学科
+    for m in PHD_RE.finditer(body[:8000]):
+        field = low(m.group(1))
+        if _hits(field, P["bio_department_words"]) or _hits(field, P["phd_flexible_words"]):
+            break
+        return score, reasons, flags, "要求非生物方向博士：" + field[:50]
+
+    # 职位描述中的对口内容
+    core_terms = _hits(body, P["subject_tier_a"])
+    mentions = sum(len(re.findall(r"(?<![a-z])" + re.escape(w), low(body))) for w in core_terms)
+    if tier == "bare" and not bio_dept and not (len(core_terms) >= 2 and mentions >= 3):
+        return score, reasons, flags, "描述中对口内容太少"
+    if core_terms:
+        score += min(len(core_terms), 3)
+        reasons.append("描述涉及：" + ", ".join(core_terms[:4]))
+    skills = _hits(body, P["skill_keywords"])
+    if skills:
+        score += min(len(skills), 3)
+        reasons.append("与你技能相关：" + ", ".join(skills[:4]))
+    if _hits(body, P["lab_keywords"]):
+        score += 1
+        reasons.append("含实验教学")
+    early = _hits(body, P["early_career_phrases"])
+    if early:
+        score += 2
+        reasons.append("对应届博士友好：" + early[0])
+    if role == "teaching":
+        score += 1
+
+    # 减分项
+    if tier != "A":
+        offb = _hits(body, P["off_profile_body"])
+        if offb:
+            score -= min(2 * len(offb), 4)
+            flags.append("偏医学/整体动物/野外方向：" + ", ".join(offb[:3]))
+    senior = _hits(body, P["senior_requirement_phrases"])
+    if senior:
+        score -= min(2 * len(senior), 6)
+        flags.append("可能要求较资深经验：" + ", ".join(senior[:3]))
+    if role == "research":
+        heavy = _hits(body, P["research_heavy_phrases"])
+        if heavy:
+            score -= min(2 * len(heavy), 4)
+            flags.append("科研要求较高：" + ", ".join(heavy[:3]))
+        teach = _hits(body, P["teaching_emphasis_phrases"])
+        if teach:
             score += 1
-        if _hits(body, P["lab_keywords"]):
-            score += 1
-            reasons.append("含实验/实践教学")
-        early = _hits(body, P["early_career_phrases"])
-        if early:
-            score += 2
-            reasons.append("对应届博士友好：" + early[0])
-        senior = _hits(body, P["senior_requirement_phrases"])
-        if senior:
-            score -= min(2 * len(senior), 6)
-            flags.append("可能要求较资深经验：" + ", ".join(senior[:3]))
-        if role == "teaching":
-            score += 1
-        if role == "research":
-            heavy = _hits(body, P["research_heavy_phrases"])
-            if heavy:
-                score -= min(2 * len(heavy), 4)
-                flags.append("科研要求较高：" + ", ".join(heavy[:3]))
-            teach = _hits(body, P["teaching_emphasis_phrases"])
-            if teach:
-                score += 1
-                reasons.append("侧重教学：" + teach[0])
-    return score, reasons, flags
+            reasons.append("侧重教学：" + teach[0])
+    return score, reasons, flags, ""
 
 
 def find_employer(text, hint=""):
@@ -458,6 +527,11 @@ def main():
                 continue
             if not title_ok(c["title"]):
                 seen[key] = {"first_seen": TODAY, "kept": False, "why": "title"}
+                tl = low(c["title"])
+                if any(k in tl for k in CFG["title_keywords"] + CFG["lecturer_title_keywords"]):
+                    tier, words = title_subject(c["title"])
+                    note = f"学科不对口：{' '.join(words[:4])}" if tier == "other" else "资深岗位或不符类型"
+                    print(f"  - skip({note}): {c['title']}")
                 continue
 
             if kind == "email_alerts":
@@ -478,7 +552,7 @@ def main():
 
             from_email = kind == "email_alerts"
             role = classify_title(d["title"]) or classify_title(c["title"])
-            score, reasons, flags = score_job(d["title"], d["body"], from_email, role)
+            score, reasons, flags, veto = score_job(d["title"], d["head"], d["body"], from_email, role)
             P = CFG["profile"]
             keep_line = P["threshold_keep_email"] if from_email else P["threshold_keep"]
             employer = find_employer(d["head"], src.get("employer", ""))
@@ -491,6 +565,8 @@ def main():
             why = ""
             if not role:
                 why = "title"
+            elif veto:
+                why = veto
             elif score < keep_line:
                 why = f"score={score}"
             elif CFG["employer_filter"] and not employer:
