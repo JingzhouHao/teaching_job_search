@@ -66,15 +66,23 @@ def fetch(url, render=False):
     global _browser
     if _browser is None:
         from playwright.sync_api import sync_playwright
-        _browser = sync_playwright().start().chromium.launch()
-    page = _browser.new_page(user_agent=HEADERS["User-Agent"])
-    try:
-        page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        pw = sync_playwright().start()
         try:
-            page.wait_for_load_state("networkidle", timeout=15000)
+            _browser = pw.chromium.launch(channel="chrome")      # GitHub 服务器自带 Chrome，省去下载浏览器的 1–2 分钟
+        except Exception:
+            import subprocess
+            subprocess.run([sys.executable, "-m", "playwright", "install", "--with-deps", "chromium"], check=False)
+            _browser = pw.chromium.launch()
+    page = _browser.new_page(user_agent=HEADERS["User-Agent"])
+    page.route("**/*", lambda route: route.abort()
+               if route.request.resource_type in ("image", "media", "font", "stylesheet") else route.continue_())
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=45000)
+        try:
+            page.wait_for_load_state("networkidle", timeout=8000)
         except Exception:
             pass                                    # 有些网站一直有后台请求，等不到 networkidle 也继续
-        page.wait_for_timeout(3000)
+        page.wait_for_timeout(1500)
         return page.content()
     finally:
         page.close()
@@ -447,6 +455,27 @@ def src_cards(src):
     return out
 
 
+def src_table(src):
+    """表格式列表（如剑桥各学院联合招聘页）：每行 = 职位链接 + 学院名 | 薪资 | 截止日期"""
+    out = {}
+    soup = BeautifulSoup(fetch(src["url"], src.get("render", False)), "html.parser")
+    for tr in soup.find_all("tr"):
+        tds = tr.find_all("td")
+        a = tr.find("a", href=True)
+        if len(tds) < 2 or not a:
+            continue
+        title = norm(a.get_text(" "))
+        first = norm(tds[0].get_text(" "))
+        college = norm(first.replace(title, "", 1))
+        cells = [norm(td.get_text(" ")) for td in tds]
+        url = canonical(urljoin(src["url"], a["href"]))
+        key = url + "#" + re.sub(r"[^a-z0-9]+", "-", title.lower())[:60]
+        out[key] = {"url": url, "title": title, "college": college, "card_text": " | ".join(cells),
+                    "card_salary": cells[1] if len(cells) > 1 else "",
+                    "card_closes": cells[-1] if len(cells) > 2 else ""}
+    return out
+
+
 def src_oracle(src):
     """Oracle Recruiting Cloud（Birmingham、Durham 等）：直接调用其公开的职位接口"""
     host, site = src["host"], src["site"]
@@ -533,7 +562,8 @@ def src_email_alerts(src):
         if typ != "OK":
             M.select("INBOX", readonly=True)
         if gmail:
-            typ, data = M.search(None, "X-GM-RAW", f'"newer_than:{days}d linkedin"')
+            typ, data = M.search(None, "X-GM-RAW",
+                                 f'"newer_than:{days}d (from:linkedin.com OR jobalerts-noreply OR linkedin.com/comm/jobs)"')
             if typ == "OK":
                 ids.update(data[0].split())
         if not ids:
@@ -541,8 +571,9 @@ def src_email_alerts(src):
                 typ, data = M.search(None, crit)
                 if typ == "OK":
                     ids.update(data[0].split())
-        n_mail = len(ids)
+        n_mail, n_with_links, raw_hits = len(ids), 0, 0
         for i in ids:
+            before = len(out)
             _, msg_data = M.fetch(i, "(RFC822)")
             msg = email.message_from_bytes(msg_data[0][1])
             subject = _decode(msg.get("Subject"))
@@ -554,6 +585,7 @@ def src_email_alerts(src):
                 if not raw:
                     continue
                 text = raw.decode(part.get_content_charset() or "utf-8", "ignore")
+                raw_hits += len(re.findall(r"jobs(?:/|%2F)view", unquote(text), re.I))
                 if ctype == "text/html":
                     soup = BeautifulSoup(text, "html.parser")
                     for a in soup.find_all("a", href=True):
@@ -590,12 +622,18 @@ def src_email_alerts(src):
                             if prev and not rec["title"]:
                                 rec["title"] = prev[0][:200]
                                 rec["context"] = " ".join(prev)
-    EMAIL_STATS[src["name"]] = f"最近 {days} 天找到 {n_mail} 封 LinkedIn 相关邮件，其中 {len(out)} 个职位链接"
+            if len(out) > before:
+                n_with_links += 1
+    msg = f"最近 {days} 天找到 {n_mail} 封 LinkedIn 相关邮件，其中 {n_with_links} 封含职位，共 {len(out)} 个职位链接"
+    if n_mail and not out:
+        msg += ("；邮件里有职位链接文字但没解析出来，需要调整解析规则" if raw_hits
+                else "；这些邮件里没有职位链接（可能是“提醒已创建”等通知邮件，正式的职位提醒还没到）")
+    EMAIL_STATS[src["name"]] = msg
     print(f"  [info] {EMAIL_STATS[src['name']]}")
     return out
 
 
-SOURCE_FUNCS = {"jobsac_search": src_jobsac_search, "rss": src_rss, "page": src_page, "cards": src_cards,
+SOURCE_FUNCS = {"jobsac_search": src_jobsac_search, "rss": src_rss, "page": src_page, "cards": src_cards, "table": src_table,
                 "oracle": src_oracle, "email_alerts": src_email_alerts}
 
 
@@ -759,6 +797,23 @@ def discover_university(name, info):
     """依次尝试：已知种子地址 → 常见 RSS 地址 → 常见招聘页 → 招聘页上链接到的外部招聘系统"""
     tried, found = [], []
     domains = info.get("domains", [])
+    for u in info.get("seeds", []):                          # 你手动填的网址优先：先当 RSS 试，再当网页试
+        try:
+            r = requests.get(u, headers=HEADERS, timeout=20)
+            if r.ok and "<rss" in r.text[:2000].lower():
+                n = len(feedparser.parse(r.text).entries)
+                if n:
+                    return {"type": "rss", "url": u, "count": n}
+        except Exception:
+            pass
+        m = ORACLE_RE.match(u)
+        if m:
+            try:
+                n = len(src_oracle({"host": m.group(1), "site": m.group(2)}))
+                if n:
+                    return {"type": "oracle", "host": m.group(1), "site": m.group(2), "count": n}
+            except Exception:
+                pass
     # 1) RSS（Stonefish 类系统，最稳）
     for d in domains:
         for host in (f"jobs.{d}", f"vacancies.{d}", f"www.{d}/jobs", f"hr-jobs.{d}", f"recruitment.{d}"):
@@ -822,9 +877,12 @@ def run_discovery():
     manual = {x.get("employer") for x in CFG["sources"]
               if x.get("enabled", True) and x["type"] not in ("jobsac_search", "email_alerts") and not x.get("partial")}
     stale = (NOW - dt.timedelta(days=CFG.get("discovery", {}).get("refresh_days", 7))).isoformat()
+    def sig(info):
+        return json.dumps([info.get("seeds", []), info.get("domains", [])])
     todo = [u for u, info in targets.items()
             if info.get("include", True) and u not in manual
-            and (u not in disc or disc[u].get("checked", "") < stale)]
+            and (u not in disc or disc[u].get("checked", "") < stale or disc[u].get("sig") != sig(info))]
+    todo.sort(key=lambda u: (u in disc and disc[u].get("sig") == sig(targets[u]), u))   # 刚改过网址的学校优先
     limit = CFG.get("discovery", {}).get("max_per_run", 12)
     for u in todo[:limit]:
         print(f"[discover] {u} ...")
@@ -833,6 +891,7 @@ def run_discovery():
         except Exception as ex:
             res = {"type": None, "error": str(ex)[:200]}
         res["checked"] = NOW.isoformat()
+        res["sig"] = sig(targets[u])
         disc[u] = res
         print(f"[discover] {u} -> {res.get('type')} {res.get('url') or res.get('site') or ''} ({res.get('count', 0)})")
     if todo and not DRY:
@@ -856,6 +915,102 @@ def discovered_sources(disc):
     return out
 
 
+
+# ================================================================ parallel fetching
+from concurrent.futures import ThreadPoolExecutor
+
+WORKERS = 8
+
+
+def _needs_browser(src):
+    return src.get("render") and src["type"] in ("page", "cards")
+
+
+def gather_sources(sources):
+    """不需要浏览器的来源并行抓；需要浏览器的先试普通请求，不行再用浏览器（浏览器只能单线程）"""
+    results = {}
+
+    def run(src):
+        try:
+            if _needs_browser(src):
+                quick = dict(src, render=False)               # 很多"需要浏览器"的页面其实普通请求就够了
+                try:
+                    out = SOURCE_FUNCS[src["type"]](quick)
+                    if len(out) >= 3:
+                        return src["name"], (out, "")
+                except Exception:
+                    pass
+                return src["name"], None                       # 交给浏览器
+            return src["name"], (SOURCE_FUNCS[src["type"]](src), "")
+        except Exception as ex:
+            return src["name"], ({}, str(ex) or type(ex).__name__)
+
+    with ThreadPoolExecutor(WORKERS) as ex:
+        for name, res in ex.map(run, sources):
+            results[name] = res
+    for src in sources:
+        if results.get(src["name"]) is None:
+            try:
+                results[src["name"]] = (SOURCE_FUNCS[src["type"]](src), "")
+            except Exception as ex:
+                results[src["name"]] = ({}, str(ex) or type(ex).__name__)
+    return results
+
+
+def _detail(src, key, c, render):
+    if src["type"] == "email_alerts":
+        ctx = c.get("context", "")
+        return {"title": c["title"], "head": ctx, "body": ctx, "salary": "", "closes": "", "salary_src": ctx}
+    if c.get("oracle"):
+        return oracle_detail(c["oracle"], c["title"])
+    if "card_text" in c:
+        try:
+            d = parse_detail(c["url"], c["title"], render)
+            if not title_ok(d["title"]):
+                d["title"] = c["title"]
+        except Exception:
+            d = {"title": c["title"], "head": "", "body": "", "salary": "", "closes": ""}
+        d["head"] = c["card_text"] + " " + d["head"]
+        d["body"] = c["card_text"] + " " + d["body"]
+        d["salary"] = c["card_salary"] or d["salary"]
+        d["closes"] = c["card_closes"] or d["closes"]
+        return d
+    return parse_detail(key, c["title"], render)
+
+
+def fetch_details(todo):
+    """先用普通请求并行打开详情页；打不开或内容太少的，再用浏览器补"""
+    out, retry = {}, []
+    limit = CFG["max_detail_fetches"]
+    todo = todo[:limit]
+
+    def run(item):
+        src, key, c = item
+        try:
+            d = _detail(src, key, c, False)
+            if src.get("render") and len(d.get("body", "")) < 300:
+                return key, None
+            return key, d
+        except Exception as ex:
+            return key, ("ERR", str(ex))
+
+    with ThreadPoolExecutor(WORKERS) as ex:
+        for key, d in ex.map(run, todo):
+            if d is None or (isinstance(d, tuple) and d and d[0] == "ERR"):
+                retry.append(key)
+            else:
+                out[key] = d
+    for src, key, c in todo:
+        if key in retry and src.get("render"):
+            try:
+                out[key] = _detail(src, key, c, True)
+            except Exception as ex:
+                print(f"  [warn] 详情页失败 {key}: {ex}")
+        elif key in retry:
+            print(f"  [warn] 详情页失败 {key}")
+    return out
+
+
 # ================================================================ main
 def main():
     seen = load_json(DATA / "seen.json", {})
@@ -871,30 +1026,32 @@ def main():
     new, fetched = [], 0
 
     disc = run_discovery() if CFG.get("discovery", {}).get("enabled", True) else load_json(DISC_PATH, {})
-    all_sources = CFG["sources"] + discovered_sources(disc)
+    all_sources = [x for x in CFG["sources"] + discovered_sources(disc) if x.get("enabled", True)]
+
+    # ---- 第 1 步：并行抓取所有来源的职位列表（需要浏览器的放到最后依次处理）
+    results = gather_sources(all_sources)
     for src in all_sources:
-        if not src.get("enabled", True):
-            continue
         name, kind = src["name"], src["type"]
         h = health.setdefault(name, {"fails": 0, "last_count": 0})
-        try:
-            cands = SOURCE_FUNCS[kind](src)
-            h["last_count"] = len(cands)
-            empty_is_bad = kind in ("page", "rss", "oracle")      # 搜索结果为 0 可能是真没有，不算故障
-            h["fails"] = h["fails"] + 1 if (not cands and empty_is_bad) else 0
-            h["last_error"] = ("没有抓到任何职位链接（可能只抓到网站导航，需要换网址）"
-                               if (not cands and empty_is_bad) else "")
-            h["note"] = EMAIL_STATS.get(name, "")
-            print(f"[ok] {name}: {len(cands)} 条")
-        except Exception as ex:
+        cands, err = results.get(name, ({}, "未运行"))
+        if err:
             h["fails"] += 1
-            h["last_error"] = str(ex)[:200]
-            print(f"[warn] {name} 失败: {ex}")
+            h["last_error"] = err[:200]
+            print(f"[warn] {name} 失败: {err[:200]}")
             continue
-        time.sleep(1)
+        h["last_count"] = len(cands)
+        empty_is_bad = kind in ("page", "rss", "oracle", "cards", "table")
+        h["fails"] = h["fails"] + 1 if (not cands and empty_is_bad) else 0
+        h["last_error"] = "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）" if (not cands and empty_is_bad) else ""
+        h["note"] = EMAIL_STATS.get(name, "")
+        print(f"[ok] {name}: {len(cands)} 条")
 
-        for key, c in cands.items():
-            if key in seen:
+    # ---- 第 2 步：标题初筛，然后并行打开需要看的职位详情页
+    todo = []
+    for src in all_sources:
+        cands, err = results.get(src["name"], ({}, "x"))
+        for key, c in (cands or {}).items():
+            if key in seen or any(key == t[1] for t in todo):
                 continue
             if not title_ok(c["title"]):
                 seen[key] = {"first_seen": TODAY, "kept": False, "why": "title", "title": c["title"][:120]}
@@ -904,37 +1061,16 @@ def main():
                     note = f"学科不对口：{' '.join(words[:4])}" if tier == "other" else "资深岗位或不符类型"
                     print(f"  - skip({note}): {c['title']}")
                 continue
+            todo.append((src, key, c))
+    details = fetch_details(todo)
 
-            if kind == "email_alerts":
-                ctx = c.get("context", "")
-                d = {"title": c["title"], "head": ctx, "body": ctx, "salary": "",
-                     "closes": "", }
-                d["salary_src"] = ctx
-            else:
-                if fetched >= CFG["max_detail_fetches"]:
-                    continue
-                fetched += 1
-                try:
-                    if c.get("oracle"):
-                        d = oracle_detail(c["oracle"], c["title"])
-                    elif "card_text" in c:
-                        try:
-                            d = parse_detail(c["url"], c["title"], src.get("render", False))
-                            if not title_ok(d["title"]):
-                                d["title"] = c["title"]
-                        except Exception:
-                            d = {"title": c["title"], "head": "", "body": "", "salary": "", "closes": ""}
-                        d["head"] = c["card_text"] + " " + d["head"]
-                        d["body"] = c["card_text"] + " " + d["body"]
-                        d["salary"] = c["card_salary"] or d["salary"]
-                        d["closes"] = c["card_closes"] or d["closes"]
-                    else:
-                        d = parse_detail(key, c["title"], src.get("render", False))
-                except Exception as ex:
-                    print(f"  [warn] 详情页失败 {key}: {ex}")
-                    continue
-                time.sleep(1)
-
+    # ---- 第 3 步：逐个打分
+    for src, key, c in todo:
+        name, kind = src["name"], src["type"]
+        d = details.get(key)
+        if d is None:
+            continue                                     # 详情页没打开：不记入 seen，下次重试
+        if True:
             from_email = kind == "email_alerts"
             role = classify_title(d["title"]) or classify_title(c["title"])
             score, reasons, flags, veto = score_job(d["title"], d["head"], d["body"], from_email, role)
@@ -993,7 +1129,7 @@ def main():
             new.append(job)
             print(f"  + KEEP[{score}]: {job['title']} | {employer} | {grade_label} | {name}")
 
-    active = {x["name"] for x in all_sources if x.get("enabled", True)}
+    active = {x["name"] for x in all_sources}
     health = {n: h for n, h in health.items() if n in active}       # 删掉已停用/改名的旧来源
 
     # 来源健康检查：连续失败 N 次就提醒（每个来源每天最多提醒一次）
