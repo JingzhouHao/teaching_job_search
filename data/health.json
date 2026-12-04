@@ -26,7 +26,7 @@
  },
  "jobs.ac.uk 搜索: teaching fellow life sciences": {
   "fails": 0,
-  "last_count": 9,
+  "last_count": 10,
   "last_error": ""
  },
  "jobs.ac.uk 搜索: university teacher biology": {
@@ -51,7 +51,7 @@
   "last_error": ""
  },
  "LinkedIn 职位提醒邮件": {
-  "fails": 4,
+  "fails": 5,
   "last_count": 0,
   "last_error": "未配置 IMAP_USER/IMAP_PASS（或 SMTP_USER/SMTP_PASS）",
   "warned_on": "2026-12-04"
@@ -63,7 +63,7 @@
  },
  "Southampton 官网 RSS": {
   "fails": 0,
-  "last_count": 39,
+  "last_count": 42,
   "last_error": ""
  },
  "Bath 官网 RSS": {
@@ -73,12 +73,12 @@
  },
  "Royal Holloway 官网 RSS": {
   "fails": 0,
-  "last_count": 13,
+  "last_count": 14,
   "last_error": ""
  },
  "Cambridge 官网": {
   "fails": 0,
-  "last_count": 171,
+  "last_count": 175,
   "last_error": ""
  },
  "Cambridge 生物科学学院 RSS": {
@@ -178,11 +178,11 @@
  },
  "QMUL 官网": {
   "fails": 0,
-  "last_count": 40,
+  "last_count": 41,
   "last_error": ""
  },
  "QUB 官网": {
-  "fails": 2,
+  "fails": 3,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "warned_on": "2026-12-04"
@@ -193,7 +193,7 @@
   "last_error": ""
  },
  "Dundee 官网": {
-  "fails": 4,
+  "fails": 5,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "warned_on": "2026-12-04"
@@ -205,22 +205,22 @@
  },
  "jobs.ac.uk 搜索: lecturer biophysics": {
   "fails": 0,
-  "last_count": 3,
+  "last_count": 4,
   "last_error": ""
  },
  "jobs.ac.uk 搜索: lecturer molecular biology": {
   "fails": 0,
-  "last_count": 5,
+  "last_count": 6,
   "last_error": ""
  },
  "jobs.ac.uk 搜索: lecturer biosciences": {
   "fails": 0,
-  "last_count": 5,
+  "last_count": 6,
   "last_error": ""
  },
  "jobs.ac.uk 搜索: lecturer structural biology": {
   "fails": 0,
-  "last_count": 2,
+  "last_count": 3,
   "last_error": ""
  },
  "jobs.ac.uk 搜索: assistant professor biochemistry": {
@@ -246,13 +246,13 @@
  },
  "Edinburgh 官网（Oracle 招聘系统）": {
   "fails": 0,
-  "last_count": 59,
+  "last_count": 62,
   "last_error": ""
  },
  "Sheffield 官网（学术岗列表）": {
-  "fails": 0,
-  "last_count": 10,
-  "last_error": ""
+  "fails": 1,
+  "last_count": 0,
+  "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）"
  },
  "Newcastle 官网（学术岗列表）": {
   "fails": 0,
@@ -261,7 +261,7 @@
  },
  "York 官网（当前职位列表）": {
   "fails": 0,
-  "last_count": 157,
+  "last_count": 161,
   "last_error": ""
  },
  "Nottingham 官网（职位列表）": {
@@ -275,13 +275,15 @@
   "last_error": ""
  },
  "Oxford 官网（招聘系统）": {
-  "fails": 1,
+  "fails": 2,
   "last_count": 0,
-  "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）"
+  "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
+  "warned_on": "2026-12-04"
  },
  "Warwick 官网（职位列表）": {
-  "fails": 1,
+  "fails": 2,
   "last_count": 0,
-  "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）"
+  "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
+  "warned_on": "2026-12-04"
  }
 }
