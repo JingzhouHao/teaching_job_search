@@ -93,7 +93,7 @@ def canonical(url):
 def dedup_key(title, employer):
     t = re.sub(r"\(.*?\)|\[.*?\]|[^a-z0-9 ]", " ", low(title))
     t = re.sub(r"\b(fixed term|part time|full time|maternity cover|x ?\d)\b", " ", t)
-    return re.sub(r"\s+", " ", t).strip() + "|" + low(employer)
+    return re.sub(r"\s+", " ", t).strip() + "|" + low(employer.split("（")[0])
 
 
 # ================================================================ filters
@@ -263,18 +263,36 @@ def score_job(title, head, body, from_email=False, role="teaching"):
     return score, reasons, flags, ""
 
 
+def _employer_patterns():
+    """由 target_universities 生成：(匹配用的名字, 规范名称)，只含 include: true 的学校"""
+    pats = []
+    for name, info in CFG.get("target_universities", {}).items():
+        if not info.get("include", True):
+            continue
+        for alias in [name] + list(info.get("aliases", [])):
+            pats.append((alias, name))
+            short = alias.split(",")[0]                      # "Royal Holloway, University of London" -> "Royal Holloway"
+            if short != alias:
+                pats.append((short, name))
+    return pats
+
+
+EMPLOYER_PATS = None
+
+
 def find_employer(text, hint=""):
+    global EMPLOYER_PATS
     if hint:
         return hint
+    if EMPLOYER_PATS is None:
+        EMPLOYER_PATS = _employer_patterns()
     t = norm(text)[:1200]
     best = None
-    for u in CFG["universities"]:
-        m = re.search(r"\b" + re.escape(u) + r"\b", t, re.I)
+    for alias, name in EMPLOYER_PATS:
+        m = re.search(r"\b" + re.escape(alias) + r"\b", t, re.I)
         if m and (best is None or m.start() < best[0]):
-            best = (m.start(), u)
-    if not best:
-        return ""
-    return "University College London" if best[1] == "UCL" else best[1]
+            best = (m.start(), name)
+    return best[1] if best else ""
 
 
 GRADE_RES = [
@@ -404,6 +422,31 @@ def src_page(src):
     return out
 
 
+def src_cards(src):
+    """标题卡片式列表（如 Oxford 各学院联合招聘页）：每个职位是一个小标题 + 链接 + 截止日期/薪资"""
+    out = {}
+    soup = BeautifulSoup(fetch(src["url"], src.get("render", False)), "html.parser")
+    for h in soup.select(src.get("heading", "h3")):
+        full = norm(h.get_text(" "))
+        if len(full) < 8:
+            continue
+        box = h.parent
+        a = box.find("a", href=True) if box else None
+        if not a or not a.get("href", "").startswith(("http", "/")):
+            a = h.find_previous("a", href=True)
+        if not a:
+            continue
+        url = canonical(urljoin(src["url"], a["href"]))
+        college, title = (full.split(": ", 1) + [""])[:2] if ": " in full else ("", full)
+        ctx = norm(box.get_text(" ")) if box else full
+        m = re.search(r"Closing Date:\s*([^|]+)", ctx)
+        sal = re.search(r"Salary:\s*(.+)$", ctx)
+        key = url + "#" + re.sub(r"[^a-z0-9]+", "-", title.lower())[:60]   # 同一学院页面可能挂多个职位
+        out[key] = {"url": url, "title": title, "card_text": ctx, "college": college,
+                    "card_closes": norm(m.group(1)) if m else "", "card_salary": norm(sal.group(1))[:120] if sal else ""}
+    return out
+
+
 def src_oracle(src):
     """Oracle Recruiting Cloud（Birmingham、Durham 等）：直接调用其公开的职位接口"""
     host, site = src["host"], src["site"]
@@ -442,51 +485,117 @@ def _decode(s):
     return "".join(p.decode(c or "utf-8", "ignore") if isinstance(p, bytes) else p for p, c in parts)
 
 
+EMAIL_STATS = {}
+
+
+def _unwrap(href):
+    """解开 Outlook SafeLinks / 转发时被编码的链接，例如 safelinks...?url=https%3A%2F%2Fwww.linkedin.com%2Fcomm%2Fjobs%2Fview%2F123"""
+    h = href or ""
+    for _ in range(3):
+        m = re.search(r"[?&](?:url|u|target|redirect|q)=([^&]+)", h, re.I)
+        if m and "linkedin" in unquote(m.group(1)).lower():
+            h = unquote(m.group(1))
+            continue
+        nh = unquote(h)
+        if nh == h:
+            break
+        h = nh
+    return h
+
+
 def src_email_alerts(src):
-    """读取你邮箱里的 LinkedIn（或其他网站）职位提醒邮件"""
+    """读取你邮箱里的 LinkedIn 职位提醒邮件（直接收到的或转发来的都可以）"""
     host = os.getenv("IMAP_HOST") or "imap.gmail.com"
     user = os.getenv("IMAP_USER") or os.getenv("SMTP_USER")
     pw = os.getenv("IMAP_PASS") or os.getenv("SMTP_PASS")
     if not (user and pw):
         raise RuntimeError("未配置 IMAP_USER/IMAP_PASS（或 SMTP_USER/SMTP_PASS）")
-    since = (NOW - dt.timedelta(days=src.get("days_back", 3))).strftime("%d-%b-%Y")
-    out = {}
+    days = src.get("days_back", 3)
+    since = (NOW - dt.timedelta(days=days)).strftime("%d-%b-%Y")
+    out, n_mail = {}, 0
     with imaplib.IMAP4_SSL(host) as M:
         M.login(user, pw)
-        M.select(src.get("folder", "INBOX"), readonly=True)
         ids = set()
-        for sender in src.get("senders", ["linkedin.com"]):
-            _, data = M.search(None, f'(FROM "{sender}" SINCE {since})')
-            ids.update(data[0].split())
+        gmail = "gmail" in host
+        # Gmail：搜"所有邮件"（含已归档、Promotions/Updates 分类），按 Gmail 自己的搜索语法找含 linkedin 的邮件
+        folder = src.get("folder") or "INBOX"
+        if gmail and not src.get("folder"):
+            try:                                     # 找带 \All 标记的文件夹（中文界面下名字是"所有邮件"）
+                _, boxes = M.list()
+                for b in boxes or []:
+                    line = b.decode("utf-8", "ignore")
+                    if "\\All" in line:
+                        folder = line.split(' "/" ')[-1].strip()
+                        break
+            except Exception:
+                pass
+        typ, _ = M.select(folder, readonly=True)
+        if typ != "OK":
+            M.select("INBOX", readonly=True)
+        if gmail:
+            typ, data = M.search(None, "X-GM-RAW", f'"newer_than:{days}d linkedin"')
+            if typ == "OK":
+                ids.update(data[0].split())
+        if not ids:
+            for crit in (f'(FROM "linkedin.com" SINCE {since})', f'(BODY "linkedin.com" SINCE {since})'):
+                typ, data = M.search(None, crit)
+                if typ == "OK":
+                    ids.update(data[0].split())
+        n_mail = len(ids)
         for i in ids:
             _, msg_data = M.fetch(i, "(RFC822)")
             msg = email.message_from_bytes(msg_data[0][1])
             subject = _decode(msg.get("Subject"))
             for part in msg.walk():
-                if part.get_content_type() != "text/html":
+                ctype = part.get_content_type()
+                if ctype not in ("text/html", "text/plain"):
                     continue
-                soup = BeautifulSoup(part.get_payload(decode=True).decode(part.get_content_charset() or "utf-8", "ignore"),
-                                     "html.parser")
-                for a in soup.find_all("a", href=True):
-                    key = canonical(a["href"])
-                    if not LINKEDIN_RE.search(key) and not JOBSAC_RE.match(key):
-                        continue
-                    # 往上找一层包含整张职位卡片的容器，拿公司名/地点
-                    box = a
-                    for _ in range(4):
-                        if box.parent and len(norm(box.parent.get_text(" "))) < 400:
-                            box = box.parent
-                    t = norm(a.get_text(" "))
-                    rec = out.setdefault(key, {"url": key, "title": "", "context": "", "email_subject": subject})
-                    if len(t) > len(rec["title"]) and len(t) < 200:
-                        rec["title"] = t
-                    ctx = norm(box.get_text(" "))
-                    if len(ctx) > len(rec["context"]):
-                        rec["context"] = ctx
+                raw = part.get_payload(decode=True)
+                if not raw:
+                    continue
+                text = raw.decode(part.get_content_charset() or "utf-8", "ignore")
+                if ctype == "text/html":
+                    soup = BeautifulSoup(text, "html.parser")
+                    for a in soup.find_all("a", href=True):
+                        key = canonical(_unwrap(a["href"]))
+                        if not LINKEDIN_RE.search(key) and not JOBSAC_RE.match(key):
+                            continue
+                        box = a
+                        for _ in range(5):                    # 往上找整张职位卡片，拿公司名/地点（不跨到别的职位）
+                            par = box.parent
+                            if not par or len(norm(par.get_text(" "))) > 400:
+                                break
+                            ids_in = {LINKEDIN_RE.search(canonical(_unwrap(x["href"]))).group(1)
+                                      for x in par.find_all("a", href=True)
+                                      if LINKEDIN_RE.search(canonical(_unwrap(x["href"])))}
+                            if len(ids_in) > 1:
+                                break
+                            box = par
+                        t = norm(a.get_text(" "))
+                        rec = out.setdefault(key, {"url": key, "title": "", "context": "", "email_subject": subject})
+                        if len(t) > len(rec["title"]) and len(t) < 200:
+                            rec["title"] = t
+                        ctx = norm(box.get_text(" "))
+                        if len(ctx) > len(rec["context"]):
+                            rec["context"] = ctx
+                else:                                        # 纯文本邮件：职位名通常在链接前几行
+                    lines = [norm(x) for x in text.splitlines()]
+                    for k, line in enumerate(lines):
+                        for raw_url in re.findall(r"https?://\S+", line):
+                            key = canonical(_unwrap(raw_url))
+                            if not LINKEDIN_RE.search(key):
+                                continue
+                            prev = [x for x in lines[max(0, k - 4):k] if x and not x.lower().startswith(("view job", "http"))]
+                            rec = out.setdefault(key, {"url": key, "title": "", "context": "", "email_subject": subject})
+                            if prev and not rec["title"]:
+                                rec["title"] = prev[0][:200]
+                                rec["context"] = " ".join(prev)
+    EMAIL_STATS[src["name"]] = f"最近 {days} 天找到 {n_mail} 封 LinkedIn 相关邮件，其中 {len(out)} 个职位链接"
+    print(f"  [info] {EMAIL_STATS[src['name']]}")
     return out
 
 
-SOURCE_FUNCS = {"jobsac_search": src_jobsac_search, "rss": src_rss, "page": src_page,
+SOURCE_FUNCS = {"jobsac_search": src_jobsac_search, "rss": src_rss, "page": src_page, "cards": src_cards,
                 "oracle": src_oracle, "email_alerts": src_email_alerts}
 
 
@@ -591,13 +700,160 @@ def render_dashboard(matches, health):
             f"<td>{e(j['closes'])}" + (f"<br><small class=\"bad\">{e(deadline_info(j['closes'])[1])}</small>" if deadline_info(j['closes'])[1] else "") + "</td></tr>")
     hrows = "".join(
         f"<tr><td>{e(n)}</td><td class=\"{'bad' if h['fails'] else 'ok'}\">{'正常' if not h['fails'] else '连续 %d 次异常' % h['fails']}</td>"
-        f"<td>{h['last_count']}</td><td>{e(h.get('last_error', ''))}</td></tr>"
+        f"<td>{h['last_count']}</td><td>{e(h.get('last_error') or h.get('note') or '')}</td></tr>"
         for n, h in sorted(health.items()))
     tpl = (ROOT / "dashboard_template.html").read_text(encoding="utf-8")
     out = (tpl.replace("{{ROWS}}", "\n".join(rows) or '<tr><td colspan="5">还没有记录，等第一次运行完成。</td></tr>')
               .replace("{{HEALTH}}", hrows).replace("{{UPDATED}}", STAMP).replace("{{COUNT}}", str(len(matches))))
     DOCS.mkdir(exist_ok=True)
     (DOCS / "index.html").write_text(out, encoding="utf-8")
+
+
+
+# ================================================================ auto-discovery of university job sites
+ATS_RE = re.compile(r"(?i)https?://[^\s\"'<>]*(oraclecloud\.com/hcmUI/CandidateExperience|tal\.net|successfactors|"
+                    r"sapsf\.eu|eploy\.net|jobtrain|myworkdayjobs\.com|corehr\.com|tribepad|webrecruit|engageats|"
+                    r"ciphr|hireroad|networxrecruitment|stonefish|jobs\.[a-z-]+\.ac\.uk|vacancies\.[a-z-]+\.ac\.uk|"
+                    r"recruitment\.[a-z-]+\.ac\.uk|hr-jobs\.[a-z-]+\.ac\.uk)[^\s\"'<>]*")
+ORACLE_RE = re.compile(r"https?://([a-z0-9.-]+oraclecloud\.com)/hcmUI/CandidateExperience/[a-z_-]+/sites/([A-Za-z0-9_]+)", re.I)
+DISC_PATH = DATA / "discovered_sources.json"
+
+
+def _count_job_links(url, html_text):
+    pat = re.compile(DEFAULT_JOB_LINK)
+    soup = BeautifulSoup(html_text, "html.parser")
+    jobs, ats = set(), set()
+    for a in soup.find_all("a", href=True):
+        u = canonical(urljoin(url, a["href"]))
+        t = norm(a.get_text(" "))
+        if len(t) >= 8 and pat.search(u) and not re.search(r"(?i)facebook|twitter|instagram|linkedin|youtube|tiktok", u):
+            jobs.add(u)
+        if ATS_RE.match(u):
+            ats.add(u)
+    for m in ATS_RE.finditer(html_text):                 # 有些链接写在脚本或按钮里
+        ats.add(m.group(0))
+    return jobs, ats
+
+
+def _probe_page(url):
+    """返回 (职位链接数, 发现的外部招聘系统链接, 是否需要浏览器)。网址打不开就直接放弃，不再开浏览器"""
+    try:
+        html_text = fetch(url, False)
+    except Exception:
+        return 0, set(), False
+    jobs, ats = _count_job_links(url, html_text)
+    if len(jobs) >= 3:
+        return len(jobs), ats, False
+    try:                                                   # 页面存在但职位是 JavaScript 加载的
+        html2 = fetch(url, True)
+        jobs2, ats2 = _count_job_links(url, html2)
+        if len(jobs2) > len(jobs):
+            return len(jobs2), ats | ats2, True
+        ats |= ats2
+    except Exception:
+        pass
+    return len(jobs), ats, False
+
+
+def discover_university(name, info):
+    """依次尝试：已知种子地址 → 常见 RSS 地址 → 常见招聘页 → 招聘页上链接到的外部招聘系统"""
+    tried, found = [], []
+    domains = info.get("domains", [])
+    # 1) RSS（Stonefish 类系统，最稳）
+    for d in domains:
+        for host in (f"jobs.{d}", f"vacancies.{d}", f"www.{d}/jobs", f"hr-jobs.{d}", f"recruitment.{d}"):
+            for path in ("/RSS/rss.aspx", "/rss/rss.aspx"):
+                u = f"https://{host}{path}"
+                tried.append(u)
+                try:
+                    r = requests.get(u, headers=HEADERS, timeout=20)
+                    if r.ok and "<rss" in r.text[:2000].lower():
+                        n = len(feedparser.parse(r.text).entries)
+                        if n >= 3:
+                            return {"type": "rss", "url": u, "count": n}
+                except Exception:
+                    pass
+                break                                       # 同一主机只试一种大小写，减少请求
+    # 2) 招聘页
+    pages = list(info.get("seeds", []))
+    for d in domains:
+        pages += [f"https://jobs.{d}/", f"https://www.{d}/jobs", f"https://www.{d}/jobs/vacancies",
+                  f"https://www.{d}/vacancies", f"https://vacancies.{d}/", f"https://www.{d}/about/jobs",
+                  f"https://www.{d}/work-with-us", f"https://hr-jobs.{d}/"]
+    ats_links = set()
+    for u in dict.fromkeys(pages):
+        tried.append(u)
+        n, ats, render = _probe_page(u)
+        ats_links |= ats
+        if n:
+            found.append({"type": "page", "url": u, "render": render, "count": n})
+        if n >= 10:
+            break
+    # 3) 外部招聘系统
+    for u in list(dict.fromkeys(ats_links))[:8]:
+        m = ORACLE_RE.match(u)
+        if m:
+            src = {"type": "oracle", "host": m.group(1), "site": m.group(2)}
+            tried.append(u)
+            try:
+                n = len(src_oracle(src))
+                if n:
+                    found.append({**src, "count": n})
+            except Exception:
+                pass
+            continue
+        if any(f["type"] == "page" and f.get("url") == u for f in found):
+            continue
+        tried.append(u)
+        n, _, render = _probe_page(u)
+        if n:
+            found.append({"type": "page", "url": u, "render": render, "count": n})
+    if found:
+        best = max(found, key=lambda f: f["count"])
+        if best["count"] >= 3:
+            return best
+    return {"type": None, "tried": tried[:30], "partial": found}
+
+
+def run_discovery():
+    """每周自动为没有手动配置来源的学校找招聘页（每次最多处理 N 所，分几次跑完）"""
+    disc = load_json(DISC_PATH, {})
+    targets = CFG.get("target_universities", {})
+    manual = {x.get("employer") for x in CFG["sources"]
+              if x.get("enabled", True) and x["type"] not in ("jobsac_search", "email_alerts") and not x.get("partial")}
+    stale = (NOW - dt.timedelta(days=CFG.get("discovery", {}).get("refresh_days", 7))).isoformat()
+    todo = [u for u, info in targets.items()
+            if info.get("include", True) and u not in manual
+            and (u not in disc or disc[u].get("checked", "") < stale)]
+    limit = CFG.get("discovery", {}).get("max_per_run", 12)
+    for u in todo[:limit]:
+        print(f"[discover] {u} ...")
+        try:
+            res = discover_university(u, targets[u])
+        except Exception as ex:
+            res = {"type": None, "error": str(ex)[:200]}
+        res["checked"] = NOW.isoformat()
+        disc[u] = res
+        print(f"[discover] {u} -> {res.get('type')} {res.get('url') or res.get('site') or ''} ({res.get('count', 0)})")
+    if todo and not DRY:
+        DATA.mkdir(exist_ok=True)
+        DISC_PATH.write_text(json.dumps(disc, ensure_ascii=False, indent=1), encoding="utf-8")
+    return disc
+
+
+def discovered_sources(disc):
+    out = []
+    manual = {x.get("employer") for x in CFG["sources"]
+              if x.get("enabled", True) and x["type"] not in ("jobsac_search", "email_alerts") and not x.get("partial")}
+    for u, r in disc.items():
+        if not r.get("type") or u in manual:
+            continue
+        if not CFG.get("target_universities", {}).get(u, {}).get("include", True):
+            continue
+        src = {k: v for k, v in r.items() if k in ("type", "url", "host", "site", "render")}
+        src.update({"name": f"{u} 官网（自动发现）", "employer": u})
+        out.append(src)
+    return out
 
 
 # ================================================================ main
@@ -614,7 +870,9 @@ def main():
     by_dedup = {dedup_key(m["title"], m["employer"]): m for m in matches}
     new, fetched = [], 0
 
-    for src in CFG["sources"]:
+    disc = run_discovery() if CFG.get("discovery", {}).get("enabled", True) else load_json(DISC_PATH, {})
+    all_sources = CFG["sources"] + discovered_sources(disc)
+    for src in all_sources:
         if not src.get("enabled", True):
             continue
         name, kind = src["name"], src["type"]
@@ -626,6 +884,7 @@ def main():
             h["fails"] = h["fails"] + 1 if (not cands and empty_is_bad) else 0
             h["last_error"] = ("没有抓到任何职位链接（可能只抓到网站导航，需要换网址）"
                                if (not cands and empty_is_bad) else "")
+            h["note"] = EMAIL_STATS.get(name, "")
             print(f"[ok] {name}: {len(cands)} 条")
         except Exception as ex:
             h["fails"] += 1
@@ -658,6 +917,17 @@ def main():
                 try:
                     if c.get("oracle"):
                         d = oracle_detail(c["oracle"], c["title"])
+                    elif "card_text" in c:
+                        try:
+                            d = parse_detail(c["url"], c["title"], src.get("render", False))
+                            if not title_ok(d["title"]):
+                                d["title"] = c["title"]
+                        except Exception:
+                            d = {"title": c["title"], "head": "", "body": "", "salary": "", "closes": ""}
+                        d["head"] = c["card_text"] + " " + d["head"]
+                        d["body"] = c["card_text"] + " " + d["body"]
+                        d["salary"] = c["card_salary"] or d["salary"]
+                        d["closes"] = c["card_closes"] or d["closes"]
                     else:
                         d = parse_detail(key, c["title"], src.get("render", False))
                 except Exception as ex:
@@ -671,12 +941,16 @@ def main():
             P = CFG["profile"]
             keep_line = P["threshold_keep_email"] if from_email else P["threshold_keep"]
             employer = find_employer(d["head"], src.get("employer", ""))
+            if c.get("college"):
+                employer = f"{employer}（{c['college']}）"
             if from_email:
                 grade_ok, grade_label = True, "LinkedIn 未显示级别，请点开核对"
                 if grades_in(d["salary_src"]):
                     grade_ok, grade_label = grade_check(d["salary_src"], d["salary_src"], employer)
             else:
                 grade_ok, grade_label = grade_check(d["salary"], d["head"], employer)
+                if src.get("skip_grade_check"):
+                    grade_ok, grade_label = True, "学院岗位（薪资常按课时/兼职折算，请看原文）"
             why = ""
             if not role:
                 why = "title"
@@ -708,7 +982,9 @@ def main():
                     m["sources"].append(name)
                 print(f"  = 重复（已由 {m['sources'][0]} 报告）: {d['title']}")
                 continue
-            job = {"url": key, "title": d["title"], "employer": employer, "salary": d["salary"],
+            if re.search(r"(?i)pro rata|\(\d+(\.\d+)? hours?\)|\bhours per week\b|part[- ]time", d["title"] + " " + d["salary"] + " " + c.get("card_text", "")):
+                flags.append("兼职/按课时计薪的岗位：收入可能不足以单独满足英国工作签证的薪资要求，申请前请确认对方是否提供签证担保")
+            job = {"url": c.get("url", key), "title": d["title"], "employer": employer, "salary": d["salary"],
                    "grade": grade_label, "closes": d["closes"], "match": level,
                    "score": score, "reasons": reasons, "flags": flags, "role": role,
                    "days_left": days_left, "deadline_msg": deadline_msg,
@@ -717,7 +993,7 @@ def main():
             new.append(job)
             print(f"  + KEEP[{score}]: {job['title']} | {employer} | {grade_label} | {name}")
 
-    active = {x["name"] for x in CFG["sources"] if x.get("enabled", True)}
+    active = {x["name"] for x in all_sources if x.get("enabled", True)}
     health = {n: h for n, h in health.items() if n in active}       # 删掉已停用/改名的旧来源
 
     # 来源健康检查：连续失败 N 次就提醒（每个来源每天最多提醒一次）
