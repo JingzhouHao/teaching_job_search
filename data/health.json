@@ -1,0 +1,197 @@
+{
+ "jobs.ac.uk 搜索: teaching fellow biochemistry": {
+  "fails": 0,
+  "last_count": 1,
+  "last_error": ""
+ },
+ "jobs.ac.uk 搜索: teaching fellow molecular biology": {
+  "fails": 0,
+  "last_count": 3,
+  "last_error": ""
+ },
+ "jobs.ac.uk 搜索: teaching fellow biophysics": {
+  "fails": 0,
+  "last_count": 1,
+  "last_error": ""
+ },
+ "jobs.ac.uk 搜索: teaching fellow biosciences": {
+  "fails": 0,
+  "last_count": 2,
+  "last_error": ""
+ },
+ "jobs.ac.uk 搜索: teaching fellow biological sciences": {
+  "fails": 0,
+  "last_count": 1,
+  "last_error": ""
+ },
+ "jobs.ac.uk 搜索: teaching fellow life sciences": {
+  "fails": 0,
+  "last_count": 9,
+  "last_error": ""
+ },
+ "jobs.ac.uk 搜索: university teacher biology": {
+  "fails": 0,
+  "last_count": 2,
+  "last_error": ""
+ },
+ "jobs.ac.uk 搜索: teaching associate biochemistry": {
+  "fails": 0,
+  "last_count": 3,
+  "last_error": ""
+ },
+ "jobs.ac.uk 搜索: education and scholarship biosciences": {
+  "fails": 1,
+  "last_count": 0,
+  "last_error": "返回 0 条"
+ },
+ "jobs.ac.uk 搜索: teaching and scholarship biochemistry": {
+  "fails": 0,
+  "last_count": 2,
+  "last_error": ""
+ },
+ "LinkedIn 职位提醒邮件": {
+  "fails": 1,
+  "last_count": 0,
+  "last_error": "未配置 IMAP_USER/IMAP_PASS（或 SMTP_USER/SMTP_PASS）"
+ },
+ "Leeds 官网 RSS": {
+  "fails": 0,
+  "last_count": 40,
+  "last_error": ""
+ },
+ "Southampton 官网 RSS": {
+  "fails": 0,
+  "last_count": 39,
+  "last_error": ""
+ },
+ "Bath 官网 RSS": {
+  "fails": 0,
+  "last_count": 26,
+  "last_error": ""
+ },
+ "Royal Holloway 官网 RSS": {
+  "fails": 0,
+  "last_count": 13,
+  "last_error": ""
+ },
+ "Cambridge 官网": {
+  "fails": 0,
+  "last_count": 322,
+  "last_error": ""
+ },
+ "Cambridge 生物科学学院 RSS": {
+  "fails": 0,
+  "last_count": 1,
+  "last_error": ""
+ },
+ "Oxford 官网": {
+  "fails": 0,
+  "last_count": 3,
+  "last_error": ""
+ },
+ "Imperial 官网": {
+  "fails": 0,
+  "last_count": 102,
+  "last_error": ""
+ },
+ "UCL 官网": {
+  "fails": 0,
+  "last_count": 89,
+  "last_error": ""
+ },
+ "KCL 官网": {
+  "fails": 0,
+  "last_count": 94,
+  "last_error": ""
+ },
+ "Edinburgh 官网": {
+  "fails": 0,
+  "last_count": 20,
+  "last_error": ""
+ },
+ "Manchester 官网": {
+  "fails": 0,
+  "last_count": 27,
+  "last_error": ""
+ },
+ "Bristol 官网": {
+  "fails": 0,
+  "last_count": 83,
+  "last_error": ""
+ },
+ "Birmingham 官网": {
+  "fails": 0,
+  "last_count": 46,
+  "last_error": ""
+ },
+ "Glasgow 官网": {
+  "fails": 0,
+  "last_count": 43,
+  "last_error": ""
+ },
+ "Sheffield 官网": {
+  "fails": 0,
+  "last_count": 135,
+  "last_error": ""
+ },
+ "Nottingham 官网": {
+  "fails": 0,
+  "last_count": 115,
+  "last_error": ""
+ },
+ "Newcastle 官网": {
+  "fails": 0,
+  "last_count": 22,
+  "last_error": ""
+ },
+ "Exeter 官网": {
+  "fails": 0,
+  "last_count": 20,
+  "last_error": ""
+ },
+ "Warwick 官网": {
+  "fails": 0,
+  "last_count": 52,
+  "last_error": ""
+ },
+ "York 官网": {
+  "fails": 0,
+  "last_count": 32,
+  "last_error": ""
+ },
+ "Durham 官网": {
+  "fails": 0,
+  "last_count": 84,
+  "last_error": ""
+ },
+ "Cardiff 官网": {
+  "fails": 0,
+  "last_count": 25,
+  "last_error": ""
+ },
+ "Liverpool 官网": {
+  "fails": 0,
+  "last_count": 20,
+  "last_error": ""
+ },
+ "QMUL 官网": {
+  "fails": 0,
+  "last_count": 135,
+  "last_error": ""
+ },
+ "QUB 官网": {
+  "fails": 0,
+  "last_count": 114,
+  "last_error": ""
+ },
+ "St Andrews 官网": {
+  "fails": 0,
+  "last_count": 22,
+  "last_error": ""
+ },
+ "Dundee 官网": {
+  "fails": 1,
+  "last_count": 0,
+  "last_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.dundee.ac.uk/jobs\", waiting until \"networkidle\"\n"
+ }
+}
