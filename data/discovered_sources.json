@@ -1,0 +1,122 @@
+{
+ "Imperial College London": {
+  "type": "page",
+  "url": "https://www.imperial.ac.uk/jobs/search-jobs/",
+  "render": true,
+  "count": 12,
+  "checked": "2026-12-04T22:02:55.240343+00:00"
+ },
+ "King's College London": {
+  "type": null,
+  "tried": [
+   "https://jobs.kcl.ac.uk/RSS/rss.aspx",
+   "https://vacancies.kcl.ac.uk/RSS/rss.aspx",
+   "https://www.kcl.ac.uk/jobs/RSS/rss.aspx",
+   "https://hr-jobs.kcl.ac.uk/RSS/rss.aspx",
+   "https://recruitment.kcl.ac.uk/RSS/rss.aspx",
+   "https://jobs.kcl.ac.uk/",
+   "https://www.kcl.ac.uk/jobs",
+   "https://www.kcl.ac.uk/jobs/vacancies",
+   "https://www.kcl.ac.uk/vacancies",
+   "https://vacancies.kcl.ac.uk/",
+   "https://www.kcl.ac.uk/about/jobs",
+   "https://www.kcl.ac.uk/work-with-us",
+   "https://hr-jobs.kcl.ac.uk/",
+   "https://jobs.kcl.ac.uk/study/ciel",
+   "https://jobs.kcl.ac.uk/students",
+   "https://jobs.kcl.ac.uk/law",
+   "https://jobs.kcl.ac.uk/research/funding",
+   "https://jobs.kcl.ac.uk/jobs/your-career-at-kings",
+   "https://jobs.kcl.ac.uk/terms",
+   "https://jobs.kcl.ac.uk/research/research-environment",
+   "https://jobs.kcl.ac.uk/new-students"
+  ],
+  "partial": [],
+  "checked": "2026-12-04T22:02:55.240343+00:00"
+ },
+ "University of Liverpool": {
+  "type": null,
+  "tried": [
+   "https://jobs.liverpool.ac.uk/RSS/rss.aspx",
+   "https://vacancies.liverpool.ac.uk/RSS/rss.aspx",
+   "https://www.liverpool.ac.uk/jobs/RSS/rss.aspx",
+   "https://hr-jobs.liverpool.ac.uk/RSS/rss.aspx",
+   "https://recruitment.liverpool.ac.uk/RSS/rss.aspx",
+   "https://jobs.liverpool.ac.uk/",
+   "https://www.liverpool.ac.uk/jobs",
+   "https://www.liverpool.ac.uk/jobs/vacancies",
+   "https://www.liverpool.ac.uk/vacancies",
+   "https://vacancies.liverpool.ac.uk/",
+   "https://www.liverpool.ac.uk/about/jobs",
+   "https://www.liverpool.ac.uk/work-with-us",
+   "https://hr-jobs.liverpool.ac.uk/",
+   "https://my.corehr.com/pls/coreportal_ulivp/"
+  ],
+  "partial": [],
+  "checked": "2026-12-04T22:02:55.240343+00:00"
+ },
+ "University of Oxford": {
+  "type": null,
+  "tried": [
+   "https://jobs.ox.ac.uk/RSS/rss.aspx",
+   "https://vacancies.ox.ac.uk/RSS/rss.aspx",
+   "https://www.ox.ac.uk/jobs/RSS/rss.aspx",
+   "https://hr-jobs.ox.ac.uk/RSS/rss.aspx",
+   "https://recruitment.ox.ac.uk/RSS/rss.aspx",
+   "https://my.corehr.com/pls/uoxrecruit/erq_search_package.search_form?p_company=10&p_internal_external=E",
+   "https://jobs.ox.ac.uk/",
+   "https://www.ox.ac.uk/jobs",
+   "https://www.ox.ac.uk/jobs/vacancies",
+   "https://www.ox.ac.uk/vacancies",
+   "https://vacancies.ox.ac.uk/",
+   "https://www.ox.ac.uk/about/jobs",
+   "https://www.ox.ac.uk/work-with-us",
+   "https://hr-jobs.ox.ac.uk/",
+   "https://www.jobs.ox.ac.uk/oxford-colleges/",
+   "https://my.corehr.com/pls/uoxrecruit/erq_search_package.search_form?p_company=10&p_internal_external=E",
+   "https://jobs.ox.ac.uk/"
+  ],
+  "partial": [],
+  "checked": "2026-12-04T22:02:55.240343+00:00"
+ },
+ "Queen's University Belfast": {
+  "type": null,
+  "tried": [
+   "https://jobs.qub.ac.uk/RSS/rss.aspx",
+   "https://vacancies.qub.ac.uk/RSS/rss.aspx",
+   "https://www.qub.ac.uk/jobs/RSS/rss.aspx",
+   "https://hr-jobs.qub.ac.uk/RSS/rss.aspx",
+   "https://recruitment.qub.ac.uk/RSS/rss.aspx",
+   "https://jobs.qub.ac.uk/",
+   "https://www.qub.ac.uk/jobs",
+   "https://www.qub.ac.uk/jobs/vacancies",
+   "https://www.qub.ac.uk/vacancies",
+   "https://vacancies.qub.ac.uk/",
+   "https://www.qub.ac.uk/about/jobs",
+   "https://www.qub.ac.uk/work-with-us",
+   "https://hr-jobs.qub.ac.uk/"
+  ],
+  "partial": [],
+  "checked": "2026-12-04T22:02:55.240343+00:00"
+ },
+ "University of Warwick": {
+  "type": null,
+  "tried": [
+   "https://jobs.warwick.ac.uk/RSS/rss.aspx",
+   "https://vacancies.warwick.ac.uk/RSS/rss.aspx",
+   "https://www.warwick.ac.uk/jobs/RSS/rss.aspx",
+   "https://hr-jobs.warwick.ac.uk/RSS/rss.aspx",
+   "https://recruitment.warwick.ac.uk/RSS/rss.aspx",
+   "https://jobs.warwick.ac.uk/",
+   "https://www.warwick.ac.uk/jobs",
+   "https://www.warwick.ac.uk/jobs/vacancies",
+   "https://www.warwick.ac.uk/vacancies",
+   "https://vacancies.warwick.ac.uk/",
+   "https://www.warwick.ac.uk/about/jobs",
+   "https://www.warwick.ac.uk/work-with-us",
+   "https://hr-jobs.warwick.ac.uk/"
+  ],
+  "partial": [],
+  "checked": "2026-12-04T22:02:55.240343+00:00"
+ }
+}

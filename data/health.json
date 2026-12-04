@@ -2,204 +2,250 @@
  "jobs.ac.uk 搜索: teaching fellow biochemistry": {
   "fails": 0,
   "last_count": 1,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "jobs.ac.uk 搜索: teaching fellow molecular biology": {
   "fails": 0,
   "last_count": 3,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "jobs.ac.uk 搜索: teaching fellow biophysics": {
   "fails": 0,
   "last_count": 1,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "jobs.ac.uk 搜索: teaching fellow biosciences": {
   "fails": 0,
   "last_count": 2,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "jobs.ac.uk 搜索: teaching fellow biological sciences": {
   "fails": 0,
   "last_count": 1,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "jobs.ac.uk 搜索: teaching fellow life sciences": {
   "fails": 0,
   "last_count": 10,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "jobs.ac.uk 搜索: university teacher biology": {
   "fails": 0,
   "last_count": 2,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "jobs.ac.uk 搜索: teaching associate biochemistry": {
   "fails": 0,
   "last_count": 3,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "jobs.ac.uk 搜索: education and scholarship biosciences": {
   "fails": 0,
   "last_count": 0,
   "last_error": "",
-  "warned_on": "2026-12-04"
+  "warned_on": "2026-12-04",
+  "note": ""
  },
  "jobs.ac.uk 搜索: teaching and scholarship biochemistry": {
   "fails": 0,
   "last_count": 2,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "LinkedIn 职位提醒邮件": {
   "fails": 0,
   "last_count": 0,
   "last_error": "",
-  "warned_on": "2026-12-04"
+  "warned_on": "2026-12-04",
+  "note": "最近 3 天找到 2 封 LinkedIn 相关邮件，其中 0 个职位链接"
  },
  "Leeds 官网 RSS": {
   "fails": 0,
   "last_count": 43,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "Southampton 官网 RSS": {
   "fails": 0,
   "last_count": 42,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "Bath 官网 RSS": {
   "fails": 0,
   "last_count": 26,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "Royal Holloway 官网 RSS": {
   "fails": 0,
   "last_count": 14,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "Cambridge 官网": {
   "fails": 0,
   "last_count": 182,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "Cambridge 生物科学学院 RSS": {
   "fails": 0,
   "last_count": 1,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "UCL 官网": {
   "fails": 0,
   "last_count": 12,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "Manchester 官网": {
   "fails": 0,
   "last_count": 12,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "Bristol 官网": {
   "fails": 0,
   "last_count": 12,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "Exeter 官网": {
   "fails": 0,
   "last_count": 12,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "Cardiff 官网": {
   "fails": 0,
   "last_count": 12,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "QMUL 官网": {
   "fails": 0,
   "last_count": 42,
-  "last_error": ""
- },
- "St Andrews 官网": {
-  "fails": 1,
-  "last_count": 0,
-  "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）"
+  "last_error": "",
+  "note": ""
  },
  "jobs.ac.uk 搜索: lecturer biochemistry": {
   "fails": 0,
   "last_count": 4,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "jobs.ac.uk 搜索: lecturer biophysics": {
   "fails": 0,
   "last_count": 4,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "jobs.ac.uk 搜索: lecturer molecular biology": {
   "fails": 0,
   "last_count": 6,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "jobs.ac.uk 搜索: lecturer biosciences": {
   "fails": 0,
   "last_count": 6,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "jobs.ac.uk 搜索: lecturer structural biology": {
   "fails": 0,
   "last_count": 3,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "jobs.ac.uk 搜索: assistant professor biochemistry": {
   "fails": 0,
   "last_count": 8,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "jobs.ac.uk 搜索: departmental lecturer": {
   "fails": 0,
   "last_count": 0,
   "last_error": "",
-  "warned_on": "2026-12-04"
+  "warned_on": "2026-12-04",
+  "note": ""
  },
  "Birmingham 官网（Oracle 招聘系统）": {
   "fails": 0,
   "last_count": 42,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "Durham 官网（Oracle 招聘系统）": {
   "fails": 0,
   "last_count": 4,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "Edinburgh 官网（Oracle 招聘系统）": {
   "fails": 0,
   "last_count": 62,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "Sheffield 官网（学术岗列表）": {
   "fails": 0,
   "last_count": 10,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "Newcastle 官网（学术岗列表）": {
   "fails": 0,
   "last_count": 4,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "York 官网（当前职位列表）": {
   "fails": 0,
   "last_count": 37,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "Glasgow 官网（招聘系统）": {
   "fails": 0,
   "last_count": 12,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
  "Nottingham 官网 RSS": {
   "fails": 0,
   "last_count": 92,
-  "last_error": ""
+  "last_error": "",
+  "note": ""
  },
- "Nottingham 官网（分类列表）": {
+ "Oxford 各学院联合招聘页（Conference of Colleges）": {
   "fails": 0,
-  "last_count": 92,
-  "last_error": ""
+  "last_count": 18,
+  "last_error": "",
+  "note": ""
+ },
+ "Cambridge 各学院及附属机构招聘页": {
+  "fails": 1,
+  "last_count": 0,
+  "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
+  "note": ""
+ },
+ "Imperial College London 官网（自动发现）": {
+  "fails": 0,
+  "last_count": 12,
+  "last_error": "",
+  "note": ""
  }
 }
