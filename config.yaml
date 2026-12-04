@@ -32,13 +32,15 @@ sources:
   - {name: "jobs.ac.uk 搜索: departmental lecturer", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=departmental+lecturer+biochemistry&sortOrder=1&pageSize=100"}
 
   # ---- LinkedIn（通过你邮箱里的 LinkedIn 职位提醒邮件）----
-  - {name: "LinkedIn 职位提醒邮件", type: email_alerts, senders: ["linkedin.com"], days_back: 3, folder: "INBOX", enabled: true}
+  - {name: "LinkedIn 职位提醒邮件", type: email_alerts, days_back: 3, enabled: true}   # Gmail 会自动搜"所有邮件"，转发来的也能读
 
   # ---- 大学官网：RSS（已确认可用）----
   - {name: "Leeds 官网 RSS", type: rss, url: "https://jobs.leeds.ac.uk/rss/rss.aspx", employer: "University of Leeds"}
   - {name: "Southampton 官网 RSS", type: rss, url: "https://jobs.soton.ac.uk/RSS/rss.aspx", employer: "University of Southampton"}
   - {name: "Bath 官网 RSS", type: rss, url: "https://www.bath.ac.uk/jobs/rss/rss.aspx", employer: "University of Bath"}
-  - {name: "Royal Holloway 官网 RSS", type: rss, url: "https://jobs.royalholloway.ac.uk/RSS/rss.aspx", employer: "Royal Holloway"}
+  - {name: "Royal Holloway 官网 RSS", type: rss, url: "https://jobs.royalholloway.ac.uk/RSS/rss.aspx", employer: "Royal Holloway, University of London"}
+  - {name: "Oxford 各学院联合招聘页（Conference of Colleges）", type: cards, url: "https://collegevacancies.site.ox.ac.uk/academic-vacancies", heading: "h3", employer: "University of Oxford", skip_grade_check: true, partial: true}
+  - {name: "Cambridge 各学院及附属机构招聘页", type: page, render: true, url: "https://www.jobs.cam.ac.uk/college/", employer: "University of Cambridge", link_pattern: 'jobs\.cam\.ac\.uk/job/\d+', skip_grade_check: true}
   - {name: "Cambridge 生物科学学院 RSS", type: rss, url: "http://www.jobs.cam.ac.uk/job/?unit=u00199&format=rss", employer: "University of Cambridge"}
 
   # ---- 大学官网：列表页（已确认能抓到职位链接）----
@@ -61,14 +63,8 @@ sources:
   # ---- 大学官网：第三次调整（待下次运行确认）----
   - {name: "Sheffield 官网（学术岗列表）", type: page, render: true, url: "https://jobsite.sheffield.ac.uk/go/Academic%2C-Research-and-Teaching-Careers/9366655/", employer: "University of Sheffield", link_pattern: '/job/[^/]+/\d+'}
   - {name: "Nottingham 官网 RSS", type: rss, url: "https://jobs.nottingham.ac.uk/RSS/rss.aspx", employer: "University of Nottingham"}
-  - {name: "Nottingham 官网（分类列表）", type: page, render: true, url: "https://jobs.nottingham.ac.uk/vacancies.aspx", employer: "University of Nottingham", follow_pattern: 'vacancies\.aspx\?cat=\d+', link_pattern: 'vacanc(y|ies)\.aspx\?ref='}
-  - {name: "St Andrews 官网", type: page, render: true, url: "https://www.vacancies.st-andrews.ac.uk/", employer: "University of St Andrews", link_pattern: 'Vacancy/.*enc='}
 
-  # ---- 暂时停用：没找到可抓取的地址（这些学校的职位基本都会同步到 jobs.ac.uk）----
-  - {name: "Oxford 官网", type: page, render: true, url: "https://jobs.ox.ac.uk/", employer: "University of Oxford", enabled: false}
-  - {name: "Warwick 官网", type: page, render: true, url: "https://warwick.ac.uk/vacancies", employer: "University of Warwick", enabled: false}
-  - {name: "QUB 官网", type: page, render: true, url: "https://www.qub.ac.uk/jobs/", employer: "Queen's University Belfast", enabled: false}
-  - {name: "Dundee 官网", type: page, render: true, url: "https://www.dundee.ac.uk/jobs", employer: "University of Dundee", enabled: false}
+
   # 想加其他学校：照上面格式加一行（能找到 RSS 的优先用 type: rss）
 
 # ---------- 2. 职位名称（标题必须包含其一）----------
@@ -91,18 +87,28 @@ title_keywords:
   - "education focused"
   - "learning and teaching fellow"
   - "assistant teaching professor"     # Cambridge 新的教学岗名称
+  # Oxford / Cambridge 学院的入门教学岗
+  - "stipendiary lectur"               # Oxford 学院 Stipendiary Lecturer/Lectureship（固定期限，以辅导课为主）
+  - "college lectur"
+  - "teaching officer"                 # Cambridge 学院 College (Associate) Teaching Officer
+  - "career development fellow"        # Oxford 学院/院系的早期职业教学科研岗
+  - "director of studies"
 
 # 教学+科研的 Lecturer / Assistant Professor 岗：能积累教学经验，通知中单独标注
 # 学科筛选规则同上：标题写了别的学科一律排除
 include_lecturer_roles: true
 lecturer_title_keywords:
   - "lecturer"
+  - "lectureship"
   - "assistant professor"
 
 # 标题含以下任意词则排除（资深岗位、非教学岗位、学生岗位）
 # 另外：标题含 professor 但不是 assistant professor 的一律排除（代码里处理）
 title_exclude:
   - "senior"
+  - "visiting"
+  - "non-stipendiary"
+  - "warden"
   - "principal"
   - "reader"
   - "head of"
@@ -208,6 +214,20 @@ profile:
     - "departmental lecturer"
     - "lecturer"
     - "assistant teaching professor"
+    - "stipendiary lectureship"
+    - "stipendiary lecturership"
+    - "stipendiary lecturer"
+    - "college lectureship"
+    - "college lecturer"
+    - "lectureship"
+    - "college associate teaching officer"
+    - "college teaching officer"
+    - "teaching officer"
+    - "career development fellowship"
+    - "career development fellow"
+    - "director of studies"
+    - "fellowship"
+    - "college"
     - "assistant professor"
     - "professor"
     - "university teacher"
@@ -441,62 +461,249 @@ grade_max_by_employer:
 salary_fallback_min: 31000
 salary_fallback_max: 62000
 
-# ---------- 5. 大学 ----------
-# employer_filter: true = 只要下表里的大学；false = 全英国都要
-employer_filter: true
-universities:
-  # Russell Group
-  - "University of Birmingham"
-  - "University of Bristol"
-  - "University of Cambridge"
-  - "Cardiff University"
-  - "Durham University"
-  - "University of Edinburgh"
-  - "University of Exeter"
-  - "University of Glasgow"
-  - "Imperial College London"
-  - "King's College London"
-  - "University of Leeds"
-  - "University of Liverpool"
-  - "London School of Economics"
-  - "University of Manchester"
-  - "Newcastle University"
-  - "University of Nottingham"
-  - "University of Oxford"
-  - "Queen Mary University of London"
-  - "Queen's University Belfast"
-  - "University of Sheffield"
-  - "University of Southampton"
-  - "University College London"
-  - "UCL"
-  - "University of Warwick"
-  - "University of York"
-  # 其他研究密集型大学（按需增删）
-  - "University of Bath"
-  - "University of St Andrews"
-  - "Lancaster University"
-  - "Loughborough University"
-  - "University of Sussex"
-  - "University of Leicester"
-  - "University of Surrey"
-  - "University of Reading"
-  - "University of Dundee"
-  - "University of Aberdeen"
-  - "University of Strathclyde"
-  - "University of Kent"
-  - "University of East Anglia"
-  - "University of Essex"
-  - "Royal Holloway"
-  - "Birkbeck"
-  - "Heriot-Watt University"
-  - "University of Stirling"
-  - "Swansea University"
-  - "Aston University"
-  - "Keele University"
-  - "Brunel University"
-  - "City St George's"
-  - "University of Hull"
-  - "University of Plymouth"
+# ---------- 5. 目标大学（来自你提供的 University_list.xlsx，共 56 所）----------
+# include: true = 有生化/生物物理相关院系，纳入监控；false = 不纳入（理由见 note）。改成 true/false 即可增删
+# domains: 用于自动寻找该校招聘网站；seeds: 已知的招聘页地址（可选）
+# 没有在 sources 里手动配置的学校，程序每周会自动寻找其官网招聘页（结果见 data/discovered_sources.json）
+employer_filter: true          # true = 只看下面 include: true 的学校
+discovery:
+  enabled: true
+  max_per_run: 6               # 每次运行最多探测几所学校（约 4 次运行即可全部探测完）
+  refresh_days: 7              # 每周重新探测一次，应对学校换招聘系统
+target_universities:
+  "University of Birmingham":
+    include: true
+    domains: ["birmingham.ac.uk"]
+    note: "School of Biosciences（含生化）"
+  "University of Bristol":
+    include: true
+    domains: ["bristol.ac.uk"]
+    note: "School of Biochemistry"
+  "University of Cambridge":
+    include: true
+    domains: ["cam.ac.uk"]
+    note: "Department of Biochemistry"
+  "Cardiff University":
+    include: true
+    domains: ["cardiff.ac.uk"]
+    note: "School of Biosciences（含生化）"
+  "Durham University":
+    include: true
+    domains: ["durham.ac.uk"]
+    note: "Department of Biosciences（分子/细胞方向，有生物物理研究）"
+  "University of Edinburgh":
+    include: true
+    domains: ["ed.ac.uk"]
+    note: "School of Biological Sciences（含生化）"
+  "University of Exeter":
+    include: true
+    domains: ["exeter.ac.uk"]
+    note: "Biosciences（有 Biochemistry 学位）"
+  "University of Glasgow":
+    include: true
+    domains: ["gla.ac.uk"]
+    note: "School of Molecular Biosciences"
+  "Imperial College London":
+    include: true
+    domains: ["imperial.ac.uk"]
+    note: "Department of Life Sciences（含生化、结构生物学）"
+    seeds: ["https://www.imperial.ac.uk/jobs/search-jobs/"]
+  "King's College London":
+    include: true
+    domains: ["kcl.ac.uk"]
+    note: "Randall Centre for Cell & Molecular Biophysics"
+  "University of Leeds":
+    include: true
+    domains: ["leeds.ac.uk"]
+    note: "School of Molecular & Cellular Biology / Astbury Centre（生物物理）"
+  "University of Liverpool":
+    include: true
+    domains: ["liverpool.ac.uk"]
+    note: "Biochemistry & Systems Biology"
+  "University of Manchester":
+    include: true
+    domains: ["manchester.ac.uk"]
+    note: "School of Biological Sciences（含生化）"
+  "Newcastle University":
+    include: true
+    domains: ["ncl.ac.uk"]
+    note: "Biosciences Institute（含生化）"
+  "University of Nottingham":
+    include: true
+    domains: ["nottingham.ac.uk"]
+    note: "School of Life Sciences（含生化）"
+  "University of Oxford":
+    include: true
+    domains: ["ox.ac.uk"]
+    note: "Department of Biochemistry"
+    seeds: ["https://my.corehr.com/pls/uoxrecruit/erq_search_package.search_form?p_company=10&p_internal_external=E"]
+  "Queen Mary University of London":
+    include: true
+    domains: ["qmul.ac.uk"]
+    note: "School of Biological & Behavioural Sciences（含生化）"
+  "Queen's University Belfast":
+    include: true
+    domains: ["qub.ac.uk"]
+    note: "School of Biological Sciences（存疑：是否有独立生化学位）"
+  "University of Sheffield":
+    include: true
+    domains: ["sheffield.ac.uk"]
+    note: "School of Biosciences（含 Molecular Biology & Biotechnology）"
+  "University of Southampton":
+    include: true
+    domains: ["southampton.ac.uk", "soton.ac.uk"]
+    note: "School of Biological Sciences（含生化）"
+  "University College London":
+    include: true
+    domains: ["ucl.ac.uk"]
+    note: "Structural & Molecular Biology / ISMB"
+    aliases: ["UCL"]
+  "University of Warwick":
+    include: true
+    domains: ["warwick.ac.uk"]
+    note: "School of Life Sciences（含生化）"
+  "University of York":
+    include: true
+    domains: ["york.ac.uk"]
+    note: "Department of Biology（含生化、结构生物学）"
+  "University of St Andrews":
+    include: true
+    domains: ["st-andrews.ac.uk"]
+    note: "School of Biology（生化/生物分子科学）"
+    seeds: ["https://www.vacancies.st-andrews.ac.uk/"]
+  "University of Bath":
+    include: true
+    domains: ["bath.ac.uk"]
+    note: "Department of Life Sciences（含生化）"
+  "University of Dundee":
+    include: true
+    domains: ["dundee.ac.uk"]
+    note: "School of Life Sciences（生化很强）"
+  "University of Aberdeen":
+    include: true
+    domains: ["abdn.ac.uk"]
+    note: "School of Medicine, Medical Sciences & Nutrition / Biological Sciences（存疑）"
+  "Lancaster University":
+    include: true
+    domains: ["lancaster.ac.uk", "lancs.ac.uk"]
+    note: "Biomedical & Life Sciences（有 Biochemistry 学位）"
+    seeds: ["https://hr-jobs.lancs.ac.uk/"]
+  "University of Leicester":
+    include: true
+    domains: ["le.ac.uk"]
+    note: "Molecular & Cell Biology（含生化）"
+  "University of East Anglia":
+    include: true
+    domains: ["uea.ac.uk"]
+    note: "School of Biological Sciences（含生化）"
+  "University of Sussex":
+    include: true
+    domains: ["sussex.ac.uk"]
+    note: "School of Life Sciences（含生化）"
+  "University of Surrey":
+    include: true
+    domains: ["surrey.ac.uk"]
+    note: "School of Biosciences（含生化）"
+  "University of Reading":
+    include: true
+    domains: ["reading.ac.uk"]
+    note: "School of Biological Sciences（含生化）"
+  "University of Kent":
+    include: true
+    domains: ["kent.ac.uk"]
+    note: "School of Biosciences（含生化）"
+  "University of Essex":
+    include: true
+    domains: ["essex.ac.uk"]
+    note: "School of Life Sciences（含生化）"
+  "Royal Holloway, University of London":
+    include: true
+    domains: ["royalholloway.ac.uk"]
+    note: "Department of Biological Sciences（含生化）"
+    aliases: ["Royal Holloway"]
+  "Birkbeck, University of London":
+    include: true
+    domains: ["bbk.ac.uk"]
+    note: "Biological Sciences / ISMB（结构与分子生物学）"
+    aliases: ["Birkbeck"]
+  "University of Strathclyde":
+    include: true
+    domains: ["strath.ac.uk"]
+    note: "Institute of Pharmacy & Biomedical Sciences（含生化）"
+  "Heriot-Watt University":
+    include: true
+    domains: ["hw.ac.uk"]
+    note: "Biological Sciences（存疑：生化方向较少）"
+  "Swansea University":
+    include: true
+    domains: ["swansea.ac.uk"]
+    note: "Biosciences / Medical School（有 Biochemistry 学位）"
+  "Aberystwyth University":
+    include: true
+    domains: ["aber.ac.uk"]
+    note: "Life Sciences（有 Biochemistry 学位）"
+  "Bangor University":
+    include: true
+    domains: ["bangor.ac.uk"]
+    note: "School of Natural Sciences（存疑）"
+  "University of Hull":
+    include: true
+    domains: ["hull.ac.uk"]
+    note: "Biomedical & Life Sciences（存疑）"
+  "Keele University":
+    include: true
+    domains: ["keele.ac.uk"]
+    note: "School of Life Sciences（有 Biochemistry 学位）"
+  "Aston University":
+    include: true
+    domains: ["aston.ac.uk"]
+    note: "School of Biosciences（含生化）"
+  "Brunel University of London":
+    include: true
+    domains: ["brunel.ac.uk"]
+    note: "Biosciences（有生物医学-生化方向，存疑）"
+    aliases: ["Brunel University"]
+  "Loughborough University":
+    include: false
+    domains: ["lboro.ac.uk"]
+    note: "没有生化/生物物理院系（只有运动与人体生物学）"
+  "University of Stirling":
+    include: false
+    domains: ["stir.ac.uk"]
+    note: "只有生物学/环境科学，没有生化"
+  "University of Plymouth":
+    include: false
+    domains: ["plymouth.ac.uk"]
+    note: "以生物医学/海洋生物为主，没有生化院系"
+  "Ulster University":
+    include: false
+    domains: ["ulster.ac.uk"]
+    note: "以生物医学科学为主，没有生化院系"
+  "City St George's, University of London":
+    include: false
+    domains: ["citystgeorges.ac.uk"]
+    note: "以医学/生物医学为主，没有生化院系"
+    aliases: ["City St George's"]
+  "The Open University":
+    include: false
+    domains: ["open.ac.uk"]
+    note: "远程教学，教学岗多为兼职 Associate Lecturer"
+  "Royal Veterinary College":
+    include: false
+    domains: ["rvc.ac.uk"]
+    note: "兽医学院"
+  "London School of Hygiene & Tropical Medicine":
+    include: false
+    domains: ["lshtm.ac.uk"]
+    note: "公共卫生研究生院，无本科生化教学"
+  "The Institute of Cancer Research":
+    include: false
+    domains: ["icr.ac.uk"]
+    note: "研究机构，无本科教学岗"
+  "Cranfield University":
+    include: false
+    domains: ["cranfield.ac.uk"]
+    note: "工程/管理类研究生院"
 
 # ---------- 6. 通知 ----------
 notify:
