@@ -19,7 +19,7 @@ import sys
 import time
 from email.mime.text import MIMEText
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import unquote, urljoin
 
 import feedparser
 import requests
@@ -69,8 +69,12 @@ def fetch(url, render=False):
         _browser = sync_playwright().start().chromium.launch()
     page = _browser.new_page(user_agent=HEADERS["User-Agent"])
     try:
-        page.goto(url, wait_until="networkidle", timeout=60000)
-        page.wait_for_timeout(2000)
+        page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        try:
+            page.wait_for_load_state("networkidle", timeout=15000)
+        except Exception:
+            pass                                    # 有些网站一直有后台请求，等不到 networkidle 也继续
+        page.wait_for_timeout(3000)
         return page.content()
     finally:
         page.close()
@@ -83,7 +87,7 @@ def canonical(url):
     m = LINKEDIN_RE.search(url or "")
     if m:
         return f"https://www.linkedin.com/jobs/view/{m.group(1)}"
-    return (url or "").split("#")[0].strip()
+    return unquote((url or "").split("#")[0].strip())
 
 
 def dedup_key(title, employer):
@@ -121,7 +125,7 @@ def classify_title(title):
     t = low(title)
     if not t or any(x in t for x in CFG["title_exclude"]):
         return None
-    if "professor" in t and "assistant professor" not in t:
+    if "professor" in t and not any(x in t for x in ("assistant professor", "assistant teaching professor")):
         return None
     if title_subject(title)[0] == "other":             # 标题写了别的学科：直接不要
         return None
@@ -159,8 +163,22 @@ def departments(head):
     out = []
     for m in DEPT_RE.finditer(head[:1500]):
         d = re.split(r"\s(?:Location|Salary|Hours|Contract|Closes|Placed|Job|Ref|Reference|Grade|Based|Campus|We|The|This|Are|Is)\b", m.group(1))[0]
-        out.append(norm(d))
+        keep = []
+        for w in d.split():
+            if w[:1].isupper() or w.lower() in ("and", "&", "of", "for"):
+                keep.append(w)
+            else:
+                break
+        while keep and keep[-1].lower() in ("and", "&", "of", "for"):
+            keep.pop()
+        if keep:
+            out.append(" ".join(keep))
     return out
+
+
+def explain(phrases):
+    ex = CFG.get("phrase_explanations", {})
+    return [f"{p}：{ex[p]}" if p in ex else p for p in phrases]
 
 
 def score_job(title, head, body, from_email=False, role="teaching"):
@@ -222,16 +240,22 @@ def score_job(title, head, body, from_email=False, role="teaching"):
         offb = _hits(body, P["off_profile_body"])
         if offb:
             score -= min(2 * len(offb), 4)
-            flags.append("偏医学/整体动物/野外方向：" + ", ".join(offb[:3]))
+            flags.append("偏医学/整体动物/野外方向（与你的分子/生化背景距离较远）：" + ", ".join(offb[:3]))
     senior = _hits(body, P["senior_requirement_phrases"])
     if senior:
         score -= min(2 * len(senior), 6)
-        flags.append("可能要求较资深经验：" + ", ".join(senior[:3]))
+        flags.append("要求较资深的教学经历（你目前是 2 年 TA）")
+        flags += ["　· " + x for x in explain(senior[:4])]
     if role == "research":
         heavy = _hits(body, P["research_heavy_phrases"])
         if heavy:
             score -= min(2 * len(heavy), 4)
-            flags.append("科研要求较高：" + ", ".join(heavy[:3]))
+            if len(heavy) >= 2:
+                flags.append("这是标准的科研型讲师岗：通常默认你已有博士后经历、独立课题和经费来源，"
+                             "应届博士竞争力很低；除非广告明确写欢迎应届博士，否则投入产出比不高")
+            else:
+                flags.append("有科研方面的要求：")
+            flags += ["　· " + x for x in explain(heavy[:4])]
         teach = _hits(body, P["teaching_emphasis_phrases"])
         if teach:
             score += 1
@@ -342,21 +366,60 @@ def src_rss(src):
             for e in feed.entries if e.get("link")}
 
 
+DEFAULT_JOB_LINK = r"(?i)(job|vacanc|requisition|/opp/|posting|position|detail).*\d{3,}|/\d{3,}/"
+
+
 def src_page(src):
-    """大学官网招聘列表页：收集所有链接，标题过滤放到后面统一做"""
+    """大学官网招聘列表页：只收"像职位详情页"的链接（导航、社交媒体链接不算）"""
     out = {}
+    pat = re.compile(src.get("link_pattern") or DEFAULT_JOB_LINK)
     soup = BeautifulSoup(fetch(src["url"], src.get("render", False)), "html.parser")
     for a in soup.find_all("a", href=True):
         href = a["href"]
-        if href.startswith(("mailto:", "javascript:", "#")):
+        if href.startswith(("mailto:", "javascript:", "#", "tel:")):
             continue
         t = norm(a.get_text(" ")) or norm(a.get("title", "")) or norm(a.get("aria-label", ""))
         if len(t) < 8:
             continue
         key = canonical(urljoin(src["url"], href))
+        if not pat.search(key):
+            continue
         if key not in out or len(t) > len(out[key]["title"]):
             out[key] = {"url": key, "title": t}
     return out
+
+
+def src_oracle(src):
+    """Oracle Recruiting Cloud（Birmingham、Durham 等）：直接调用其公开的职位接口"""
+    host, site = src["host"], src["site"]
+    api = (f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true"
+           f"&expand=requisitionList&finder=findReqs;siteNumber={site},limit=200,sortBy=POSTING_DATES_DESC")
+    r = requests.get(api, headers=HEADERS, timeout=40)
+    r.raise_for_status()
+    out = {}
+    for item in r.json().get("items", []):
+        for j in item.get("requisitionList", []) or []:
+            url = f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}/job/{j['Id']}"
+            out[url] = {"url": url, "title": norm(j.get("Title", "")),
+                        "oracle": {"host": host, "site": site, "id": j["Id"]}}
+    return out
+
+
+def oracle_detail(o, fallback_title):
+    api = (f"https://{o['host']}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?expand=all"
+           f"&onlyData=true&finder=ById;Id=%22{o['id']}%22,siteNumber={o['site']}")
+    r = requests.get(api, headers=HEADERS, timeout=40)
+    r.raise_for_status()
+    it = (r.json().get("items") or [{}])[0]
+    html_parts = " ".join(str(it.get(k) or "") for k in
+                          ("ExternalDescriptionStr", "ExternalResponsibilitiesStr", "ExternalQualificationsStr",
+                           "ShortDescriptionStr", "Organization", "PrimaryLocation"))
+    text = norm(BeautifulSoup(html_parts, "html.parser").get_text(" "))
+    title = norm(it.get("Title") or fallback_title)
+    closes = str(it.get("ExternalPostedEndDate") or "")[:10]
+    m = re.search(r"£\s?\d[\d,]{3,}[^.]{0,80}", text)
+    return {"title": title, "head": (norm(it.get("Organization") or "") + " " + text)[:2500],
+            "body": text[:15000], "salary": norm(m.group(0)) if m else "", "closes": closes}
 
 
 def _decode(s):
@@ -408,8 +471,37 @@ def src_email_alerts(src):
     return out
 
 
-SOURCE_FUNCS = {"jobsac_search": src_jobsac_search, "rss": src_rss,
-                "page": src_page, "email_alerts": src_email_alerts}
+SOURCE_FUNCS = {"jobsac_search": src_jobsac_search, "rss": src_rss, "page": src_page,
+                "oracle": src_oracle, "email_alerts": src_email_alerts}
+
+
+def parse_date(txt):
+    t = re.sub(r"(\d)(st|nd|rd|th)\b", r"\1", norm(txt)).replace(",", " ")
+    t = re.sub(r"\s+", " ", t).strip()
+    for fmt in ("%d %B %Y", "%d %b %Y", "%B %d %Y", "%b %d %Y", "%d/%m/%Y", "%d/%m/%y", "%Y-%m-%d", "%d-%m-%Y", "%d.%m.%Y"):
+        try:
+            return dt.datetime.strptime(t, fmt).date()
+        except ValueError:
+            pass
+    return None
+
+
+def deadline_info(closes):
+    """返回 (剩余天数或 None, 提示文字)。以英国日期计算。"""
+    d = parse_date(closes) if closes else None
+    if not d:
+        return None, ""
+    uk_today = (NOW + dt.timedelta(hours=0)).date()        # 英国冬令时 = UTC；夏令时差 1 小时，影响很小
+    left = (d - uk_today).days
+    if left < 0:
+        return left, "⛔ 已截止"
+    if left == 0:
+        return left, "⛔ 今天（英国时间）截止，通常当天 23:59 甚至更早关闭，很可能来不及"
+    if left <= CFG["notify"].get("deadline_urgent_days", 3):
+        return left, f"⏰ 紧急：仅剩 {left} 天截止（{d:%d %b}），需要马上准备材料"
+    if left <= CFG["notify"].get("deadline_warn_days", 10):
+        return left, f"⏰ 注意：还有 {left} 天截止（{d:%d %b}）"
+    return left, ""
 
 
 # ================================================================ notify
@@ -419,8 +511,10 @@ def render_md(new, warnings):
         lines += [f"**{STAMP}** 发现 **{len(new)}** 个新职位：", ""]
         for j in new:
             tag = "✅ 高度匹配" if j["match"] == "strong" else "🔍 可以考虑"
-            lines += [f"### {tag}（{j.get('score', '')} 分）[{j['title']}]({j['url']})",
-                      f"- 类型：{'教学岗' if j.get('role') != 'research' else '教学+科研 Lecturer 岗'}",
+            lines.append(f"### {tag}（{j.get('score', '')} 分）[{j['title']}]({j['url']})")
+            if j.get("deadline_msg"):
+                lines += [f"> **{j['deadline_msg']}**", ""]
+            lines += [f"- 类型：{'教学岗' if j.get('role') != 'research' else '教学+科研 Lecturer 岗'}",
                       f"- 大学：{j['employer'] or '（未识别）'}",
                       f"- 级别/薪资：{j['grade']}；{j['salary']}",
                       f"- 截止：{j['closes'] or '见原文'}",
@@ -428,7 +522,8 @@ def render_md(new, warnings):
             if j.get("reasons"):
                 lines.append("- 匹配理由：" + "；".join(j["reasons"]))
             if j.get("flags"):
-                lines.append("- ⚠️ 注意：" + "；".join(j["flags"]))
+                lines.append("- ⚠️ 需要注意：")
+                lines += [f"  - {f.strip('　· ')}" if f.startswith("　·") else f"  - **{f}**" for f in j["flags"]]
             lines.append("")
     else:
         lines.append(f"{STAMP}：没有新的符合条件的职位。")
@@ -478,7 +573,7 @@ def render_dashboard(matches, health):
             + (f"<br><small class=\"bad\">⚠ {e('；'.join(j['flags']))}</small>" if j.get('flags') else "")
             + f"<br><small>来源：{e(srcs)}</small></td>"
             f"<td>{e(j['employer'])}</td><td>{e(j['grade'])}<br><small>{e(j['salary'])}</small></td>"
-            f"<td>{e(j['closes'])}</td></tr>")
+            f"<td>{e(j['closes'])}" + (f"<br><small class=\"bad\">{e(deadline_info(j['closes'])[1])}</small>" if deadline_info(j['closes'])[1] else "") + "</td></tr>")
     hrows = "".join(
         f"<tr><td>{e(n)}</td><td class=\"{'bad' if h['fails'] else 'ok'}\">{'正常' if not h['fails'] else '连续 %d 次异常' % h['fails']}</td>"
         f"<td>{h['last_count']}</td><td>{e(h.get('last_error', ''))}</td></tr>"
@@ -512,8 +607,10 @@ def main():
         try:
             cands = SOURCE_FUNCS[kind](src)
             h["last_count"] = len(cands)
-            h["fails"] = h["fails"] + 1 if (not cands and kind != "email_alerts") else 0
-            h["last_error"] = "返回 0 条" if (not cands and kind != "email_alerts") else ""
+            empty_is_bad = kind in ("page", "rss", "oracle")      # 搜索结果为 0 可能是真没有，不算故障
+            h["fails"] = h["fails"] + 1 if (not cands and empty_is_bad) else 0
+            h["last_error"] = ("没有抓到任何职位链接（可能只抓到网站导航，需要换网址）"
+                               if (not cands and empty_is_bad) else "")
             print(f"[ok] {name}: {len(cands)} 条")
         except Exception as ex:
             h["fails"] += 1
@@ -544,7 +641,10 @@ def main():
                     continue
                 fetched += 1
                 try:
-                    d = parse_detail(key, c["title"], src.get("render", False))
+                    if c.get("oracle"):
+                        d = oracle_detail(c["oracle"], c["title"])
+                    else:
+                        d = parse_detail(key, c["title"], src.get("render", False))
                 except Exception as ex:
                     print(f"  [warn] 详情页失败 {key}: {ex}")
                     continue
@@ -579,6 +679,12 @@ def main():
                 continue
             level = "strong" if (score >= P["threshold_strong"] and not from_email) else "possible"
 
+            days_left, deadline_msg = deadline_info(d["closes"])
+            if days_left is not None and days_left < 0 and CFG["notify"].get("skip_expired", True):
+                seen[key]["kept"], seen[key]["why"] = False, "expired"
+                print(f"  - skip(已截止 {d['closes']}): {d['title']}")
+                continue
+
             dk = dedup_key(d["title"], employer)
             if dk in by_dedup:                       # 同一职位已从别的来源报过
                 m = by_dedup[dk]
@@ -590,6 +696,7 @@ def main():
             job = {"url": key, "title": d["title"], "employer": employer, "salary": d["salary"],
                    "grade": grade_label, "closes": d["closes"], "match": level,
                    "score": score, "reasons": reasons, "flags": flags, "role": role,
+                   "days_left": days_left, "deadline_msg": deadline_msg,
                    "source": name, "sources": [name], "first_seen": TODAY, "first_seen_at": STAMP}
             by_dedup[dk] = job
             new.append(job)
@@ -602,7 +709,7 @@ def main():
             warnings.append(f"{n}：{h.get('last_error', '')}")
             h["warned_on"] = TODAY
 
-    new.sort(key=lambda j: -j.get("score", 0))
+    new.sort(key=lambda j: (-(j.get("days_left") is not None and 0 <= j["days_left"] <= CFG["notify"].get("deadline_urgent_days", 3)), -j.get("score", 0)))
     body = render_md(new, warnings)
     print("\n" + body)
     if DRY:
@@ -618,6 +725,8 @@ def main():
 
     if new or warnings or CFG["notify"].get("notify_when_empty"):
         prefix = ("【新规则重新筛选·当前在招】" if rescreen else "【首次运行·当前在招】") if first_run else ""
+        urgent = sum(1 for j in new if j.get("days_left") is not None and 0 <= j["days_left"] <= CFG["notify"].get("deadline_urgent_days", 3))
+        prefix += f"⏰{urgent} 个即将截止·" if urgent else ""
         subject = (f"{prefix}Bioscience Teaching Fellow 新职位 {len(new)} 个（{STAMP}）" if new
                    else f"⚠️ 职位监控来源异常（{STAMP}）")
         if CFG["notify"].get("github_issue"):
