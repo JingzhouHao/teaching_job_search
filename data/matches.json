@@ -10,18 +10,22 @@
   "score": 6,
   "reasons": [
    "标题学科：biochem",
-   "院系：Biosciences is driven by an ambitious research and",
+   "院系：Biosciences",
    "描述涉及：biochem, biophys"
   ],
   "flags": [
-   "科研要求较高：research funding, world-leading research"
+   "这是标准的科研型讲师岗：通常默认你已有博士后经历、独立课题和经费来源，应届博士竞争力很低；除非广告明确写欢迎应届博士，否则投入产出比不高",
+   "　· research funding：要求能带来或马上申请到科研经费，通常意味着你曾以 PI/Co-I 身份拿过资助，应届博士一般不具备",
+   "　· world-leading research：要求能产出 REF 4* 级别的研究，一般需要第一/通讯作者的高水平论文"
   ],
   "role": "research",
+  "days_left": 0,
+  "deadline_msg": "⛔ 今天（英国时间）截止，通常当天 23:59 甚至更早关闭，很可能来不及",
   "source": "jobs.ac.uk 搜索: lecturer biochemistry",
   "sources": [
    "jobs.ac.uk 搜索: lecturer biochemistry"
   ],
   "first_seen": "2026-12-04",
-  "first_seen_at": "2026-12-04 04:56 UTC"
+  "first_seen_at": "2026-12-04 07:11 UTC"
  }
 ]
