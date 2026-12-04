@@ -369,23 +369,38 @@ def src_rss(src):
 DEFAULT_JOB_LINK = r"(?i)(job|vacanc|requisition|/opp/|posting|position|detail).*\d{3,}|/\d{3,}/"
 
 
-def src_page(src):
-    """大学官网招聘列表页：只收"像职位详情页"的链接（导航、社交媒体链接不算）"""
-    out = {}
-    pat = re.compile(src.get("link_pattern") or DEFAULT_JOB_LINK)
-    soup = BeautifulSoup(fetch(src["url"], src.get("render", False)), "html.parser")
+def _collect_links(url, html_text, pat, out):
+    soup = BeautifulSoup(html_text, "html.parser")
+    follow = []
     for a in soup.find_all("a", href=True):
         href = a["href"]
         if href.startswith(("mailto:", "javascript:", "#", "tel:")):
             continue
         t = norm(a.get_text(" ")) or norm(a.get("title", "")) or norm(a.get("aria-label", ""))
-        if len(t) < 8:
-            continue
-        key = canonical(urljoin(src["url"], href))
-        if not pat.search(key):
+        key = canonical(urljoin(url, href))
+        follow.append(key)
+        if len(t) < 8 or not pat.search(key):
             continue
         if key not in out or len(t) > len(out[key]["title"]):
             out[key] = {"url": key, "title": t}
+    return follow
+
+
+def src_page(src):
+    """大学官网招聘列表页：只收"像职位详情页"的链接（导航、社交媒体链接不算）。
+    follow_pattern：列表分在多个分类页时，先打开这些分类页再收集职位链接"""
+    out = {}
+    pat = re.compile(src.get("link_pattern") or DEFAULT_JOB_LINK)
+    render = src.get("render", False)
+    follow = _collect_links(src["url"], fetch(src["url"], render), pat, out)
+    if src.get("follow_pattern"):
+        fpat = re.compile(src["follow_pattern"])
+        for u in list(dict.fromkeys(x for x in follow if fpat.search(x)))[:20]:
+            try:
+                _collect_links(u, fetch(u, render), pat, out)
+            except Exception as ex:
+                print(f"  [warn] 分类页失败 {u}: {ex}")
+            time.sleep(1)
     return out
 
 
@@ -623,7 +638,7 @@ def main():
             if key in seen:
                 continue
             if not title_ok(c["title"]):
-                seen[key] = {"first_seen": TODAY, "kept": False, "why": "title"}
+                seen[key] = {"first_seen": TODAY, "kept": False, "why": "title", "title": c["title"][:120]}
                 tl = low(c["title"])
                 if any(k in tl for k in CFG["title_keywords"] + CFG["lecturer_title_keywords"]):
                     tier, words = title_subject(c["title"])
@@ -701,6 +716,9 @@ def main():
             by_dedup[dk] = job
             new.append(job)
             print(f"  + KEEP[{score}]: {job['title']} | {employer} | {grade_label} | {name}")
+
+    active = {x["name"] for x in CFG["sources"] if x.get("enabled", True)}
+    health = {n: h for n, h in health.items() if n in active}       # 删掉已停用/改名的旧来源
 
     # 来源健康检查：连续失败 N 次就提醒（每个来源每天最多提醒一次）
     warnings = []
