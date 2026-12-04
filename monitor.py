@@ -88,6 +88,20 @@ def fetch(url, render=False):
         page.close()
 
 
+def fetch_click(url, text):
+    """打开网页并点击某个按钮/链接（如 CoreHR 系统的 "Search"），返回点击后的页面"""
+    fetch("about:blank", True) if _browser is None else None
+    page = _browser.new_page(user_agent=HEADERS["User-Agent"])
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=45000)
+        page.get_by_text(text, exact=True).first.click(timeout=15000)
+        page.wait_for_load_state("domcontentloaded", timeout=30000)
+        page.wait_for_timeout(2000)
+        return page.content()
+    finally:
+        page.close()
+
+
 def canonical(url):
     m = JOBSAC_RE.search(url or "")
     if m:
@@ -421,12 +435,12 @@ def src_page(src):
     follow = _collect_links(src["url"], fetch(src["url"], render), pat, out)
     if src.get("follow_pattern"):
         fpat = re.compile(src["follow_pattern"])
-        for u in list(dict.fromkeys(x for x in follow if fpat.search(x)))[:20]:
+        for u in list(dict.fromkeys(x for x in follow if fpat.search(x) and x != src["url"]))[:src.get("follow_limit", 20)]:
             try:
                 _collect_links(u, fetch(u, render), pat, out)
             except Exception as ex:
                 print(f"  [warn] 分类页失败 {u}: {ex}")
-            time.sleep(1)
+            time.sleep(0.3)
     return out
 
 
@@ -473,6 +487,45 @@ def src_table(src):
         out[key] = {"url": url, "title": title, "college": college, "card_text": " | ".join(cells),
                     "card_salary": cells[1] if len(cells) > 1 else "",
                     "card_closes": cells[-1] if len(cells) > 2 else ""}
+    return out
+
+
+def src_corehr(src):
+    """CoreHR 招聘系统（Oxford、Liverpool 等）：结果页每个职位是一个小表格，含 Vacancy ID / 截止时间 / 薪资"""
+    html_text, used = None, None
+    for u in [src["url"]] + src.get("alt_urls", []):
+        try:
+            t = fetch(u, False)
+            if "Vacancy ID" in t or "jobspec" in t:
+                html_text, used = t, u
+                break
+        except Exception:
+            pass
+    if html_text is None and src.get("render") and src.get("click"):
+        html_text, used = fetch_click(src.get("form_url", src["url"]), src["click"]), src.get("form_url", src["url"])
+    if html_text is None:
+        return {}
+    base = re.match(r"(https?://[^/]+/pls/[^/]+/)", used).group(1)
+    soup = BeautifulSoup(html_text, "html.parser")
+    out = {}
+    for tb in soup.find_all("table"):
+        txt = norm(tb.get_text(" "))
+        if "Vacancy ID" not in txt or any("Vacancy ID" in norm(x.get_text(" ")) for x in tb.find_all("table")):
+            continue                                       # 只要最里层、含 Vacancy ID 的那张表
+        m = re.search(r"Vacancy ID\s*:?\s*(\d{4,})", txt)
+        if not m:
+            continue
+        vid = m.group(1)
+        rows = tb.find_all("tr")
+        title = norm(rows[0].get_text(" ")) if rows else ""
+        a = tb.find("a", href=re.compile(r"jobspec", re.I))
+        url = urljoin(used, a["href"]) if a else f"{base}erq_jobspec_version_4.jobspec?p_id={vid}"
+        closes = re.search(r"Closing Date[^:]*:\s*(\d{1,2}-[A-Za-z]{3}-\d{4})", txt)
+        sal = re.search(r"Salary[^:]*:\s*(.+?)(?=$)", txt)
+        grade = re.search(r"Pay Scale\s*:\s*([A-Z0-9 ()/&-]+?)(?=\s+(?:Closing|Salary|$))", txt)
+        out[url] = {"url": url, "title": title, "card_text": txt,
+                    "card_closes": closes.group(1).replace("-", " ") if closes else "",
+                    "card_salary": ((grade.group(1) + "；") if grade else "") + (norm(sal.group(1))[:150] if sal else "")}
     return out
 
 
@@ -633,7 +686,7 @@ def src_email_alerts(src):
     return out
 
 
-SOURCE_FUNCS = {"jobsac_search": src_jobsac_search, "rss": src_rss, "page": src_page, "cards": src_cards, "table": src_table,
+SOURCE_FUNCS = {"jobsac_search": src_jobsac_search, "rss": src_rss, "page": src_page, "cards": src_cards, "table": src_table, "corehr": src_corehr,
                 "oracle": src_oracle, "email_alerts": src_email_alerts}
 
 
@@ -923,7 +976,7 @@ WORKERS = 8
 
 
 def _needs_browser(src):
-    return src.get("render") and src["type"] in ("page", "cards")
+    return src.get("render") and src["type"] in ("page", "cards", "corehr")
 
 
 def gather_sources(sources):
@@ -1040,7 +1093,7 @@ def main():
             print(f"[warn] {name} 失败: {err[:200]}")
             continue
         h["last_count"] = len(cands)
-        empty_is_bad = kind in ("page", "rss", "oracle", "cards", "table")
+        empty_is_bad = kind in ("page", "rss", "oracle", "cards", "table", "corehr")
         h["fails"] = h["fails"] + 1 if (not cands and empty_is_bad) else 0
         h["last_error"] = "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）" if (not cands and empty_is_bad) else ""
         h["note"] = EMAIL_STATS.get(name, "")
