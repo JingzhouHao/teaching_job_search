@@ -52,6 +52,14 @@ sources:
   - {name: "Exeter 官网", type: page, render: true, url: "https://jobs.exeter.ac.uk/", employer: "University of Exeter", link_pattern: 'jobs\.exeter\.ac\.uk/\d+/'}
   - {name: "Cardiff 官网", type: page, render: true, url: "https://jobs.cardiff.ac.uk/", employer: "Cardiff University", link_pattern: 'jobs\.cardiff\.ac\.uk/\d+/'}
 
+  # ---- 大学官网：你 2026-12-04 找到的地址 ----
+  - {name: "Oxford 官网（CoreHR，学术岗）", type: corehr, url: "https://my.corehr.com/pls/uoxrecruit/erq_search_version_4.start_search_with_params?p_company=10&p_internal_external=E&p_display_in_irish=N&p_competition_type=AC&p_force_type=E", employer: "University of Oxford"}
+  - {name: "Liverpool 官网（CoreHR）", type: corehr, render: true, url: "https://my.corehr.com/pls/ulivrecruit/erq_search_version_4.start_search_with_params?p_company=1&p_internal_external=E&p_display_in_irish=N&p_force_type=E", form_url: "https://my.corehr.com/pls/ulivrecruit/erq_search_package.search_form?p_company=1&p_internal_external=E", click: "Search", employer: "University of Liverpool"}
+  - {name: "KCL 官网（全部职位，含分页）", type: page, url: "https://www.kcl.ac.uk/jobs/alljobs", employer: "King's College London", link_pattern: 'kcl\.ac\.uk/jobs/\d{5,}-', follow_pattern: 'kcl\.ac\.uk/jobs/alljobs\?', follow_limit: 40}
+  - {name: "Warwick 官网（搜索 teach）", type: page, url: "https://workwithus.warwick.ac.uk/search/?createNewAlert=false&q=Teach", employer: "University of Warwick", link_pattern: '/job/[^/]+/\d+'}
+  - {name: "Warwick 官网（搜索 assistant professor）", type: page, url: "https://workwithus.warwick.ac.uk/search/?createNewAlert=false&q=Assistant+Professor", employer: "University of Warwick", link_pattern: '/job/[^/]+/\d+'}
+  - {name: "Warwick 官网（搜索 life sciences）", type: page, url: "https://workwithus.warwick.ac.uk/search/?createNewAlert=false&q=Life+Sciences", employer: "University of Warwick", link_pattern: '/job/[^/]+/\d+'}
+
   # ---- 大学官网：招聘系统（2026-12-04 第二次运行确认可用）----
   - {name: "Birmingham 官网（Oracle 招聘系统）", type: oracle, host: "edzz.fa.em3.oraclecloud.com", site: "CX_6001", employer: "University of Birmingham"}
   - {name: "Edinburgh 官网（Oracle 招聘系统）", type: oracle, host: "elxw.fa.em3.oraclecloud.com", site: "CX_1001", employer: "University of Edinburgh"}
@@ -86,6 +94,7 @@ title_keywords:
   - "education-focused"
   - "education focused"
   - "learning and teaching fellow"
+  - "departmental lecturer"            # Oxford 院系的固定期限教学岗
   - "assistant teaching professor"     # Cambridge 新的教学岗名称
   # Oxford / Cambridge 学院的入门教学岗
   - "stipendiary lectur"               # Oxford 学院 Stipendiary Lecturer/Lectureship（固定期限，以辅导课为主）
@@ -536,7 +545,7 @@ target_universities:
     include: true
     domains: ["ox.ac.uk"]
     note: "Department of Biochemistry"
-    seeds: ["https://my.corehr.com/pls/uoxrecruit/erq_search_package.search_form?p_company=10&p_internal_external=E"]
+
   "Queen Mary University of London":
     include: true
     domains: ["qmul.ac.uk"]
@@ -544,6 +553,7 @@ target_universities:
   "Queen's University Belfast":
     include: true
     domains: ["qub.ac.uk"]
+    seeds: ["https://www.qub.ac.uk/sites/QUBJobVacancies/AcademicOpportunities/"]
     note: "School of Biological Sciences（存疑：是否有独立生化学位）"
   "University of Sheffield":
     include: true
