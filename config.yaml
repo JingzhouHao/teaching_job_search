@@ -88,7 +88,7 @@ title_keywords:
   - "learning and teaching fellow"
 
 # 教学+科研的 Lecturer / Assistant Professor 岗：能积累教学经验，通知中单独标注
-# 只收标题写了对口/生命科学学科、或只写 "Lecturer" 没写学科的（避免收到法律、历史等）
+# 学科筛选规则同上：标题写了别的学科一律排除
 include_lecturer_roles: true
 lecturer_title_keywords:
   - "lecturer"
@@ -118,47 +118,169 @@ title_exclude:
   - "school teacher"
 
 # ---------- 3. 与你背景的匹配度打分 ----------
-# 依据：生物物理博士（单分子、NMR、蛋白质生化），2 年本科/研究生课程 TA，2027 年 5 月毕业
-# 规则改动后把 filter_version 加 1，下次运行会按新规则重新筛选全部在招职位
-filter_version: 3
+# 你的背景：BA Biology（本科在 NMR 生化实验室）；PhD Biophysics（单分子荧光、AFM、染色质生化）；
+#           会蛋白表达纯化、活性测定，熟悉化学方法但不是合成化学；非动物/哺乳动物/临床背景
+# 改规则后把 filter_version 加 1，下次运行会按新规则重新筛选全部在招职位
+filter_version: 4
 profile:
-  threshold_strong: 7          # ≥7 分：高度匹配
-  threshold_keep: 4            # 4–6 分：可以考虑；<4 分不通知
-  threshold_keep_email: 2      # LinkedIn 邮件只有标题，门槛放低
+  threshold_strong: 8          # ≥8 分：高度匹配
+  threshold_keep: 5            # 5–7 分：可以考虑；<5 分不通知
+  threshold_keep_email: 3      # LinkedIn 邮件只有标题
 
-  # 对口方向：标题命中 +5；仅在描述中出现，每个 +1（最多 +4）
-  core_keywords:
+  # 标题学科分档。标题写了学科但不在 A/B/C 里（如 Geography、Screenwriting）→ 直接排除
+  subject_tier_a:              # 核心对口 +6
     - "biochem"
     - "biophys"
     - "molecular bio"
     - "molecular and cell"
     - "molecular & cell"
+    - "molecular and cellular"
     - "cell and molecular"
     - "molecular science"
+    - "molecular life science"
     - "structural biology"
-    - "protein"
-    - "enzym"
-    - "biomolecul"
-    - "biological chemistry"
     - "chemical biology"
-    - "physical chemistry"
-    - "molecular genetics"
-    - "nucleic acid"
-    - "spectroscop"
+    - "biological chemistry"
+    - "protein"
     - "macromolecul"
-
-  # 综合方向（标题命中 +2）
-  generic_keywords:
+    - "biomolecul"
+    - "enzymology"
+  subject_tier_b:              # 综合生命科学 +3（要靠院系和描述加分）
     - "bioscience"
     - "biological science"
     - "life science"
+    - "cell biology"
+    - "molecular genetics"
+    - "genetics"
+    - "biotechnology"
     - "biology"
+  subject_tier_c:              # 边缘 +1（描述必须很对口才会通过）
     - "biomedical science"
+    - "biomedicine"
+    - "genomics"
 
-  # 实验教学（描述命中 +1）
+  # 标题含这些 → 直接排除（即使也含 biology，如 Marine Biology、Human Biology）
+  off_field_title:
+    - "ecology"
+    - "zoology"
+    - "plant"
+    - "marine"
+    - "evolution"
+    - "conservation"
+    - "environmental"
+    - "human biology"
+    - "anatomy"
+    - "physiology"
+    - "pharmacology"
+    - "pharmacy"
+    - "neuroscience"
+    - "psychology"
+    - "sport"
+    - "exercise"
+    - "nursing"
+    - "midwifery"
+    - "forensic"
+    - "veterinary"
+    - "animal"
+    - "agricultur"
+    - "food"
+    - "nutrition"
+    - "clinical"
+    - "medical"
+    - "medicine"
+    - "dentistry"
+    - "immunology"
+    - "microbiology"
+    - "parasitology"
+    - "infection"
+    - "healthcare"
+
+  # 去掉这些职位用词后，标题若还剩别的词（且不在 A/B/C 里）就视为"其他学科"
+  role_words:
+    - "teaching fellow"
+    - "teaching associate"
+    - "associate lecturer"
+    - "departmental lecturer"
+    - "lecturer"
+    - "assistant professor"
+    - "university teacher"
+    - "learning and teaching"
+    - "teaching and scholarship"
+    - "education and scholarship"
+    - "teaching & scholarship"
+    - "education & scholarship"
+    - "teaching and research"
+    - "teaching & research"
+    - "education and research"
+    - "education focused"
+    - "education-focused"
+    - "teaching focused"
+    - "teaching-focused"
+    - "teaching track"
+    - "teaching"
+    - "education"
+    - "scholarship"
+    - "research"
+    - "fellow"
+    - "associate"
+    - "career track"
+    - "early career"
+
+  # 院系名称含这些 → 院系对口 +2；没写学科的职位若院系不对口（如 Department of Chemistry）→ 排除
+  bio_department_words:
+    - "bio"
+    - "life science"
+    - "molecular"
+    - "cell biology"
+    - "cellular"
+    - "genetic"
+    - "natural science"
+
+  # 博士学位要求写了"...or related / relevant ..."等 → 不算限制
+  phd_flexible_words:
+    - "related"
+    - "relevant"
+    - "appropriate"
+    - "area"
+    - "subject"
+    - "discipline"
+    - "field"
+    - "similar"
+    - "equivalent"
+    - "cognate"
+    - "hand"
+    - "progress"
+
+  # 描述里出现的对口技能/主题（每个 +1，最多 +3）
+  skill_keywords:
+    - "single-molecule"
+    - "single molecule"
+    - "fluorescence"
+    - "microscopy"
+    - "atomic force"
+    - "afm"
+    - "nmr"
+    - "spectroscop"
+    - "chromatin"
+    - "nucleic acid"
+    - "dna"
+    - "rna"
+    - "protein purification"
+    - "protein expression"
+    - "enzyme kinetics"
+    - "enzyme assay"
+    - "biophysical"
+    - "thermodynamic"
+    - "physical chemistry"
+    - "structural"
+    - "quantitative"
+    - "data analysis"
+
+  # 实验教学（+1）
   lab_keywords:
     - "laboratory teaching"
     - "laboratory classes"
+    - "laboratory practical"
     - "practical classes"
     - "practicals"
     - "lab-based"
@@ -166,7 +288,7 @@ profile:
     - "research project"
     - "project supervision"
 
-  # 对应届博士友好（描述命中 +2）
+  # 对应届博士友好（+2）
   early_career_phrases:
     - "near completion"
     - "nearing completion"
@@ -180,7 +302,42 @@ profile:
     - "or be close to"
     - "appointed at grade 6"
 
-  # 教学+科研岗：科研要求过高（每个 -2，最多 -4，并提示）
+  # 偏医学/整体动物/野外（标题不是核心对口时，每个 -2，最多 -4）
+  off_profile_body:
+    - "animal handling"
+    - "in vivo"
+    - "physiology"
+    - "anatomy"
+    - "patients"
+    - "clinical practice"
+    - "mbchb"
+    - "medical students"
+    - "nursing"
+    - "hcpc"
+    - "ibms"
+    - "field course"
+    - "fieldwork"
+    - "ecology"
+    - "organismal"
+
+  # 要求资深教学经验（每个 -2，最多 -6）
+  senior_requirement_phrases:
+    - "substantial teaching experience"
+    - "substantial experience of teaching"
+    - "substantial experience in teaching"
+    - "significant teaching experience"
+    - "significant experience of teaching"
+    - "extensive teaching experience"
+    - "extensive experience of teaching"
+    - "proven track record"
+    - "established track record"
+    - "sustained record"
+    - "senior fellowship"
+    - "sfhea"
+    - "module leadership"
+    - "programme leadership"
+
+  # 教学+科研岗：科研要求过高（每个 -2，最多 -4）
   research_heavy_phrases:
     - "independent research programme"
     - "independent research program"
@@ -205,56 +362,6 @@ profile:
     - "education and student experience"
     - "pedagogic research"
     - "scholarship of teaching"
-
-  # 标题偏离你的方向（每个 -4）
-  off_field_title:
-    - "ecology"
-    - "zoology"
-    - "plant"
-    - "marine"
-    - "evolution"
-    - "conservation"
-    - "environmental"
-    - "anatomy"
-    - "physiology"
-    - "pharmacology"
-    - "pharmacy"
-    - "neuroscience"
-    - "psychology"
-    - "sport"
-    - "exercise"
-    - "nursing"
-    - "midwifery"
-    - "forensic"
-    - "veterinary"
-    - "animal"
-    - "agricultur"
-    - "food"
-    - "nutrition"
-    - "clinical"
-    - "medical education"
-    - "dentistry"
-    - "immunology"
-    - "microbiology"
-    - "parasitology"
-    - "infection"
-
-  # 要求资深教学经验（描述命中每个 -2，最多 -6，并在通知里提示）
-  senior_requirement_phrases:
-    - "substantial teaching experience"
-    - "substantial experience of teaching"
-    - "substantial experience in teaching"
-    - "significant teaching experience"
-    - "significant experience of teaching"
-    - "extensive teaching experience"
-    - "extensive experience of teaching"
-    - "proven track record"
-    - "established track record"
-    - "sustained record"
-    - "senior fellowship"
-    - "sfhea"
-    - "module leadership"
-    - "programme leadership"
 
 # ---------- 4. 级别 ----------
 grade_min: 6
