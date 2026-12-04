@@ -1,0 +1,182 @@
+# =====================================================================
+#  英国研究型大学 Bioscience Teaching Fellow (Grade 6–8) 每日监控 - 配置
+#  改完直接 commit，下次运行自动生效
+# =====================================================================
+
+# ---------- 1. 数据来源 ----------
+# type:
+#   jobsac_search  jobs.ac.uk 搜索结果页
+#   rss            RSS 订阅（大学官网多半有）
+#   page           大学官网招聘列表页；render: true 表示用无头浏览器打开（JavaScript 渲染的系统）
+#   email_alerts   读取你邮箱里的 LinkedIn 职位提醒邮件（需配置 IMAP，见 README）
+# 标注"未验证"的网址是按各校常见地址填写的，第一次运行后请看网页底部的"来源状态"表，
+# 显示异常的把正确的招聘页网址换上即可（或把日志发给 Claude）。
+sources:
+  # ---- jobs.ac.uk（覆盖面最广）----
+  - {name: "jobs.ac.uk 搜索: teaching fellow biochemistry", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=teaching+fellow+biochemistry&sortOrder=1&pageSize=100"}
+  - {name: "jobs.ac.uk 搜索: teaching fellow molecular biology", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=teaching+fellow+molecular+biology&sortOrder=1&pageSize=100"}
+  - {name: "jobs.ac.uk 搜索: teaching fellow biophysics", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=teaching+fellow+biophysics&sortOrder=1&pageSize=100"}
+  - {name: "jobs.ac.uk 搜索: teaching fellow biosciences", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=teaching+fellow+biosciences&sortOrder=1&pageSize=100"}
+  - {name: "jobs.ac.uk 搜索: teaching fellow biological sciences", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=teaching+fellow+biological+sciences&sortOrder=1&pageSize=100"}
+  - {name: "jobs.ac.uk 搜索: teaching fellow life sciences", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=teaching+fellow+life+sciences&sortOrder=1&pageSize=100"}
+  - {name: "jobs.ac.uk 搜索: university teacher biology", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=university+teacher+biology&sortOrder=1&pageSize=100"}
+  - {name: "jobs.ac.uk 搜索: teaching associate biochemistry", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=teaching+associate+biochemistry&sortOrder=1&pageSize=100"}
+  - {name: "jobs.ac.uk 搜索: education and scholarship biosciences", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=education+and+scholarship+biosciences&sortOrder=1&pageSize=100"}
+  - {name: "jobs.ac.uk 搜索: teaching and scholarship biochemistry", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=teaching+and+scholarship+biochemistry&sortOrder=1&pageSize=100"}
+
+  # ---- LinkedIn（通过你邮箱里的 LinkedIn 职位提醒邮件）----
+  - {name: "LinkedIn 职位提醒邮件", type: email_alerts, senders: ["linkedin.com"], days_back: 3, folder: "INBOX", enabled: true}
+
+  # ---- 大学官网：已核实存在的 RSS / 列表页 ----
+  - {name: "Leeds 官网 RSS", type: rss, url: "https://jobs.leeds.ac.uk/rss/rss.aspx", employer: "University of Leeds"}
+  - {name: "Southampton 官网 RSS", type: rss, url: "https://jobs.soton.ac.uk/RSS/rss.aspx", employer: "University of Southampton"}
+  - {name: "Bath 官网 RSS", type: rss, url: "https://www.bath.ac.uk/jobs/rss/rss.aspx", employer: "University of Bath"}
+  - {name: "Royal Holloway 官网 RSS", type: rss, url: "https://jobs.royalholloway.ac.uk/RSS/rss.aspx", employer: "Royal Holloway"}
+  - {name: "Cambridge 官网", type: page, url: "https://www.cam.ac.uk/jobs/search", employer: "University of Cambridge"}
+  - {name: "Cambridge 生物科学学院 RSS", type: rss, url: "http://www.jobs.cam.ac.uk/job/?unit=u00199&format=rss", employer: "University of Cambridge"}
+
+  # ---- 大学官网：未验证（首次运行后看来源状态）----
+  - {name: "Oxford 官网", type: page, render: true, url: "https://my.corehr.com/pls/uoxrecruit/erq_search_package.search_form?p_company=10&p_internal_external=E", employer: "University of Oxford"}
+  - {name: "Imperial 官网", type: page, render: true, url: "https://www.imperial.ac.uk/jobs/search-jobs/", employer: "Imperial College London"}
+  - {name: "UCL 官网", type: page, render: true, url: "https://www.ucl.ac.uk/work-at-ucl/search-ucl-jobs", employer: "University College London"}
+  - {name: "KCL 官网", type: page, render: true, url: "https://www.kcl.ac.uk/jobs", employer: "King's College London"}
+  - {name: "Edinburgh 官网", type: page, render: true, url: "https://www.ed.ac.uk/jobs", employer: "University of Edinburgh"}
+  - {name: "Manchester 官网", type: page, render: true, url: "https://www.jobs.manchester.ac.uk/", employer: "University of Manchester"}
+  - {name: "Bristol 官网", type: page, render: true, url: "https://www.bristol.ac.uk/jobs/find/", employer: "University of Bristol"}
+  - {name: "Birmingham 官网", type: page, render: true, url: "https://www.birmingham.ac.uk/jobs", employer: "University of Birmingham"}
+  - {name: "Glasgow 官网", type: page, render: true, url: "https://www.gla.ac.uk/explore/jobs/", employer: "University of Glasgow"}
+  - {name: "Sheffield 官网", type: page, render: true, url: "https://www.sheffield.ac.uk/jobs", employer: "University of Sheffield"}
+  - {name: "Nottingham 官网", type: page, render: true, url: "https://jobs.nottingham.ac.uk/", employer: "University of Nottingham"}
+  - {name: "Newcastle 官网", type: page, render: true, url: "https://jobs.ncl.ac.uk/", employer: "Newcastle University"}
+  - {name: "Exeter 官网", type: page, render: true, url: "https://jobs.exeter.ac.uk/", employer: "University of Exeter"}
+  - {name: "Warwick 官网", type: page, render: true, url: "https://warwick.ac.uk/services/humanresources/jobsatwarwick/", employer: "University of Warwick"}
+  - {name: "York 官网", type: page, render: true, url: "https://jobs.york.ac.uk/", employer: "University of York"}
+  - {name: "Durham 官网", type: page, render: true, url: "https://www.durham.ac.uk/jobs/", employer: "Durham University"}
+  - {name: "Cardiff 官网", type: page, render: true, url: "https://jobs.cardiff.ac.uk/", employer: "Cardiff University"}
+  - {name: "Liverpool 官网", type: page, render: true, url: "https://www.liverpool.ac.uk/working-at-liverpool/vacancies/", employer: "University of Liverpool"}
+  - {name: "QMUL 官网", type: page, render: true, url: "https://www.qmul.ac.uk/jobs/vacancies/", employer: "Queen Mary University of London"}
+  - {name: "QUB 官网", type: page, render: true, url: "https://www.qub.ac.uk/jobs/", employer: "Queen's University Belfast"}
+  - {name: "St Andrews 官网", type: page, render: true, url: "https://www.st-andrews.ac.uk/hr/jobs/", employer: "University of St Andrews"}
+  - {name: "Dundee 官网", type: page, render: true, url: "https://www.dundee.ac.uk/jobs", employer: "University of Dundee"}
+  # 想加其他学校：照上面格式加一行（能找到 RSS 的优先用 type: rss）
+
+# ---------- 2. 职位名称（标题必须包含其一）----------
+title_keywords:
+  - "teaching fellow"
+  - "teaching associate"
+  - "university teacher"
+  - "teaching and scholarship"
+  - "education and scholarship"
+  - "teaching & scholarship"
+  - "education & scholarship"
+  - "teaching-focused"
+  - "teaching focused"
+  - "lecturer (teaching"
+  - "learning and teaching fellow"
+  - "lecturer (education"
+  - "(education and"
+  - "education-focused"
+  - "education focused"
+
+# 标题含以下任意词则排除
+title_exclude:
+  - "graduate teaching"
+  - "phd"
+  - "studentship"
+  - "sixth form"
+  - "a-level"
+  - "a level"
+  - "school teacher"
+  - "professor"            # 想看 Associate Professor (Teaching) 就删掉这一行
+  - "research fellow"
+
+# ---------- 3. 学科 ----------
+# 标题命中 = 强匹配；仅在正文命中 = 可能匹配
+subject_keywords:
+  - "biochem"
+  - "biophys"
+  - "molecular bio"
+  - "molecular bioscience"
+  - "molecular and cell"
+  - "molecular & cell"
+  - "cell biology"
+  - "structural biology"
+  - "bioscience"
+  - "biological science"
+  - "life science"
+  - "biomedical science"
+  - "protein"
+  - "biology"
+
+# ---------- 4. 级别 ----------
+grade_min: 6
+grade_max: 8
+# 广告里没写 Grade 时，按起薪判断（GBP/年；大致覆盖 2025-26 年 Grade 6 起点到 Grade 8 顶点）
+salary_fallback_min: 31000
+salary_fallback_max: 62000
+
+# ---------- 5. 大学 ----------
+# employer_filter: true = 只要下表里的大学；false = 全英国都要
+employer_filter: true
+universities:
+  # Russell Group
+  - "University of Birmingham"
+  - "University of Bristol"
+  - "University of Cambridge"
+  - "Cardiff University"
+  - "Durham University"
+  - "University of Edinburgh"
+  - "University of Exeter"
+  - "University of Glasgow"
+  - "Imperial College London"
+  - "King's College London"
+  - "University of Leeds"
+  - "University of Liverpool"
+  - "London School of Economics"
+  - "University of Manchester"
+  - "Newcastle University"
+  - "University of Nottingham"
+  - "University of Oxford"
+  - "Queen Mary University of London"
+  - "Queen's University Belfast"
+  - "University of Sheffield"
+  - "University of Southampton"
+  - "University College London"
+  - "UCL"
+  - "University of Warwick"
+  - "University of York"
+  # 其他研究密集型大学（按需增删）
+  - "University of Bath"
+  - "University of St Andrews"
+  - "Lancaster University"
+  - "Loughborough University"
+  - "University of Sussex"
+  - "University of Leicester"
+  - "University of Surrey"
+  - "University of Reading"
+  - "University of Dundee"
+  - "University of Aberdeen"
+  - "University of Strathclyde"
+  - "University of Kent"
+  - "University of East Anglia"
+  - "University of Essex"
+  - "Royal Holloway"
+  - "Birkbeck"
+  - "Heriot-Watt University"
+  - "University of Stirling"
+  - "Swansea University"
+  - "Aston University"
+  - "Keele University"
+  - "Brunel University"
+  - "City St George's"
+  - "University of Hull"
+  - "University of Plymouth"
+
+# ---------- 6. 通知 ----------
+notify:
+  github_issue: true          # 每天新职位开一个 Issue（GitHub 会发邮件给你）
+  github_mention: ""          # 填你的 GitHub 用户名（不带@），确保收到邮件提醒
+  email: true                 # 若配置了 SMTP secrets 则额外发邮件
+  notify_when_empty: false    # 没有新职位时也发一条"无新职位"
+  warn_after_failures: 2      # 某来源连续失败几次后提醒你（防止静默漏报）
+max_detail_fetches: 150       # 每次最多打开多少个职位详情页（超出的下次继续）
