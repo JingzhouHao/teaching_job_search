@@ -40,9 +40,10 @@
   "last_error": ""
  },
  "jobs.ac.uk 搜索: education and scholarship biosciences": {
-  "fails": 1,
+  "fails": 2,
   "last_count": 0,
-  "last_error": "返回 0 条"
+  "last_error": "返回 0 条",
+  "warned_on": "2026-12-04"
  },
  "jobs.ac.uk 搜索: teaching and scholarship biochemistry": {
   "fails": 0,
@@ -50,9 +51,10 @@
   "last_error": ""
  },
  "LinkedIn 职位提醒邮件": {
-  "fails": 1,
+  "fails": 2,
   "last_count": 0,
-  "last_error": "未配置 IMAP_USER/IMAP_PASS（或 SMTP_USER/SMTP_PASS）"
+  "last_error": "未配置 IMAP_USER/IMAP_PASS（或 SMTP_USER/SMTP_PASS）",
+  "warned_on": "2026-12-04"
  },
  "Leeds 官网 RSS": {
   "fails": 0,
@@ -190,8 +192,44 @@
   "last_error": ""
  },
  "Dundee 官网": {
+  "fails": 2,
+  "last_count": 0,
+  "last_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.dundee.ac.uk/jobs\", waiting until \"networkidle\"\n",
+  "warned_on": "2026-12-04"
+ },
+ "jobs.ac.uk 搜索: lecturer biochemistry": {
+  "fails": 0,
+  "last_count": 4,
+  "last_error": ""
+ },
+ "jobs.ac.uk 搜索: lecturer biophysics": {
+  "fails": 0,
+  "last_count": 3,
+  "last_error": ""
+ },
+ "jobs.ac.uk 搜索: lecturer molecular biology": {
+  "fails": 0,
+  "last_count": 5,
+  "last_error": ""
+ },
+ "jobs.ac.uk 搜索: lecturer biosciences": {
+  "fails": 0,
+  "last_count": 5,
+  "last_error": ""
+ },
+ "jobs.ac.uk 搜索: lecturer structural biology": {
+  "fails": 0,
+  "last_count": 2,
+  "last_error": ""
+ },
+ "jobs.ac.uk 搜索: assistant professor biochemistry": {
+  "fails": 0,
+  "last_count": 8,
+  "last_error": ""
+ },
+ "jobs.ac.uk 搜索: departmental lecturer": {
   "fails": 1,
   "last_count": 0,
-  "last_error": "Page.goto: Timeout 60000ms exceeded.\nCall log:\n  - navigating to \"https://www.dundee.ac.uk/jobs\", waiting until \"networkidle\"\n"
+  "last_error": "返回 0 条"
  }
 }

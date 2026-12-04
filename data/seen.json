@@ -22,7 +22,7 @@
  "https://www.jobs.ac.uk/job/DTV407": {
   "first_seen": "2026-12-04",
   "kept": false,
-  "why": "employer",
+  "why": "score=2",
   "title": "Teaching Fellow in Forensic Bioscience (0.5 FTE) Fixed Term to August 2028"
  },
  "https://www.jobs.ac.uk/job/DTU571": {
@@ -38,8 +38,8 @@
  },
  "https://www.jobs.ac.uk/job/DTT768": {
   "first_seen": "2026-12-04",
-  "kept": true,
-  "why": "",
+  "kept": false,
+  "why": "score=-6",
   "title": "Teaching Fellow in Ecology and Conservation"
  },
  "https://www.jobs.ac.uk/job/DTS681": {
@@ -89,10 +89,77 @@
  },
  "https://www.jobs.ac.uk/job/DTV244": {
   "first_seen": "2026-12-04",
+  "kept": true,
+  "why": "",
+  "title": "Associate Lecturer"
+ },
+ "https://www.jobs.ac.uk/job/DTU456": {
+  "first_seen": "2026-12-04",
   "kept": false,
   "why": "title"
  },
- "https://www.jobs.ac.uk/job/DTU456": {
+ "https://www.jobs.ac.uk/job/DTV433": {
+  "first_seen": "2026-12-04",
+  "kept": false,
+  "why": "title"
+ },
+ "https://www.jobs.ac.uk/job/DTI962": {
+  "first_seen": "2026-12-04",
+  "kept": false,
+  "why": "score=3",
+  "title": "Lecturer in Biochemistry"
+ },
+ "https://www.jobs.ac.uk/job/DTU755": {
+  "first_seen": "2026-12-04",
+  "kept": false,
+  "why": "title"
+ },
+ "https://www.jobs.ac.uk/job/DTU123": {
+  "first_seen": "2026-12-04",
+  "kept": false,
+  "why": "title"
+ },
+ "https://www.jobs.ac.uk/job/DTT759": {
+  "first_seen": "2026-12-04",
+  "kept": false,
+  "why": "title"
+ },
+ "https://www.jobs.ac.uk/job/DTS708": {
+  "first_seen": "2026-12-04",
+  "kept": false,
+  "why": "title"
+ },
+ "https://www.jobs.ac.uk/job/DTV640": {
+  "first_seen": "2026-12-04",
+  "kept": false,
+  "why": "title"
+ },
+ "https://www.jobs.ac.uk/job/DTV149": {
+  "first_seen": "2026-12-04",
+  "kept": false,
+  "why": "title"
+ },
+ "https://www.jobs.ac.uk/job/DTT882": {
+  "first_seen": "2026-12-04",
+  "kept": false,
+  "why": "title"
+ },
+ "https://www.jobs.ac.uk/job/DTO413": {
+  "first_seen": "2026-12-04",
+  "kept": false,
+  "why": "title"
+ },
+ "https://www.jobs.ac.uk/job/DTO360": {
+  "first_seen": "2026-12-04",
+  "kept": false,
+  "why": "title"
+ },
+ "https://www.jobs.ac.uk/job/DTJ665": {
+  "first_seen": "2026-12-04",
+  "kept": false,
+  "why": "title"
+ },
+ "https://www.jobs.ac.uk/job/DTG708": {
   "first_seen": "2026-12-04",
   "kept": false,
   "why": "title"
@@ -264,8 +331,9 @@
  },
  "https://jobs.leeds.ac.uk/rss/click.aspx?ref=ESLSS1144": {
   "first_seen": "2026-12-04",
-  "kept": false,
-  "why": "title"
+  "kept": true,
+  "why": "",
+  "title": "Lecturer in Disability Studies (Teaching & Research)"
  },
  "https://jobs.leeds.ac.uk/rss/click.aspx?ref=FBSBY1218": {
   "first_seen": "2026-12-04",
@@ -490,8 +558,7 @@
  "https://jobs.soton.ac.uk/rss/click.aspx?ref=3525926JW": {
   "first_seen": "2026-12-04",
   "kept": false,
-  "why": "subject",
-  "title": "Senior Teaching Fellow in Clinical Psychology – Systemic Module Lead"
+  "why": "title"
  },
  "https://www.bath.ac.uk/jobs/rss/click.aspx?ref=SB14118": {
   "first_seen": "2026-12-04",
@@ -506,7 +573,8 @@
  "https://www.bath.ac.uk/jobs/rss/click.aspx?ref=ED13940R": {
   "first_seen": "2026-12-04",
   "kept": false,
-  "why": "title"
+  "why": "score=0",
+  "title": "Lecturer (ED13940R)"
  },
  "https://www.bath.ac.uk/jobs/rss/click.aspx?ref=KD14091": {
   "first_seen": "2026-12-04",
@@ -546,7 +614,8 @@
  "https://www.bath.ac.uk/jobs/rss/click.aspx?ref=ED13732R": {
   "first_seen": "2026-12-04",
   "kept": false,
-  "why": "title"
+  "why": "score=0",
+  "title": "Lecturer (ED13732R)"
  },
  "https://www.bath.ac.uk/jobs/rss/click.aspx?ref=KD14113": {
   "first_seen": "2026-12-04",
@@ -626,7 +695,8 @@
  "https://jobs.royalholloway.ac.uk/rss/click.aspx?ref=1226-392": {
   "first_seen": "2026-12-04",
   "kept": false,
-  "why": "title"
+  "why": "score=-3",
+  "title": "Lecturer in Psychology (Teaching & Research)"
  },
  "https://jobs.royalholloway.ac.uk/rss/click.aspx?ref=1126-386": {
   "first_seen": "2026-12-04",
@@ -650,8 +720,8 @@
  },
  "https://jobs.royalholloway.ac.uk/rss/click.aspx?ref=1126-385": {
   "first_seen": "2026-12-04",
-  "kept": false,
-  "why": "subject",
+  "kept": true,
+  "why": "",
   "title": "Teaching Fellow in Playwriting and Screenwriting"
  },
  "https://jobs.royalholloway.ac.uk/rss/click.aspx?ref=1126-382": {
@@ -687,7 +757,8 @@
  "https://jobs.royalholloway.ac.uk/rss/click.aspx?ref=1126-375": {
   "first_seen": "2026-12-04",
   "kept": false,
-  "why": "title"
+  "why": "score=2",
+  "title": "Lecturer"
  },
  "https://www.cam.ac.uk/research?ucam-ref=global-header": {
   "first_seen": "2026-12-04",
@@ -2162,7 +2233,8 @@
  "https://www.cam.ac.uk/jobs/university-assistant-professor-jl51517": {
   "first_seen": "2026-12-04",
   "kept": false,
-  "why": "title"
+  "why": "score=2",
+  "title": "University Assistant Professor"
  },
  "https://www.cam.ac.uk/jobs/term/institute-of-criminology": {
   "first_seen": "2026-12-04",
@@ -2172,7 +2244,8 @@
  "https://www.cam.ac.uk/jobs/university-assistant-professorassociate-professor-pd51645": {
   "first_seen": "2026-12-04",
   "kept": false,
-  "why": "title"
+  "why": "score=1",
+  "title": "University Assistant Professor/Associate Professor"
  },
  "https://www.cam.ac.uk/jobs/university-assistantassociate-professor-in-artificial-intelligence-and-machine-learning-nr49860": {
   "first_seen": "2026-12-04",
@@ -3931,8 +4004,8 @@
  },
  "https://www.jobs.manchester.ac.uk/Job/JobDetail?JobId=46567": {
   "first_seen": "2026-12-04",
-  "kept": true,
-  "why": "",
+  "kept": false,
+  "why": "score=-2",
   "title": "Clinical Teaching Fellow"
  },
  "https://www.jobs.manchester.ac.uk/Job/JobDetail?JobId=46541": {

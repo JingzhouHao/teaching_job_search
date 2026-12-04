@@ -1,5 +1,48 @@
 [
  {
+  "url": "https://www.jobs.ac.uk/job/DTV244",
+  "title": "Associate Lecturer",
+  "employer": "University of York",
+  "salary": "£38,448 to £46,970 per year.",
+  "grade": "起薪 £38,448（按薪资推断）",
+  "closes": "4th January 2027",
+  "match": "possible",
+  "score": 5,
+  "reasons": [
+   "职位描述涉及：biochem",
+   "含实验/实践教学"
+  ],
+  "flags": [],
+  "role": "research",
+  "source": "jobs.ac.uk 搜索: teaching associate biochemistry",
+  "sources": [
+   "jobs.ac.uk 搜索: teaching associate biochemistry"
+  ],
+  "first_seen": "2026-12-04",
+  "first_seen_at": "2026-12-04 03:02 UTC"
+ },
+ {
+  "url": "https://jobs.royalholloway.ac.uk/rss/click.aspx?ref=1126-385",
+  "title": "Teaching Fellow in Playwriting and Screenwriting",
+  "employer": "Royal Holloway",
+  "salary": "",
+  "grade": "未注明级别/薪资，请人工核对",
+  "closes": "",
+  "match": "possible",
+  "score": 5,
+  "reasons": [
+   "对应届博士友好：early-career"
+  ],
+  "flags": [],
+  "role": "teaching",
+  "source": "Royal Holloway 官网 RSS",
+  "sources": [
+   "Royal Holloway 官网 RSS"
+  ],
+  "first_seen": "2026-12-04",
+  "first_seen_at": "2026-12-04 03:02 UTC"
+ },
+ {
   "url": "https://www.jobs.ac.uk/job/DTU140",
   "title": "Teaching Fellow in Physical Geography",
   "employer": "Keele University",
@@ -7,41 +50,36 @@
   "grade": "起薪 £38,448（按薪资推断）",
   "closes": "14th December 2026",
   "match": "possible",
+  "score": 4,
+  "reasons": [],
+  "flags": [],
+  "role": "teaching",
   "source": "jobs.ac.uk 搜索: teaching fellow life sciences",
   "sources": [
    "jobs.ac.uk 搜索: teaching fellow life sciences"
   ],
   "first_seen": "2026-12-04",
-  "first_seen_at": "2026-12-04 02:42 UTC"
+  "first_seen_at": "2026-12-04 03:02 UTC"
  },
  {
-  "url": "https://www.jobs.ac.uk/job/DTT768",
-  "title": "Teaching Fellow in Ecology and Conservation",
-  "employer": "Keele University",
-  "salary": "£38,448",
-  "grade": "Grade 6",
-  "closes": "14th December 2026",
-  "match": "possible",
-  "source": "jobs.ac.uk 搜索: teaching fellow life sciences",
-  "sources": [
-   "jobs.ac.uk 搜索: teaching fellow life sciences"
-  ],
-  "first_seen": "2026-12-04",
-  "first_seen_at": "2026-12-04 02:42 UTC"
- },
- {
-  "url": "https://www.jobs.manchester.ac.uk/Job/JobDetail?JobId=46567",
-  "title": "Clinical Teaching Fellow",
-  "employer": "University of Manchester",
-  "salary": "Clinical Pay Scale (equivalent to CT1) subject to pay award Faculty/Organisational Unit: Biology, Medicine Health",
-  "grade": "未注明级别/薪资，请人工核对",
+  "url": "https://jobs.leeds.ac.uk/rss/click.aspx?ref=ESLSS1144",
+  "title": "Lecturer in Disability Studies (Teaching & Research)",
+  "employer": "University of Leeds",
+  "salary": "£51,753 - £59,966 p",
+  "grade": "Grade 8",
   "closes": "",
   "match": "possible",
-  "source": "Manchester 官网",
+  "score": 4,
+  "reasons": [
+   "含实验/实践教学"
+  ],
+  "flags": [],
+  "role": "teaching",
+  "source": "Leeds 官网 RSS",
   "sources": [
-   "Manchester 官网"
+   "Leeds 官网 RSS"
   ],
   "first_seen": "2026-12-04",
-  "first_seen_at": "2026-12-04 02:42 UTC"
+  "first_seen_at": "2026-12-04 03:02 UTC"
  }
 ]
