@@ -201,7 +201,7 @@
   "note": ""
  },
  "Sheffield 官网（学术岗列表）": {
-  "fails": 3,
+  "fails": 4,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
@@ -256,7 +256,7 @@
   "note": ""
  },
  "Liverpool 官网（CoreHR）": {
-  "fails": 3,
+  "fails": 4,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
@@ -270,13 +270,13 @@
  },
  "Warwick 官网（搜索 teach）": {
   "fails": 0,
-  "last_count": 38,
+  "last_count": 39,
   "last_error": "",
   "note": ""
  },
  "Warwick 官网（搜索 assistant professor）": {
   "fails": 0,
-  "last_count": 34,
+  "last_count": 35,
   "last_error": "",
   "note": ""
  },
@@ -349,6 +349,24 @@
  "University of Leicester 官网（自动发现）": {
   "fails": 0,
   "last_count": 7,
+  "last_error": "",
+  "note": ""
+ },
+ "University of Reading 官网（自动发现）": {
+  "fails": 0,
+  "last_count": 5,
+  "last_error": "",
+  "note": ""
+ },
+ "University of Surrey 官网（自动发现）": {
+  "fails": 0,
+  "last_count": 29,
+  "last_error": "",
+  "note": ""
+ },
+ "University of Sussex 官网（自动发现）": {
+  "fails": 0,
+  "last_count": 16,
   "last_error": "",
   "note": ""
  }

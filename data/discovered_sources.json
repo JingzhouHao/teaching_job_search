@@ -352,5 +352,92 @@
   "count": 7,
   "checked": "2026-12-05T13:29:13.816441+00:00",
   "sig": "[[], [\"le.ac.uk\"]]"
+ },
+ "University of Reading": {
+  "type": "page",
+  "url": "https://jobs.reading.ac.uk/",
+  "render": true,
+  "count": 5,
+  "checked": "2026-12-05T21:56:55.650420+00:00",
+  "sig": "[[], [\"reading.ac.uk\"]]"
+ },
+ "University of St Andrews": {
+  "type": null,
+  "tried": [
+   "https://jobs.st-andrews.ac.uk/RSS/rss.aspx",
+   "https://vacancies.st-andrews.ac.uk/RSS/rss.aspx",
+   "https://www.st-andrews.ac.uk/jobs/RSS/rss.aspx",
+   "https://hr-jobs.st-andrews.ac.uk/RSS/rss.aspx",
+   "https://recruitment.st-andrews.ac.uk/RSS/rss.aspx",
+   "https://www.vacancies.st-andrews.ac.uk/",
+   "https://jobs.st-andrews.ac.uk/",
+   "https://www.st-andrews.ac.uk/jobs",
+   "https://www.st-andrews.ac.uk/jobs/vacancies",
+   "https://www.st-andrews.ac.uk/vacancies",
+   "https://vacancies.st-andrews.ac.uk/",
+   "https://www.st-andrews.ac.uk/about/jobs",
+   "https://www.st-andrews.ac.uk/work-with-us",
+   "https://hr-jobs.st-andrews.ac.uk/",
+   "https://www.vacancies.st-andrews.ac.uk/V2/UserControls/Accessibility",
+   "https://www.vacancies.st-andrews.ac.uk/V2/UserControls/FAQ",
+   "https://www.vacancies.st-andrews.ac.uk/App_Themes/standrews26/images/internal.jpg",
+   "https://www.vacancies.st-andrews.ac.uk/V2/UserControls/TermsAndConditions",
+   "https://www.vacancies.st-andrews.ac.uk/V2/Vacancy/Index?enc=HRIqN026cS+vCbCYvrmuUlRuC79/39yknYl6JyVFAq0mun48UhH8QAr+8i5zlZ1Iopg1CFFQVvSCOnD76tE5697cs+NZYbkYpVmUd+mthuk=",
+   "https://www.vacancies.st-andrews.ac.uk/V2/UserControls/PrivacyPolicy",
+   "https://www.vacancies.st-andrews.ac.uk/V2/UserControls/DataProtection",
+   "https://www.vacancies.st-andrews.ac.uk/V2/UserControls/CookieConsent"
+  ],
+  "partial": [
+   {
+    "type": "page",
+    "url": "https://www.st-andrews.ac.uk/jobs",
+    "render": false,
+    "count": 1
+   },
+   {
+    "type": "page",
+    "url": "https://www.vacancies.st-andrews.ac.uk/V2/Vacancy/Index?enc=HRIqN026cS+vCbCYvrmuUlRuC79/39yknYl6JyVFAq0mun48UhH8QAr+8i5zlZ1Iopg1CFFQVvSCOnD76tE5697cs+NZYbkYpVmUd+mthuk=",
+    "render": false,
+    "count": 1
+   }
+  ],
+  "checked": "2026-12-05T21:56:55.650420+00:00",
+  "sig": "[[\"https://www.vacancies.st-andrews.ac.uk/\"], [\"st-andrews.ac.uk\"]]"
+ },
+ "University of Strathclyde": {
+  "type": null,
+  "tried": [
+   "https://jobs.strath.ac.uk/RSS/rss.aspx",
+   "https://vacancies.strath.ac.uk/RSS/rss.aspx",
+   "https://www.strath.ac.uk/jobs/RSS/rss.aspx",
+   "https://hr-jobs.strath.ac.uk/RSS/rss.aspx",
+   "https://recruitment.strath.ac.uk/RSS/rss.aspx",
+   "https://jobs.strath.ac.uk/",
+   "https://www.strath.ac.uk/jobs",
+   "https://www.strath.ac.uk/jobs/vacancies",
+   "https://www.strath.ac.uk/vacancies",
+   "https://vacancies.strath.ac.uk/",
+   "https://www.strath.ac.uk/about/jobs",
+   "https://www.strath.ac.uk/work-with-us",
+   "https://hr-jobs.strath.ac.uk/"
+  ],
+  "partial": [],
+  "checked": "2026-12-05T21:56:55.650420+00:00",
+  "sig": "[[], [\"strath.ac.uk\"]]"
+ },
+ "University of Surrey": {
+  "type": "rss",
+  "url": "https://jobs.surrey.ac.uk/RSS/rss.aspx",
+  "count": 29,
+  "checked": "2026-12-05T21:56:55.650420+00:00",
+  "sig": "[[], [\"surrey.ac.uk\"]]"
+ },
+ "University of Sussex": {
+  "type": "page",
+  "url": "https://jobs.sussex.ac.uk/",
+  "render": true,
+  "count": 16,
+  "checked": "2026-12-05T21:56:55.650420+00:00",
+  "sig": "[[], [\"sussex.ac.uk\"]]"
  }
 }
