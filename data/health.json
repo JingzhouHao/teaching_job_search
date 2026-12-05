@@ -201,7 +201,7 @@
   "note": ""
  },
  "Sheffield 官网（学术岗列表）": {
-  "fails": 2,
+  "fails": 3,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
@@ -233,7 +233,7 @@
  },
  "Oxford 各学院联合招聘页（Conference of Colleges）": {
   "fails": 0,
-  "last_count": 18,
+  "last_count": 17,
   "last_error": "",
   "note": ""
  },
@@ -256,7 +256,7 @@
   "note": ""
  },
  "Liverpool 官网（CoreHR）": {
-  "fails": 2,
+  "fails": 3,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
@@ -331,6 +331,24 @@
  "University of Aberdeen 官网（自动发现）": {
   "fails": 0,
   "last_count": 10,
+  "last_error": "",
+  "note": ""
+ },
+ "University of East Anglia 官网（自动发现）": {
+  "fails": 0,
+  "last_count": 11,
+  "last_error": "",
+  "note": ""
+ },
+ "University of Kent 官网（自动发现）": {
+  "fails": 0,
+  "last_count": 17,
+  "last_error": "",
+  "note": ""
+ },
+ "University of Leicester 官网（自动发现）": {
+  "fails": 0,
+  "last_count": 7,
   "last_error": "",
   "note": ""
  }

@@ -257,5 +257,100 @@
   "count": 10,
   "checked": "2026-12-05T03:41:16.021217+00:00",
   "sig": "[[], [\"abdn.ac.uk\"]]"
+ },
+ "University of Dundee": {
+  "type": null,
+  "tried": [
+   "https://jobs.dundee.ac.uk/RSS/rss.aspx",
+   "https://vacancies.dundee.ac.uk/RSS/rss.aspx",
+   "https://www.dundee.ac.uk/jobs/RSS/rss.aspx",
+   "https://hr-jobs.dundee.ac.uk/RSS/rss.aspx",
+   "https://recruitment.dundee.ac.uk/RSS/rss.aspx",
+   "https://jobs.dundee.ac.uk/",
+   "https://www.dundee.ac.uk/jobs",
+   "https://www.dundee.ac.uk/jobs/vacancies",
+   "https://www.dundee.ac.uk/vacancies",
+   "https://vacancies.dundee.ac.uk/",
+   "https://www.dundee.ac.uk/about/jobs",
+   "https://www.dundee.ac.uk/work-with-us",
+   "https://hr-jobs.dundee.ac.uk/"
+  ],
+  "partial": [],
+  "checked": "2026-12-05T13:29:13.816441+00:00",
+  "sig": "[[], [\"dundee.ac.uk\"]]"
+ },
+ "University of East Anglia": {
+  "type": "page",
+  "url": "https://vacancies.uea.ac.uk/",
+  "render": false,
+  "count": 11,
+  "checked": "2026-12-05T13:29:13.816441+00:00",
+  "sig": "[[], [\"uea.ac.uk\"]]"
+ },
+ "University of Essex": {
+  "type": null,
+  "tried": [
+   "https://jobs.essex.ac.uk/RSS/rss.aspx",
+   "https://vacancies.essex.ac.uk/RSS/rss.aspx",
+   "https://www.essex.ac.uk/jobs/RSS/rss.aspx",
+   "https://hr-jobs.essex.ac.uk/RSS/rss.aspx",
+   "https://recruitment.essex.ac.uk/RSS/rss.aspx",
+   "https://jobs.essex.ac.uk/",
+   "https://www.essex.ac.uk/jobs",
+   "https://www.essex.ac.uk/jobs/vacancies",
+   "https://www.essex.ac.uk/vacancies",
+   "https://vacancies.essex.ac.uk/",
+   "https://www.essex.ac.uk/about/jobs",
+   "https://www.essex.ac.uk/work-with-us",
+   "https://hr-jobs.essex.ac.uk/"
+  ],
+  "partial": [],
+  "checked": "2026-12-05T13:29:13.816441+00:00",
+  "sig": "[[], [\"essex.ac.uk\"]]"
+ },
+ "University of Hull": {
+  "type": null,
+  "tried": [
+   "https://jobs.hull.ac.uk/RSS/rss.aspx",
+   "https://vacancies.hull.ac.uk/RSS/rss.aspx",
+   "https://www.hull.ac.uk/jobs/RSS/rss.aspx",
+   "https://hr-jobs.hull.ac.uk/RSS/rss.aspx",
+   "https://recruitment.hull.ac.uk/RSS/rss.aspx",
+   "https://jobs.hull.ac.uk/",
+   "https://www.hull.ac.uk/jobs",
+   "https://www.hull.ac.uk/jobs/vacancies",
+   "https://www.hull.ac.uk/vacancies",
+   "https://vacancies.hull.ac.uk/",
+   "https://www.hull.ac.uk/about/jobs",
+   "https://www.hull.ac.uk/work-with-us",
+   "https://hr-jobs.hull.ac.uk/",
+   "https://jobs.hull.ac.uk/about/faculties",
+   "https://jobs.hull.ac.uk/help-centre/jobs",
+   "https://jobs.hull.ac.uk/policies-and-information/general/freedom-of-information",
+   "https://jobs.hull.ac.uk/about/jobs/benefits-and-rewards/teaching-excellence-academy",
+   "https://jobs.hull.ac.uk/policies-and-information/general/terms-and-conditions",
+   "https://jobs.hull.ac.uk/policies-and-information/general/privacy-and-cookies",
+   "https://jobs.hull.ac.uk/about/staff-and-students",
+   "https://jobs.hull.ac.uk/about/jobs/benefits-and-rewards"
+  ],
+  "partial": [],
+  "checked": "2026-12-05T13:29:13.816441+00:00",
+  "sig": "[[], [\"hull.ac.uk\"]]"
+ },
+ "University of Kent": {
+  "type": "page",
+  "url": "https://jobs.kent.ac.uk/display.aspx?id=1253&amp;pid=0",
+  "render": false,
+  "count": 18,
+  "checked": "2026-12-05T13:29:13.816441+00:00",
+  "sig": "[[], [\"kent.ac.uk\"]]"
+ },
+ "University of Leicester": {
+  "type": "page",
+  "url": "https://jobs.le.ac.uk/vacancies/vacancy-search-handler.ashx?IndustryID=5",
+  "render": false,
+  "count": 7,
+  "checked": "2026-12-05T13:29:13.816441+00:00",
+  "sig": "[[], [\"le.ac.uk\"]]"
  }
 }
