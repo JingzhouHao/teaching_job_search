@@ -75,25 +75,25 @@
  },
  "Southampton 官网 RSS": {
   "fails": 0,
-  "last_count": 42,
+  "last_count": 39,
   "last_error": "",
   "note": ""
  },
  "Bath 官网 RSS": {
   "fails": 0,
-  "last_count": 26,
+  "last_count": 24,
   "last_error": "",
   "note": ""
  },
  "Royal Holloway 官网 RSS": {
   "fails": 0,
-  "last_count": 14,
+  "last_count": 11,
   "last_error": "",
   "note": ""
  },
  "Cambridge 官网": {
   "fails": 0,
-  "last_count": 182,
+  "last_count": 177,
   "last_error": "",
   "note": ""
  },
@@ -141,25 +141,25 @@
  },
  "jobs.ac.uk 搜索: lecturer biochemistry": {
   "fails": 0,
-  "last_count": 4,
+  "last_count": 3,
   "last_error": "",
   "note": ""
  },
  "jobs.ac.uk 搜索: lecturer biophysics": {
   "fails": 0,
-  "last_count": 4,
+  "last_count": 3,
   "last_error": "",
   "note": ""
  },
  "jobs.ac.uk 搜索: lecturer molecular biology": {
   "fails": 0,
-  "last_count": 6,
+  "last_count": 5,
   "last_error": "",
   "note": ""
  },
  "jobs.ac.uk 搜索: lecturer biosciences": {
   "fails": 0,
-  "last_count": 6,
+  "last_count": 5,
   "last_error": "",
   "note": ""
  },
@@ -171,7 +171,7 @@
  },
  "jobs.ac.uk 搜索: assistant professor biochemistry": {
   "fails": 0,
-  "last_count": 8,
+  "last_count": 7,
   "last_error": "",
   "note": ""
  },
@@ -196,15 +196,16 @@
  },
  "Edinburgh 官网（Oracle 招聘系统）": {
   "fails": 0,
-  "last_count": 62,
+  "last_count": 56,
   "last_error": "",
   "note": ""
  },
  "Sheffield 官网（学术岗列表）": {
-  "fails": 1,
+  "fails": 2,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
-  "note": ""
+  "note": "",
+  "warned_on": "2026-12-05"
  },
  "Newcastle 官网（学术岗列表）": {
   "fails": 0,
@@ -214,7 +215,7 @@
  },
  "York 官网（当前职位列表）": {
   "fails": 0,
-  "last_count": 37,
+  "last_count": 36,
   "last_error": "",
   "note": ""
  },
@@ -226,7 +227,7 @@
  },
  "Nottingham 官网 RSS": {
   "fails": 0,
-  "last_count": 92,
+  "last_count": 91,
   "last_error": "",
   "note": ""
  },
@@ -255,10 +256,11 @@
   "note": ""
  },
  "Liverpool 官网（CoreHR）": {
-  "fails": 1,
+  "fails": 2,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
-  "note": ""
+  "note": "",
+  "warned_on": "2026-12-05"
  },
  "KCL 官网（全部职位，含分页）": {
   "fails": 0,
@@ -292,7 +294,7 @@
  },
  "Aston University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 20,
+  "last_count": 19,
   "last_error": "",
   "note": ""
  },
@@ -304,7 +306,31 @@
  },
  "Heriot-Watt University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 19,
+  "last_count": 18,
+  "last_error": "",
+  "note": ""
+ },
+ "Queen's University Belfast 官网（自动发现）": {
+  "fails": 0,
+  "last_count": 4,
+  "last_error": "",
+  "note": ""
+ },
+ "Lancaster University 官网（自动发现）": {
+  "fails": 0,
+  "last_count": 20,
+  "last_error": "",
+  "note": ""
+ },
+ "Swansea University 官网（自动发现）": {
+  "fails": 0,
+  "last_count": 36,
+  "last_error": "",
+  "note": ""
+ },
+ "University of Aberdeen 官网（自动发现）": {
+  "fails": 0,
+  "last_count": 10,
   "last_error": "",
   "note": ""
  }

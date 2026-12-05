@@ -4,7 +4,8 @@
   "url": "https://www.imperial.ac.uk/jobs/search-jobs/",
   "render": true,
   "count": 12,
-  "checked": "2026-12-04T22:02:55.240343+00:00"
+  "checked": "2026-12-05T03:41:16.021217+00:00",
+  "sig": "[[\"https://www.imperial.ac.uk/jobs/search-jobs/\"], [\"imperial.ac.uk\"]]"
  },
  "King's College London": {
   "type": null,
@@ -80,24 +81,12 @@
   "checked": "2026-12-04T22:02:55.240343+00:00"
  },
  "Queen's University Belfast": {
-  "type": null,
-  "tried": [
-   "https://jobs.qub.ac.uk/RSS/rss.aspx",
-   "https://vacancies.qub.ac.uk/RSS/rss.aspx",
-   "https://www.qub.ac.uk/jobs/RSS/rss.aspx",
-   "https://hr-jobs.qub.ac.uk/RSS/rss.aspx",
-   "https://recruitment.qub.ac.uk/RSS/rss.aspx",
-   "https://jobs.qub.ac.uk/",
-   "https://www.qub.ac.uk/jobs",
-   "https://www.qub.ac.uk/jobs/vacancies",
-   "https://www.qub.ac.uk/vacancies",
-   "https://vacancies.qub.ac.uk/",
-   "https://www.qub.ac.uk/about/jobs",
-   "https://www.qub.ac.uk/work-with-us",
-   "https://hr-jobs.qub.ac.uk/"
-  ],
-  "partial": [],
-  "checked": "2026-12-04T22:02:55.240343+00:00"
+  "type": "page",
+  "url": "https://www.qub.ac.uk/sites/QUBJobVacancies/AcademicOpportunities/",
+  "render": false,
+  "count": 4,
+  "checked": "2026-12-05T03:41:16.021217+00:00",
+  "sig": "[[\"https://www.qub.ac.uk/sites/QUBJobVacancies/AcademicOpportunities/\"], [\"qub.ac.uk\"]]"
  },
  "University of Warwick": {
   "type": null,
@@ -223,5 +212,50 @@
   "count": 19,
   "checked": "2026-12-04T22:27:45.339066+00:00",
   "sig": "[[], [\"hw.ac.uk\"]]"
+ },
+ "Keele University": {
+  "type": null,
+  "tried": [
+   "https://jobs.keele.ac.uk/RSS/rss.aspx",
+   "https://vacancies.keele.ac.uk/RSS/rss.aspx",
+   "https://www.keele.ac.uk/jobs/RSS/rss.aspx",
+   "https://hr-jobs.keele.ac.uk/RSS/rss.aspx",
+   "https://recruitment.keele.ac.uk/RSS/rss.aspx",
+   "https://jobs.keele.ac.uk/",
+   "https://www.keele.ac.uk/jobs",
+   "https://www.keele.ac.uk/jobs/vacancies",
+   "https://www.keele.ac.uk/vacancies",
+   "https://vacancies.keele.ac.uk/",
+   "https://www.keele.ac.uk/about/jobs",
+   "https://www.keele.ac.uk/work-with-us",
+   "https://hr-jobs.keele.ac.uk/",
+   "https://people.keele.ac.uk/tlive_webrecruitment"
+  ],
+  "partial": [],
+  "checked": "2026-12-05T03:41:16.021217+00:00",
+  "sig": "[[], [\"keele.ac.uk\"]]"
+ },
+ "Lancaster University": {
+  "type": "rss",
+  "url": "https://hr-jobs.lancaster.ac.uk/RSS/rss.aspx",
+  "count": 20,
+  "checked": "2026-12-05T03:41:16.021217+00:00",
+  "sig": "[[\"https://hr-jobs.lancs.ac.uk/\"], [\"lancaster.ac.uk\", \"lancs.ac.uk\"]]"
+ },
+ "Swansea University": {
+  "type": "page",
+  "url": "https://www.swansea.ac.uk/jobs",
+  "render": false,
+  "count": 12,
+  "checked": "2026-12-05T03:41:16.021217+00:00",
+  "sig": "[[], [\"swansea.ac.uk\"]]"
+ },
+ "University of Aberdeen": {
+  "type": "page",
+  "url": "https://www.abdn.ac.uk/jobs/vacancies",
+  "render": false,
+  "count": 10,
+  "checked": "2026-12-05T03:41:16.021217+00:00",
+  "sig": "[[], [\"abdn.ac.uk\"]]"
  }
 }
