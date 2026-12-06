@@ -7259,5 +7259,35 @@
   "kept": false,
   "why": "title",
   "title": "KTP Associate in Electron Accelerators for X-ray Cargo Scanning (1278-26)"
+ },
+ "https://jobs.reading.ac.uk/ETREC179GF.open?USESSION=D59CCC797480B4847657EDCD422EB3FA&WVID=9493791XsD&LANG=USA": {
+  "first_seen": "2026-12-06",
+  "kept": false,
+  "why": "title",
+  "title": "search Search for job"
+ },
+ "https://jobs.reading.ac.uk/ETREC109DF.open?USESSION=D59CCC797480B4847657EDCD422EB3FA&WVID=9493791XsD&LANG=USA": {
+  "first_seen": "2026-12-06",
+  "kept": false,
+  "why": "title",
+  "title": "person Existing user login"
+ },
+ "https://jobs.reading.ac.uk/ETREC109DF.REQUEST?USESSION=D59CCC797480B4847657EDCD422EB3FA&WVID=9493791XsD&LANG=USA": {
+  "first_seen": "2026-12-06",
+  "kept": false,
+  "why": "title",
+  "title": "Forgotten password"
+ },
+ "https://jobs.reading.ac.uk/ETREC109DF.open?USESSION=D59CCC797480B4847657EDCD422EB3FA&WVID=9493791XsD&LANG=USA&MYAPP=1": {
+  "first_seen": "2026-12-06",
+  "kept": false,
+  "why": "title",
+  "title": "My applications"
+ },
+ "https://jobs.reading.ac.uk/ETREC109DF.open?USESSION=D59CCC797480B4847657EDCD422EB3FA&WVID=9493791XsD&LANG=USA&MYPRF=1": {
+  "first_seen": "2026-12-06",
+  "kept": false,
+  "why": "title",
+  "title": "person_outline My profile"
  }
 }
