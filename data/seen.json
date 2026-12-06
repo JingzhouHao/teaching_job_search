@@ -7253,5 +7253,11 @@
   "kept": false,
   "why": "title",
   "title": "View Job"
+ },
+ "https://hr-jobs.lancs.ac.uk/rss/click.aspx?ref=1278-26": {
+  "first_seen": "2026-12-06",
+  "kept": false,
+  "why": "title",
+  "title": "KTP Associate in Electron Accelerators for X-ray Cargo Scanning (1278-26)"
  }
 }
