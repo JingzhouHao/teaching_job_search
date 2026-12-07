@@ -55,10 +55,12 @@ sources:
   # ---- 大学官网：你 2026-12-04 找到的地址 ----
   - {name: "Oxford 官网（CoreHR，学术岗）", type: corehr, url: "https://my.corehr.com/pls/uoxrecruit/erq_search_version_4.start_search_with_params?p_company=10&p_internal_external=E&p_display_in_irish=N&p_competition_type=AC&p_force_type=E", employer: "University of Oxford"}
   - {name: "Liverpool 官网（CoreHR）", type: corehr, render: true, url: "https://my.corehr.com/pls/ulivrecruit/erq_search_version_4.start_search_with_params?p_company=1&p_internal_external=E&p_display_in_irish=N&p_force_type=E", form_url: "https://my.corehr.com/pls/ulivrecruit/erq_search_package.search_form?p_company=1&p_internal_external=E", click: "Search", employer: "University of Liverpool"}
-  - {name: "KCL 官网（全部职位，含分页）", type: page, url: "https://www.kcl.ac.uk/jobs/alljobs", employer: "King's College London", link_pattern: 'kcl\.ac\.uk/jobs/\d{5,}-', follow_pattern: 'kcl\.ac\.uk/jobs/alljobs\?', follow_limit: 40}
+  - {name: "KCL 官网（全部职位，含分页）", type: page, url: "https://www.kcl.ac.uk/jobs/alljobs", employer: "King's College London", link_pattern: 'kcl\.ac\.uk/jobs/\d{5,}-', paginate: ["page", "p", "pageNumber"], max_pages: 10}
   - {name: "Warwick 官网（搜索 teach）", type: page, url: "https://workwithus.warwick.ac.uk/search/?createNewAlert=false&q=Teach", employer: "University of Warwick", link_pattern: '/job/[^/]+/\d+'}
   - {name: "Warwick 官网（搜索 assistant professor）", type: page, url: "https://workwithus.warwick.ac.uk/search/?createNewAlert=false&q=Assistant+Professor", employer: "University of Warwick", link_pattern: '/job/[^/]+/\d+'}
   - {name: "Warwick 官网（搜索 life sciences）", type: page, url: "https://workwithus.warwick.ac.uk/search/?createNewAlert=false&q=Life+Sciences", employer: "University of Warwick", link_pattern: '/job/[^/]+/\d+'}
+
+  - {name: "Aberystwyth 官网（职位列表）", type: page, render: true, url: "https://jobs.aber.ac.uk/", employer: "Aberystwyth University", link_pattern: '/vacancy/.+-\d+\.html'}
 
   # ---- 大学官网：招聘系统（2026-12-04 第二次运行确认可用）----
   - {name: "Birmingham 官网（Oracle 招聘系统）", type: oracle, host: "edzz.fa.em3.oraclecloud.com", site: "CX_6001", employer: "University of Birmingham"}
