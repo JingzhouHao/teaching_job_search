@@ -31,7 +31,25 @@ sources:
   - {name: "jobs.ac.uk 搜索: assistant professor biochemistry", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=assistant+professor+biochemistry&sortOrder=1&pageSize=100"}
   - {name: "jobs.ac.uk 搜索: departmental lecturer", type: jobsac_search, url: "https://www.jobs.ac.uk/search/?keywords=departmental+lecturer+biochemistry&sortOrder=1&pageSize=100"}
 
-  # ---- LinkedIn（通过你邮箱里的 LinkedIn 职位提醒邮件）----
+  # ---- LinkedIn 网页搜索（不登录、不需要邮箱；每天两次、每个关键词只看第一页，访问量很小）----
+  - name: "LinkedIn 网页搜索"
+    type: linkedin
+    location: "United Kingdom"
+    days: 7                    # 只看最近 7 天发布的
+    keywords:
+      - "teaching fellow biochemistry"
+      - "teaching fellow biosciences"
+      - "teaching fellow molecular biology"
+      - "teaching fellow life sciences"
+      - "teaching associate biology"
+      - "university teacher biology"
+      - "lecturer biochemistry"
+      - "lecturer biophysics"
+      - "lecturer molecular biosciences"
+      - "assistant professor biochemistry"
+      - "assistant teaching professor"
+
+  # ---- LinkedIn（通过你邮箱里的 LinkedIn 职位提醒邮件；邮件转发不成功也没关系，上面的网页搜索已经覆盖）----
   - {name: "LinkedIn 职位提醒邮件", type: email_alerts, days_back: 3, enabled: true}   # Gmail 会自动搜"所有邮件"，转发来的也能读
 
   # ---- 大学官网：RSS（已确认可用）----
@@ -65,17 +83,16 @@ sources:
   # ---- 大学官网：你 2026-12-07 在表格里找到的地址 ----
   # iTrent 系统（网址含 etrec179gf / WVID）：Reading、Essex、Keele
   - {name: "Reading 官网（iTrent）", type: page, render: true, url: "https://jobs.reading.ac.uk/ce1169li_webrecruitment/wrd/run/etrec179gf.open?wvid=9493791XsD", employer: "University of Reading", link_pattern: '(?i)etrec\d+gf\.open\?.*VACANCY_ID='}
-  - {name: "Essex 官网（iTrent）", type: page, render: true, url: "https://vacancies.essex.ac.uk/tlive_webrecruitment/wrd/run/ETREC179GF.open?WVID=9918109NEm", employer: "University of Essex", link_pattern: '(?i)etrec\d+gf\.open\?.*VACANCY_ID='}
-  - {name: "Keele 官网（iTrent）", type: page, render: true, url: "https://ce0639li.webitrent.com/ce0639li_webrecruitment/wrd/run/etrec179gf.open?wvid=456405QUWR", employer: "Keele University", link_pattern: '(?i)etrec\d+gf\.open\?.*VACANCY_ID='}
+  - {name: "Essex 官网（iTrent）", enabled: false, type: page, render: true, url: "https://vacancies.essex.ac.uk/tlive_webrecruitment/wrd/run/ETREC179GF.open?WVID=9918109NEm", employer: "University of Essex", link_pattern: '(?i)etrec\d+gf\.open\?.*VACANCY_ID='}
+  - {name: "Keele 官网（iTrent）", enabled: false, type: page, render: true, url: "https://ce0639li.webitrent.com/ce0639li_webrecruitment/wrd/run/etrec179gf.open?wvid=456405QUWR", employer: "Keele University", link_pattern: '(?i)etrec\d+gf\.open\?.*VACANCY_ID='}
   # Engage ATS 系统（网址含 /V2/Vacancy/Index?enc=）：St Andrews、Strathclyde
-  - {name: "St Andrews 官网（Engage）", type: page, render: true, url: "https://www.vacancies.st-andrews.ac.uk/V2/Vacancy/Index?enc=HRIqN026cS+vCbCYvrmuUlRuC79/39yknYl6JyVFAq0mun48UhH8QAr+8i5zlZ1Iopg1CFFQVvSCOnD76tE5697cs+NZYbkYpVmUd+mthuk=", employer: "University of St Andrews", link_pattern: '(?i)/Vacancies/W/\d+/\d+/\d+/'}
-  - {name: "Strathclyde 官网（Engage）", type: page, render: true, url: "https://strathvacancies.engageats.co.uk/V2/Vacancy/Index?enc=HRIqN026cS+vCbCYvrmuUlRuC79/39yknYl6JyVFAq0mun48UhH8QAr+8i5zlZ1Iopg1CFFQVvSCOnD76tE5697cs+NZYbkYpVmUd+mthuk=", employer: "University of Strathclyde", link_pattern: '(?i)/Vacancies/W/\d+/\d+/\d+/'}
+  - {name: "St Andrews 官网（Engage）", enabled: false, type: page, render: true, url: "https://www.vacancies.st-andrews.ac.uk/V2/Vacancy/Index?enc=HRIqN026cS+vCbCYvrmuUlRuC79/39yknYl6JyVFAq0mun48UhH8QAr+8i5zlZ1Iopg1CFFQVvSCOnD76tE5697cs+NZYbkYpVmUd+mthuk=", employer: "University of St Andrews", link_pattern: '(?i)/Vacancies/W/\d+/\d+/\d+/'}
+  - {name: "Strathclyde 官网（Engage）", enabled: false, type: page, render: true, url: "https://strathvacancies.engageats.co.uk/V2/Vacancy/Index?enc=HRIqN026cS+vCbCYvrmuUlRuC79/39yknYl6JyVFAq0mun48UhH8QAr+8i5zlZ1Iopg1CFFQVvSCOnD76tE5697cs+NZYbkYpVmUd+mthuk=", employer: "University of Strathclyde", link_pattern: '(?i)/Vacancies/W/\d+/\d+/\d+/'}
   # 其他
   - {name: "Kent 官网（全部分类）", type: page, url: "https://jobs.kent.ac.uk/vacancies.aspx?cat=-1", employer: "University of Kent", link_pattern: '(?i)vacancy\.aspx\?ref='}
-  - {name: "Dundee 官网", type: page, render: true, url: "https://www.dundee.ac.uk/work-for-us/jobs", employer: "University of Dundee", link_pattern: '(?i)/work-for-us/jobs/[a-z]*\d+', paginate: ["page"], max_pages: 8}
+  - {name: "Dundee 官网", enabled: false, type: page, render: true, url: "https://www.dundee.ac.uk/work-for-us/jobs", employer: "University of Dundee", link_pattern: '(?i)/work-for-us/jobs/[a-z]*\d+', paginate: ["page"], max_pages: 8}
   - {name: "Bangor 官网", type: page, render: true, url: "https://jobs.bangor.ac.uk/list.php.en?LOV13=7775&ContractType=All&LOV25=All&keywords=&Resultsperpage=100&srcsubmit=Search&statlog=1&ID=QLYFK026203F3VBQB7V68LOTX&mask=stdext&LG=UK", employer: "Bangor University", link_pattern: '(?i)details\.php\.en\?.*nPostingID=\d+'}
-  - {name: "Hull 官网（Workday）", type: workday, url: "https://uoh.wd103.myworkdayjobs.com/University_of_Hull_Careers", employer: "University of Hull"}
-  - {name: "Brunel 官网（学术分类）", type: page, render: true, url: "https://careers.brunel.ac.uk/vacancies.html#filter=p_web_site_id%3D5975%26p_published_to%3DWWW%26p_language%3DDEFAULT%26p_direct%3DY%26p_format%3DMOBILE%26p_include_exclude_from_list%3DN%26p_category_code_arr%3D17165-603460%26p_search%3D", employer: "Brunel University of London", link_pattern: '/vacancy/.+-\d+-\d+\.html'}
+  - {name: "Hull 官网（Workday）", enabled: false, type: workday, url: "https://uoh.wd103.myworkdayjobs.com/University_of_Hull_Careers", employer: "University of Hull"}
   - {name: "Brunel 官网（全部职位）", type: page, render: true, url: "https://careers.brunel.ac.uk/vacancies.html#filter=p_web_site_id%3D5975%26p_published_to%3DWWW%26p_language%3DDEFAULT%26p_direct%3DY%26p_format%3DMOBILE%26p_include_exclude_from_list%3DN%26p_search%3D", employer: "Brunel University of London", link_pattern: '/vacancy/.+-\d+-\d+\.html'}
 
   # ---- 大学官网：招聘系统（2026-12-04 第二次运行确认可用）----
@@ -87,9 +104,9 @@ sources:
   - {name: "York 官网（当前职位列表）", type: page, render: true, url: "https://jobs.york.ac.uk/wd_portal.list?p_web_site_id=3885&p_function=map&p_title=Current%20jobs", employer: "University of York", link_pattern: '/vacancy/.+-\d+\.html'}
 
   # ---- 大学官网：第三次调整（待下次运行确认）----
-  - {name: "Sheffield 官网（搜索 teaching）", type: page, url: "https://jobsite.sheffield.ac.uk/search/?q=teaching&locationsearch=&searchResultView=LIST", employer: "University of Sheffield", link_pattern: '/job/[^/]+/\d+'}
-  - {name: "Sheffield 官网（搜索 lecturer）", type: page, url: "https://jobsite.sheffield.ac.uk/search/?q=lecturer&locationsearch=&searchResultView=LIST", employer: "University of Sheffield", link_pattern: '/job/[^/]+/\d+'}
-  - {name: "Sheffield 官网（搜索 biosciences）", type: page, url: "https://jobsite.sheffield.ac.uk/search/?q=biosciences&locationsearch=&searchResultView=LIST", employer: "University of Sheffield", link_pattern: '/job/[^/]+/\d+'}
+  - {name: "Sheffield 官网（搜索 teaching）", enabled: false, type: page, url: "https://jobsite.sheffield.ac.uk/search/?q=teaching&locationsearch=&searchResultView=LIST", employer: "University of Sheffield", link_pattern: '/job/[^/]+/\d+'}
+  - {name: "Sheffield 官网（搜索 lecturer）", enabled: false, type: page, url: "https://jobsite.sheffield.ac.uk/search/?q=lecturer&locationsearch=&searchResultView=LIST", employer: "University of Sheffield", link_pattern: '/job/[^/]+/\d+'}
+  - {name: "Sheffield 官网（搜索 biosciences）", enabled: false, type: page, url: "https://jobsite.sheffield.ac.uk/search/?q=biosciences&locationsearch=&searchResultView=LIST", employer: "University of Sheffield", link_pattern: '/job/[^/]+/\d+'}
   - {name: "Nottingham 官网 RSS", type: rss, url: "https://jobs.nottingham.ac.uk/RSS/rss.aspx", employer: "University of Nottingham"}
 
 
@@ -576,6 +593,7 @@ target_universities:
     note: "School of Biological Sciences（存疑：是否有独立生化学位）"
   "University of Sheffield":
     include: true
+    official_site: false        # 官网抓取不了：按你的要求只看 jobs.ac.uk 和 LinkedIn
     domains: ["sheffield.ac.uk"]
     note: "School of Biosciences（含 Molecular Biology & Biotechnology）"
   "University of Southampton":
@@ -597,6 +615,7 @@ target_universities:
     note: "Department of Biology（含生化、结构生物学）"
   "University of St Andrews":
     include: true
+    official_site: false        # 官网抓取不了：按你的要求只看 jobs.ac.uk 和 LinkedIn
     domains: ["st-andrews.ac.uk"]
     note: "School of Biology（生化/生物分子科学）"
     seeds: ["https://www.vacancies.st-andrews.ac.uk/"]
@@ -606,6 +625,7 @@ target_universities:
     note: "Department of Life Sciences（含生化）"
   "University of Dundee":
     include: true
+    official_site: false        # 官网抓取不了：按你的要求只看 jobs.ac.uk 和 LinkedIn
     domains: ["dundee.ac.uk"]
     note: "School of Life Sciences（生化很强）"
   "University of Aberdeen":
@@ -643,6 +663,7 @@ target_universities:
     note: "School of Biosciences（含生化）"
   "University of Essex":
     include: true
+    official_site: false        # 官网抓取不了：按你的要求只看 jobs.ac.uk 和 LinkedIn
     domains: ["essex.ac.uk"]
     note: "School of Life Sciences（含生化）"
   "Royal Holloway, University of London":
@@ -657,6 +678,7 @@ target_universities:
     aliases: ["Birkbeck"]
   "University of Strathclyde":
     include: true
+    official_site: false        # 官网抓取不了：按你的要求只看 jobs.ac.uk 和 LinkedIn
     domains: ["strath.ac.uk"]
     note: "Institute of Pharmacy & Biomedical Sciences（含生化）"
   "Heriot-Watt University":
@@ -677,10 +699,12 @@ target_universities:
     note: "School of Natural Sciences（存疑）"
   "University of Hull":
     include: true
+    official_site: false        # 官网抓取不了：按你的要求只看 jobs.ac.uk 和 LinkedIn
     domains: ["hull.ac.uk"]
     note: "Biomedical & Life Sciences（存疑）"
   "Keele University":
     include: true
+    official_site: false        # 官网抓取不了：按你的要求只看 jobs.ac.uk 和 LinkedIn
     domains: ["keele.ac.uk"]
     note: "School of Life Sciences（有 Biochemistry 学位）"
   "Aston University":
