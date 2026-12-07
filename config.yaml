@@ -54,13 +54,28 @@ sources:
 
   # ---- 大学官网：你 2026-12-04 找到的地址 ----
   - {name: "Oxford 官网（CoreHR，学术岗）", type: corehr, url: "https://my.corehr.com/pls/uoxrecruit/erq_search_version_4.start_search_with_params?p_company=10&p_internal_external=E&p_display_in_irish=N&p_competition_type=AC&p_force_type=E", employer: "University of Oxford"}
-  - {name: "Liverpool 官网（CoreHR）", type: corehr, render: true, url: "https://my.corehr.com/pls/ulivrecruit/erq_search_version_4.start_search_with_params?p_company=1&p_internal_external=E&p_display_in_irish=N&p_force_type=E", form_url: "https://my.corehr.com/pls/ulivrecruit/erq_search_package.search_form?p_company=1&p_internal_external=E", click: "Search", employer: "University of Liverpool"}
-  - {name: "KCL 官网（全部职位，含分页）", type: page, url: "https://www.kcl.ac.uk/jobs/alljobs", employer: "King's College London", link_pattern: 'kcl\.ac\.uk/jobs/\d{5,}-', paginate: ["page", "p", "pageNumber"], max_pages: 10}
+  - {name: "Liverpool 官网（CoreHR）", type: corehr, render: true, url: "https://my.corehr.com/pls/ulivrecruit/erq_search_version_4.start_search_with_params", alt_urls: ["https://my.corehr.com/pls/ulivrecruit/erq_search_version_4.start_search_with_params?p_company=1&p_internal_external=E&p_display_in_irish=N&p_force_type=E"], form_url: "https://my.corehr.com/pls/ulivrecruit/erq_search_package.search_form?p_company=1&p_internal_external=E", click: ["Search", "Search Vacancies"], employer: "University of Liverpool"}
+  - {name: "KCL 官网（全部职位，浏览器翻页）", type: page, render: true, url: "https://www.kcl.ac.uk/jobs/alljobs", employer: "King's College London", link_pattern: 'kcl\.ac\.uk/jobs/\d{5,}-', next_text: "Next", max_pages: 12}
   - {name: "Warwick 官网（搜索 teach）", type: page, url: "https://workwithus.warwick.ac.uk/search/?createNewAlert=false&q=Teach", employer: "University of Warwick", link_pattern: '/job/[^/]+/\d+'}
   - {name: "Warwick 官网（搜索 assistant professor）", type: page, url: "https://workwithus.warwick.ac.uk/search/?createNewAlert=false&q=Assistant+Professor", employer: "University of Warwick", link_pattern: '/job/[^/]+/\d+'}
   - {name: "Warwick 官网（搜索 life sciences）", type: page, url: "https://workwithus.warwick.ac.uk/search/?createNewAlert=false&q=Life+Sciences", employer: "University of Warwick", link_pattern: '/job/[^/]+/\d+'}
 
   - {name: "Aberystwyth 官网（职位列表）", type: page, render: true, url: "https://jobs.aber.ac.uk/", employer: "Aberystwyth University", link_pattern: '/vacancy/.+-\d+\.html'}
+
+  # ---- 大学官网：你 2026-12-07 在表格里找到的地址 ----
+  # iTrent 系统（网址含 etrec179gf / WVID）：Reading、Essex、Keele
+  - {name: "Reading 官网（iTrent）", type: page, render: true, url: "https://jobs.reading.ac.uk/ce1169li_webrecruitment/wrd/run/etrec179gf.open?wvid=9493791XsD", employer: "University of Reading", link_pattern: '(?i)etrec\d+gf\.open\?.*VACANCY_ID='}
+  - {name: "Essex 官网（iTrent）", type: page, render: true, url: "https://vacancies.essex.ac.uk/tlive_webrecruitment/wrd/run/ETREC179GF.open?WVID=9918109NEm", employer: "University of Essex", link_pattern: '(?i)etrec\d+gf\.open\?.*VACANCY_ID='}
+  - {name: "Keele 官网（iTrent）", type: page, render: true, url: "https://ce0639li.webitrent.com/ce0639li_webrecruitment/wrd/run/etrec179gf.open?wvid=456405QUWR", employer: "Keele University", link_pattern: '(?i)etrec\d+gf\.open\?.*VACANCY_ID='}
+  # Engage ATS 系统（网址含 /V2/Vacancy/Index?enc=）：St Andrews、Strathclyde
+  - {name: "St Andrews 官网（Engage）", type: page, render: true, url: "https://www.vacancies.st-andrews.ac.uk/V2/Vacancy/Index?enc=HRIqN026cS+vCbCYvrmuUlRuC79/39yknYl6JyVFAq0mun48UhH8QAr+8i5zlZ1Iopg1CFFQVvSCOnD76tE5697cs+NZYbkYpVmUd+mthuk=", employer: "University of St Andrews", link_pattern: '/Vacancies/W/\d+/\d+/\d+/'}
+  - {name: "Strathclyde 官网（Engage）", type: page, render: true, url: "https://strathvacancies.engageats.co.uk/V2/Vacancy/Index?enc=HRIqN026cS+vCbCYvrmuUlRuC79/39yknYl6JyVFAq0mun48UhH8QAr+8i5zlZ1Iopg1CFFQVvSCOnD76tE5697cs+NZYbkYpVmUd+mthuk=", employer: "University of Strathclyde", link_pattern: '/Vacancies/W/\d+/\d+/\d+/'}
+  # 其他
+  - {name: "Kent 官网（学术岗分类）", type: page, url: "https://jobs.kent.ac.uk/vacancies.aspx?cat=830", employer: "University of Kent", link_pattern: '(?i)vacancy\.aspx\?ref='}
+  - {name: "Dundee 官网", type: page, render: true, url: "https://www.dundee.ac.uk/work-for-us/jobs", employer: "University of Dundee", link_pattern: '/work-for-us/jobs/[a-z]*\d+', paginate: ["page"], max_pages: 8}
+  - {name: "Bangor 官网", type: page, render: true, url: "https://jobs.bangor.ac.uk/list.php.en?LOV13=7775&ContractType=All&LOV25=All&keywords=&Resultsperpage=100&srcsubmit=Search&statlog=1&ID=QLYFK026203F3VBQB7V68LOTX&mask=stdext&LG=UK", employer: "Bangor University", link_pattern: '(?i)details\.php\.en\?.*nPostingID=\d+'}
+  - {name: "Hull 官网（Workday）", type: workday, url: "https://uoh.wd103.myworkdayjobs.com/University_of_Hull_Careers", employer: "University of Hull"}
+  - {name: "Brunel 官网", type: page, render: true, url: "https://careers.brunel.ac.uk/vacancies.html#filter=p_web_site_id%3D5975%26p_published_to%3DWWW%26p_language%3DDEFAULT%26p_direct%3DY%26p_format%3DMOBILE%26p_include_exclude_from_list%3DN%26p_category_code_arr%3D17165-603460%26p_search%3D", employer: "Brunel University of London", link_pattern: '/vacancy/.+-\d+-\d+\.html'}
 
   # ---- 大学官网：招聘系统（2026-12-04 第二次运行确认可用）----
   - {name: "Birmingham 官网（Oracle 招聘系统）", type: oracle, host: "edzz.fa.em3.oraclecloud.com", site: "CX_6001", employer: "University of Birmingham"}
@@ -478,9 +493,8 @@ salary_fallback_max: 62000
 # 没有在 sources 里手动配置的学校，程序每周会自动寻找其官网招聘页（结果见 data/discovered_sources.json）
 employer_filter: true          # true = 只看下面 include: true 的学校
 discovery:
-  enabled: true
-  max_per_run: 6               # 每次运行最多探测几所学校（约 4 次运行即可全部探测完）
-  refresh_days: 7              # 每周重新探测一次，应对学校换招聘系统
+  enabled: true                # 每次运行都会把需要探测的学校一次探测完（不再分批）
+  refresh_days: 7              # 没找到招聘页的学校每周重试一次；已找到的只在连续抓不到职位时重新探测
 target_universities:
   "University of Birmingham":
     include: true
@@ -722,7 +736,8 @@ notify:
   github_issue: true          # 每天新职位开一个 Issue（GitHub 会发邮件给你）
   github_mention: "JingzhouHao"  # GitHub 用户名（不带@），确保收到邮件提醒
   email: true                 # 若配置了 SMTP secrets 则额外发邮件
-  notify_when_empty: false    # 没有新职位时也发一条"无新职位"
+  every_run: true             # 每次运行（每天两次）都发一份日报：新职位 + 仍在招的职位 + 覆盖情况；旧日报自动关闭
+  notify_when_empty: false    # every_run 为 false 时才有用
   warn_after_failures: 2      # 某来源连续失败几次后提醒你（防止静默漏报）
   deadline_urgent_days: 3     # 距截止 ≤3 天：紧急提醒，排在最前面，邮件标题也会标出
   deadline_warn_days: 10      # 距截止 ≤10 天：提醒
