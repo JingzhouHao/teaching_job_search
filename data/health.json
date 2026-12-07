@@ -69,13 +69,13 @@
  },
  "Leeds 官网 RSS": {
   "fails": 0,
-  "last_count": 38,
+  "last_count": 40,
   "last_error": "",
   "note": ""
  },
  "Southampton 官网 RSS": {
   "fails": 0,
-  "last_count": 39,
+  "last_count": 40,
   "last_error": "",
   "note": ""
  },
@@ -87,13 +87,13 @@
  },
  "Royal Holloway 官网 RSS": {
   "fails": 0,
-  "last_count": 11,
+  "last_count": 12,
   "last_error": "",
   "note": ""
  },
  "Cambridge 官网": {
   "fails": 0,
-  "last_count": 165,
+  "last_count": 169,
   "last_error": "",
   "note": ""
  },
@@ -135,7 +135,7 @@
  },
  "QMUL 官网": {
   "fails": 0,
-  "last_count": 38,
+  "last_count": 40,
   "last_error": "",
   "note": ""
  },
@@ -153,7 +153,7 @@
  },
  "jobs.ac.uk 搜索: lecturer molecular biology": {
   "fails": 0,
-  "last_count": 5,
+  "last_count": 6,
   "last_error": "",
   "note": ""
  },
@@ -171,7 +171,7 @@
  },
  "jobs.ac.uk 搜索: assistant professor biochemistry": {
   "fails": 0,
-  "last_count": 4,
+  "last_count": 6,
   "last_error": "",
   "note": ""
  },
@@ -190,18 +190,18 @@
  },
  "Durham 官网（Oracle 招聘系统）": {
   "fails": 0,
-  "last_count": 4,
+  "last_count": 6,
   "last_error": "",
   "note": ""
  },
  "Edinburgh 官网（Oracle 招聘系统）": {
   "fails": 0,
-  "last_count": 56,
+  "last_count": 58,
   "last_error": "",
   "note": ""
  },
  "Sheffield 官网（学术岗列表）": {
-  "fails": 8,
+  "fails": 9,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
@@ -215,7 +215,7 @@
  },
  "York 官网（当前职位列表）": {
   "fails": 0,
-  "last_count": 34,
+  "last_count": 38,
   "last_error": "",
   "note": ""
  },
@@ -227,7 +227,7 @@
  },
  "Nottingham 官网 RSS": {
   "fails": 0,
-  "last_count": 91,
+  "last_count": 93,
   "last_error": "",
   "note": ""
  },
@@ -239,7 +239,7 @@
  },
  "Cambridge 各学院及附属机构招聘页": {
   "fails": 0,
-  "last_count": 58,
+  "last_count": 57,
   "last_error": "",
   "note": ""
  },
@@ -256,7 +256,7 @@
   "note": ""
  },
  "Liverpool 官网（CoreHR）": {
-  "fails": 8,
+  "fails": 9,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
@@ -306,7 +306,7 @@
  },
  "Heriot-Watt University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 16,
+  "last_count": 18,
   "last_error": "",
   "note": ""
  },
@@ -318,13 +318,13 @@
  },
  "Lancaster University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 19,
+  "last_count": 18,
   "last_error": "",
   "note": ""
  },
  "Swansea University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 30,
+  "last_count": 48,
   "last_error": "",
   "note": ""
  },
@@ -348,7 +348,7 @@
  },
  "University of Leicester 官网（自动发现）": {
   "fails": 0,
-  "last_count": 6,
+  "last_count": 8,
   "last_error": "",
   "note": ""
  },
@@ -361,7 +361,7 @@
  },
  "University of Surrey 官网（自动发现）": {
   "fails": 0,
-  "last_count": 27,
+  "last_count": 28,
   "last_error": "",
   "note": ""
  },
