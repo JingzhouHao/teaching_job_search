@@ -53,9 +53,9 @@ sources:
   - {name: "Cardiff 官网", type: page, render: true, url: "https://jobs.cardiff.ac.uk/", employer: "Cardiff University", link_pattern: 'jobs\.cardiff\.ac\.uk/\d+/'}
 
   # ---- 大学官网：你 2026-12-04 找到的地址 ----
-  - {name: "Oxford 官网（CoreHR，学术岗）", type: corehr, url: "https://my.corehr.com/pls/uoxrecruit/erq_search_version_4.start_search_with_params?p_company=10&p_internal_external=E&p_display_in_irish=N&p_competition_type=AC&p_force_type=E", employer: "University of Oxford"}
-  - {name: "Liverpool 官网（CoreHR）", type: corehr, render: true, url: "https://my.corehr.com/pls/ulivrecruit/erq_search_version_4.start_search_with_params", alt_urls: ["https://my.corehr.com/pls/ulivrecruit/erq_search_version_4.start_search_with_params?p_company=1&p_internal_external=E&p_display_in_irish=N&p_force_type=E"], form_url: "https://my.corehr.com/pls/ulivrecruit/erq_search_package.search_form?p_company=1&p_internal_external=E", click: ["Search", "Search Vacancies"], employer: "University of Liverpool"}
-  - {name: "KCL 官网（全部职位，浏览器翻页）", type: page, render: true, url: "https://www.kcl.ac.uk/jobs/alljobs", employer: "King's College London", link_pattern: 'kcl\.ac\.uk/jobs/\d{5,}-', next_text: "Next", max_pages: 12}
+  - {name: "Oxford 官网（CoreHR，学术岗）", type: corehr, url: "https://my.corehr.com/pls/uoxrecruit/erq_search_version_4.start_search_with_params?p_company=10&p_internal_external=E&p_display_in_irish=N&p_competition_type=AC&p_force_type=E", employer: "University of Oxford", detail_url: "https://my.corehr.com/pls/uoxrecruit/erq_jobspec_version_4.display_form?p_company=10&p_internal_external=E&p_display_in_irish=N&p_recruitment_id={id}"}
+  - {name: "Liverpool 官网（CoreHR）", type: corehr, render: true, url: "https://my.corehr.com/pls/ulivrecruit/erq_search_version_4.start_search_with_params", alt_urls: ["https://my.corehr.com/pls/ulivrecruit/erq_search_version_4.start_search_with_params?p_company=1&p_internal_external=E&p_display_in_irish=N&p_force_type=E"], form_url: "https://my.corehr.com/pls/ulivrecruit/erq_search_package.search_form?p_company=1&p_internal_external=E", click: ["Search", "Search Vacancies"], employer: "University of Liverpool", detail_url: "https://my.corehr.com/pls/ulivrecruit/erq_jobspec_version_4.display_form?p_company=1&p_internal_external=E&p_display_in_irish=N&p_recruitment_id={id}"}
+  - {name: "KCL 官网（全部职位，浏览器翻页）", type: page, render: true, url: "https://www.kcl.ac.uk/jobs/alljobs", employer: "King's College London", link_pattern: 'kcl\.ac\.uk/jobs/\d{5,}-', next_text: "Next", max_pages: 12}   # 翻页是箭头图标：程序依次找页码 2、3…或箭头按钮
   - {name: "Warwick 官网（搜索 teach）", type: page, url: "https://workwithus.warwick.ac.uk/search/?createNewAlert=false&q=Teach", employer: "University of Warwick", link_pattern: '/job/[^/]+/\d+'}
   - {name: "Warwick 官网（搜索 assistant professor）", type: page, url: "https://workwithus.warwick.ac.uk/search/?createNewAlert=false&q=Assistant+Professor", employer: "University of Warwick", link_pattern: '/job/[^/]+/\d+'}
   - {name: "Warwick 官网（搜索 life sciences）", type: page, url: "https://workwithus.warwick.ac.uk/search/?createNewAlert=false&q=Life+Sciences", employer: "University of Warwick", link_pattern: '/job/[^/]+/\d+'}
@@ -68,14 +68,15 @@ sources:
   - {name: "Essex 官网（iTrent）", type: page, render: true, url: "https://vacancies.essex.ac.uk/tlive_webrecruitment/wrd/run/ETREC179GF.open?WVID=9918109NEm", employer: "University of Essex", link_pattern: '(?i)etrec\d+gf\.open\?.*VACANCY_ID='}
   - {name: "Keele 官网（iTrent）", type: page, render: true, url: "https://ce0639li.webitrent.com/ce0639li_webrecruitment/wrd/run/etrec179gf.open?wvid=456405QUWR", employer: "Keele University", link_pattern: '(?i)etrec\d+gf\.open\?.*VACANCY_ID='}
   # Engage ATS 系统（网址含 /V2/Vacancy/Index?enc=）：St Andrews、Strathclyde
-  - {name: "St Andrews 官网（Engage）", type: page, render: true, url: "https://www.vacancies.st-andrews.ac.uk/V2/Vacancy/Index?enc=HRIqN026cS+vCbCYvrmuUlRuC79/39yknYl6JyVFAq0mun48UhH8QAr+8i5zlZ1Iopg1CFFQVvSCOnD76tE5697cs+NZYbkYpVmUd+mthuk=", employer: "University of St Andrews", link_pattern: '/Vacancies/W/\d+/\d+/\d+/'}
-  - {name: "Strathclyde 官网（Engage）", type: page, render: true, url: "https://strathvacancies.engageats.co.uk/V2/Vacancy/Index?enc=HRIqN026cS+vCbCYvrmuUlRuC79/39yknYl6JyVFAq0mun48UhH8QAr+8i5zlZ1Iopg1CFFQVvSCOnD76tE5697cs+NZYbkYpVmUd+mthuk=", employer: "University of Strathclyde", link_pattern: '/Vacancies/W/\d+/\d+/\d+/'}
+  - {name: "St Andrews 官网（Engage）", type: page, render: true, url: "https://www.vacancies.st-andrews.ac.uk/V2/Vacancy/Index?enc=HRIqN026cS+vCbCYvrmuUlRuC79/39yknYl6JyVFAq0mun48UhH8QAr+8i5zlZ1Iopg1CFFQVvSCOnD76tE5697cs+NZYbkYpVmUd+mthuk=", employer: "University of St Andrews", link_pattern: '(?i)/Vacancies/W/\d+/\d+/\d+/'}
+  - {name: "Strathclyde 官网（Engage）", type: page, render: true, url: "https://strathvacancies.engageats.co.uk/V2/Vacancy/Index?enc=HRIqN026cS+vCbCYvrmuUlRuC79/39yknYl6JyVFAq0mun48UhH8QAr+8i5zlZ1Iopg1CFFQVvSCOnD76tE5697cs+NZYbkYpVmUd+mthuk=", employer: "University of Strathclyde", link_pattern: '(?i)/Vacancies/W/\d+/\d+/\d+/'}
   # 其他
-  - {name: "Kent 官网（学术岗分类）", type: page, url: "https://jobs.kent.ac.uk/vacancies.aspx?cat=830", employer: "University of Kent", link_pattern: '(?i)vacancy\.aspx\?ref='}
-  - {name: "Dundee 官网", type: page, render: true, url: "https://www.dundee.ac.uk/work-for-us/jobs", employer: "University of Dundee", link_pattern: '/work-for-us/jobs/[a-z]*\d+', paginate: ["page"], max_pages: 8}
+  - {name: "Kent 官网（全部分类）", type: page, url: "https://jobs.kent.ac.uk/vacancies.aspx?cat=-1", employer: "University of Kent", link_pattern: '(?i)vacancy\.aspx\?ref='}
+  - {name: "Dundee 官网", type: page, render: true, url: "https://www.dundee.ac.uk/work-for-us/jobs", employer: "University of Dundee", link_pattern: '(?i)/work-for-us/jobs/[a-z]*\d+', paginate: ["page"], max_pages: 8}
   - {name: "Bangor 官网", type: page, render: true, url: "https://jobs.bangor.ac.uk/list.php.en?LOV13=7775&ContractType=All&LOV25=All&keywords=&Resultsperpage=100&srcsubmit=Search&statlog=1&ID=QLYFK026203F3VBQB7V68LOTX&mask=stdext&LG=UK", employer: "Bangor University", link_pattern: '(?i)details\.php\.en\?.*nPostingID=\d+'}
   - {name: "Hull 官网（Workday）", type: workday, url: "https://uoh.wd103.myworkdayjobs.com/University_of_Hull_Careers", employer: "University of Hull"}
-  - {name: "Brunel 官网", type: page, render: true, url: "https://careers.brunel.ac.uk/vacancies.html#filter=p_web_site_id%3D5975%26p_published_to%3DWWW%26p_language%3DDEFAULT%26p_direct%3DY%26p_format%3DMOBILE%26p_include_exclude_from_list%3DN%26p_category_code_arr%3D17165-603460%26p_search%3D", employer: "Brunel University of London", link_pattern: '/vacancy/.+-\d+-\d+\.html'}
+  - {name: "Brunel 官网（学术分类）", type: page, render: true, url: "https://careers.brunel.ac.uk/vacancies.html#filter=p_web_site_id%3D5975%26p_published_to%3DWWW%26p_language%3DDEFAULT%26p_direct%3DY%26p_format%3DMOBILE%26p_include_exclude_from_list%3DN%26p_category_code_arr%3D17165-603460%26p_search%3D", employer: "Brunel University of London", link_pattern: '/vacancy/.+-\d+-\d+\.html'}
+  - {name: "Brunel 官网（全部职位）", type: page, render: true, url: "https://careers.brunel.ac.uk/vacancies.html#filter=p_web_site_id%3D5975%26p_published_to%3DWWW%26p_language%3DDEFAULT%26p_direct%3DY%26p_format%3DMOBILE%26p_include_exclude_from_list%3DN%26p_search%3D", employer: "Brunel University of London", link_pattern: '/vacancy/.+-\d+-\d+\.html'}
 
   # ---- 大学官网：招聘系统（2026-12-04 第二次运行确认可用）----
   - {name: "Birmingham 官网（Oracle 招聘系统）", type: oracle, host: "edzz.fa.em3.oraclecloud.com", site: "CX_6001", employer: "University of Birmingham"}
@@ -86,7 +87,9 @@ sources:
   - {name: "York 官网（当前职位列表）", type: page, render: true, url: "https://jobs.york.ac.uk/wd_portal.list?p_web_site_id=3885&p_function=map&p_title=Current%20jobs", employer: "University of York", link_pattern: '/vacancy/.+-\d+\.html'}
 
   # ---- 大学官网：第三次调整（待下次运行确认）----
-  - {name: "Sheffield 官网（学术岗列表）", type: page, render: true, url: "https://jobsite.sheffield.ac.uk/go/Academic%2C-Research-and-Teaching-Careers/9366655/", employer: "University of Sheffield", link_pattern: '/job/[^/]+/\d+'}
+  - {name: "Sheffield 官网（搜索 teaching）", type: page, url: "https://jobsite.sheffield.ac.uk/search/?q=teaching&locationsearch=&searchResultView=LIST", employer: "University of Sheffield", link_pattern: '/job/[^/]+/\d+'}
+  - {name: "Sheffield 官网（搜索 lecturer）", type: page, url: "https://jobsite.sheffield.ac.uk/search/?q=lecturer&locationsearch=&searchResultView=LIST", employer: "University of Sheffield", link_pattern: '/job/[^/]+/\d+'}
+  - {name: "Sheffield 官网（搜索 biosciences）", type: page, url: "https://jobsite.sheffield.ac.uk/search/?q=biosciences&locationsearch=&searchResultView=LIST", employer: "University of Sheffield", link_pattern: '/job/[^/]+/\d+'}
   - {name: "Nottingham 官网 RSS", type: rss, url: "https://jobs.nottingham.ac.uk/RSS/rss.aspx", employer: "University of Nottingham"}
 
 
