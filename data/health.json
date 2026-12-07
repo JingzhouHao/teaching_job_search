@@ -31,7 +31,7 @@
  },
  "jobs.ac.uk 搜索: teaching fellow life sciences": {
   "fails": 0,
-  "last_count": 9,
+  "last_count": 10,
   "last_error": "",
   "note": ""
  },
@@ -75,7 +75,7 @@
  },
  "Southampton 官网 RSS": {
   "fails": 0,
-  "last_count": 40,
+  "last_count": 41,
   "last_error": "",
   "note": ""
  },
@@ -93,7 +93,7 @@
  },
  "Cambridge 官网": {
   "fails": 0,
-  "last_count": 169,
+  "last_count": 173,
   "last_error": "",
   "note": ""
  },
@@ -135,7 +135,7 @@
  },
  "QMUL 官网": {
   "fails": 0,
-  "last_count": 40,
+  "last_count": 45,
   "last_error": "",
   "note": ""
  },
@@ -190,7 +190,7 @@
  },
  "Durham 官网（Oracle 招聘系统）": {
   "fails": 0,
-  "last_count": 6,
+  "last_count": 7,
   "last_error": "",
   "note": ""
  },
@@ -201,7 +201,7 @@
   "note": ""
  },
  "Sheffield 官网（学术岗列表）": {
-  "fails": 9,
+  "fails": 10,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
@@ -227,7 +227,7 @@
  },
  "Nottingham 官网 RSS": {
   "fails": 0,
-  "last_count": 93,
+  "last_count": 95,
   "last_error": "",
   "note": ""
  },
@@ -251,12 +251,12 @@
  },
  "Oxford 官网（CoreHR，学术岗）": {
   "fails": 0,
-  "last_count": 10,
+  "last_count": 11,
   "last_error": "",
   "note": ""
  },
  "Liverpool 官网（CoreHR）": {
-  "fails": 9,
+  "fails": 10,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
@@ -270,25 +270,19 @@
  },
  "Warwick 官网（搜索 teach）": {
   "fails": 0,
-  "last_count": 34,
+  "last_count": 35,
   "last_error": "",
   "note": ""
  },
  "Warwick 官网（搜索 assistant professor）": {
   "fails": 0,
-  "last_count": 31,
+  "last_count": 32,
   "last_error": "",
   "note": ""
  },
  "Warwick 官网（搜索 life sciences）": {
   "fails": 0,
   "last_count": 50,
-  "last_error": "",
-  "note": ""
- },
- "Aberystwyth University 官网（自动发现）": {
-  "fails": 0,
-  "last_count": 4,
   "last_error": "",
   "note": ""
  },
@@ -306,7 +300,7 @@
  },
  "Heriot-Watt University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 18,
+  "last_count": 19,
   "last_error": "",
   "note": ""
  },
@@ -318,7 +312,7 @@
  },
  "Lancaster University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 18,
+  "last_count": 19,
   "last_error": "",
   "note": ""
  },
@@ -348,7 +342,7 @@
  },
  "University of Leicester 官网（自动发现）": {
   "fails": 0,
-  "last_count": 8,
+  "last_count": 9,
   "last_error": "",
   "note": ""
  },
@@ -368,6 +362,12 @@
  "University of Sussex 官网（自动发现）": {
   "fails": 0,
   "last_count": 12,
+  "last_error": "",
+  "note": ""
+ },
+ "Aberystwyth 官网（职位列表）": {
+  "fails": 0,
+  "last_count": 2,
   "last_error": "",
   "note": ""
  }
