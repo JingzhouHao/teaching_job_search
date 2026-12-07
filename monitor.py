@@ -94,12 +94,43 @@ def fetch_click(url, text):
     page = _browser.new_page(user_agent=HEADERS["User-Agent"])
     try:
         page.goto(url, wait_until="domcontentloaded", timeout=45000)
-        page.get_by_text(text, exact=True).first.click(timeout=15000)
+        texts = text if isinstance(text, list) else [text]
+        for t in texts:
+            try:
+                page.get_by_text(t, exact=True).first.click(timeout=8000)
+                break
+            except Exception:
+                continue
         page.wait_for_load_state("domcontentloaded", timeout=30000)
         page.wait_for_timeout(2000)
         return page.content()
     finally:
         page.close()
+
+
+def browse_pages(url, next_text, max_pages=10):
+    """用浏览器打开列表页，反复点"下一页"，返回每一页的 HTML"""
+    fetch("about:blank", True) if _browser is None else None
+    page = _browser.new_page(user_agent=HEADERS["User-Agent"])
+    pages = []
+    try:
+        page.goto(url, wait_until="domcontentloaded", timeout=45000)
+        page.wait_for_timeout(2500)
+        for _ in range(max_pages):
+            pages.append(page.content())
+            nxt = page.get_by_text(next_text, exact=True)
+            if nxt.count() == 0:
+                break
+            try:
+                nxt.first.click(timeout=8000)
+                page.wait_for_timeout(2500)
+            except Exception:
+                break
+            if page.content() == pages[-1]:
+                break
+    finally:
+        page.close()
+    return pages
 
 
 def canonical(url):
@@ -456,7 +487,12 @@ def src_page(src):
     out = {}
     pat = re.compile(src.get("link_pattern") or DEFAULT_JOB_LINK)
     render = src.get("render", False)
-    follow = _collect_links(src["url"], fetch(src["url"], render), pat, out)
+    if render and src.get("next_text"):                       # 翻页按钮是 JavaScript：用浏览器一页页点 "Next"
+        for html_text in browse_pages(src["url"], src["next_text"], src.get("max_pages", 10)):
+            _collect_links(src["url"], html_text, pat, out)
+        return out
+    first = fetch_click(src["url"], src["click"]) if (render and src.get("click")) else fetch(src["url"], render)
+    follow = _collect_links(src["url"], first, pat, out)
     for param in src.get("paginate", []):                      # 翻页：?page=2、?page=3 ……直到没有新职位
         for n in range(2, src.get("max_pages", 10) + 1):
             before = len(out)
@@ -561,7 +597,53 @@ def src_corehr(src):
         out[url] = {"url": url, "title": title, "card_text": txt,
                     "card_closes": closes.group(1).replace("-", " ") if closes else "",
                     "card_salary": ((grade.group(1) + "；") if grade else "") + (norm(sal.group(1))[:150] if sal else "")}
+    if not out:                                            # 页面格式不同：直接收集所有职位详情链接
+        for a in soup.find_all("a", href=re.compile(r"(?i)jobspec|recruitment_id|p_id=")):
+            url = canonical(urljoin(used, a["href"]))
+            t = link_title(a, url)
+            row = a.find_parent("tr")
+            ctx = norm(row.get_text(" ")) if row else t
+            if len(t) >= 8:
+                out[url] = {"url": url, "title": t, "card_text": ctx, "card_closes": "", "card_salary": ""}
     return out
+
+
+def src_workday(src):
+    """Workday 招聘系统（如 Hull）：调用其公开的职位接口"""
+    m = re.match(r"https://([^/]+)/(?:[a-z]{2}-[A-Z]{2}/)?([^/?#]+)", src["url"])
+    host, site = m.group(1), m.group(2)
+    tenant = host.split(".")[0]
+    api = f"https://{host}/wday/cxs/{tenant}/{site}/jobs"
+    out, offset = {}, 0
+    while offset < 600:
+        r = requests.post(api, json={"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": src.get("search", "")},
+                          headers={**HEADERS, "Content-Type": "application/json", "Accept": "application/json"}, timeout=40)
+        r.raise_for_status()
+        posts = r.json().get("jobPostings", []) or []
+        for p in posts:
+            path = p.get("externalPath", "")
+            url = f"https://{host}/en-US/{site}{path}"
+            out[url] = {"url": url, "title": norm(p.get("title", "")),
+                        "workday": {"host": host, "tenant": tenant, "site": site, "path": path}}
+        offset += 20
+        if len(posts) < 20:
+            break
+    return out
+
+
+def workday_detail(w, fallback_title):
+    r = requests.get(f"https://{w['host']}/wday/cxs/{w['tenant']}/{w['site']}{w['path']}",
+                     headers={**HEADERS, "Accept": "application/json"}, timeout=40)
+    r.raise_for_status()
+    info = r.json().get("jobPostingInfo", {}) or {}
+    text = norm(BeautifulSoup(info.get("jobDescription", "") or "", "html.parser").get_text(" "))
+    m = re.search(r"£\s?\d[\d,]{3,}[^.]{0,80}", text)
+    closes = info.get("endDate") or ""
+    if not closes:
+        mc = re.search(r"(?i)clos\w*\s*(?:date)?\s*:?\s*(\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]+\s+\d{4})", text)
+        closes = mc.group(1) if mc else ""
+    return {"title": norm(info.get("title") or fallback_title), "head": text[:2500], "body": text[:15000],
+            "salary": norm(m.group(0)) if m else "", "closes": closes[:10] if re.match(r"\d{4}-", closes) else closes}
 
 
 def src_oracle(src):
@@ -721,7 +803,7 @@ def src_email_alerts(src):
     return out
 
 
-SOURCE_FUNCS = {"jobsac_search": src_jobsac_search, "rss": src_rss, "page": src_page, "cards": src_cards, "table": src_table, "corehr": src_corehr,
+SOURCE_FUNCS = {"jobsac_search": src_jobsac_search, "rss": src_rss, "page": src_page, "cards": src_cards, "table": src_table, "corehr": src_corehr, "workday": src_workday,
                 "oracle": src_oracle, "email_alerts": src_email_alerts}
 
 
@@ -783,6 +865,65 @@ def render_md(new, warnings):
     if who:
         lines += ["", f"cc @{who}"]
     return "\n".join(lines)
+
+
+def coverage_report(all_sources, results):
+    """每所目标大学的官网是否抓取成功"""
+    ok_emp, bad_emp = set(), {}
+    for src in all_sources:
+        emp = src.get("employer")
+        if not emp or src["type"] in ("jobsac_search", "email_alerts"):
+            continue
+        cands, err = results.get(src["name"], ({}, "未运行"))
+        if cands and not err:
+            ok_emp.add(emp)
+        else:
+            bad_emp.setdefault(emp, err or "没有抓到职位链接")
+    targets = [u for u, i in CFG.get("target_universities", {}).items() if i.get("include", True)]
+    ok = [u for u in targets if u in ok_emp]
+    missing = [u for u in targets if u not in ok_emp]
+    jobsac_ok = any(not results.get(x["name"], ({}, "x"))[1] for x in all_sources if x["type"] == "jobsac_search")
+    return ok, missing, jobsac_ok
+
+
+def render_digest(new, open_jobs, warnings, ok, missing, jobsac_ok, email_note):
+    total = len(ok) + len(missing)
+    lines = [f"**{STAMP} 例行检查**：{total} 所目标大学中，**{len(ok)}** 所官网抓取正常；"
+             f"jobs.ac.uk {'正常' if jobsac_ok else '⚠️ 异常'}；LinkedIn：{email_note or '未配置'}。", ""]
+    lines.append(f"## 🆕 新出现的职位（{len(new)}）")
+    if new:
+        lines.append("\n".join(l for l in render_md(new, []).split("\n")[1:] if not l.startswith("cc @")))
+    else:
+        lines += ["这次没有新的符合条件的职位。", ""]
+    lines.append(f"## 📋 目前仍在招、之前已通知过的职位（{len(open_jobs)}）")
+    if open_jobs:
+        for j in sorted(open_jobs, key=lambda x: (deadline_info(x["closes"])[0] if deadline_info(x["closes"])[0] is not None else 999)):
+            dl = deadline_info(j["closes"])[1]
+            lines.append(f"- [{j['title']}]({j['url']}) · {j['employer']} · {j.get('score', '')} 分 · 截止 {j['closes'] or '见原文'}"
+                         + (f" · **{dl}**" if dl else ""))
+    else:
+        lines.append("（无）")
+    lines += ["", f"## 🏫 官网未能抓取、只靠 jobs.ac.uk 覆盖的学校（{len(missing)}）",
+              "、".join(missing) if missing else "（无）"]
+    if warnings:
+        lines += ["", "## ⚠️ 来源异常", *[f"- {w}" for w in warnings]]
+    who = CFG["notify"].get("github_mention")
+    if who:
+        lines += ["", f"cc @{who}"]
+    return "\n".join(lines)
+
+
+def close_old_issues():
+    token, repo = os.getenv("GITHUB_TOKEN"), os.getenv("GITHUB_REPOSITORY")
+    if not (token and repo):
+        return
+    H = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    try:
+        r = requests.get(f"https://api.github.com/repos/{repo}/issues?labels=job-alert&state=open&per_page=50", headers=H, timeout=30)
+        for it in r.json():
+            requests.patch(it["url"], headers=H, json={"state": "closed"}, timeout=30)
+    except Exception as ex:
+        print(f"[warn] 关闭旧 Issue 失败: {ex}")
 
 
 def notify_github(title, body):
@@ -861,24 +1002,34 @@ def _count_job_links(url, html_text):
     return jobs, ats
 
 
+SEARCH_BUTTONS = ["Search for job", "Search for jobs", "Search jobs", "Search vacancies", "View all vacancies",
+                  "View all jobs", "Search", "Go"]
+
+
 def _probe_page(url):
-    """返回 (职位链接数, 发现的外部招聘系统链接, 是否需要浏览器)。网址打不开就直接放弃，不再开浏览器"""
+    """返回 (职位链接数, 外部招聘系统链接, 是否需要浏览器, 需要点击的按钮)。网址打不开就直接放弃"""
     try:
         html_text = fetch(url, False)
     except Exception:
-        return 0, set(), False
+        return 0, set(), False, None
     jobs, ats = _count_job_links(url, html_text)
     if len(jobs) >= 3:
-        return len(jobs), ats, False
+        return len(jobs), ats, False, None
+    best = (len(jobs), ats, False, None)
     try:                                                   # 页面存在但职位是 JavaScript 加载的
         html2 = fetch(url, True)
         jobs2, ats2 = _count_job_links(url, html2)
-        if len(jobs2) > len(jobs):
-            return len(jobs2), ats | ats2, True
         ats |= ats2
+        if len(jobs2) > best[0]:
+            best = (len(jobs2), ats, True, None)
+        if best[0] < 3 and re.search(r"(?i)WVID|webrecruit|ETREC|search_form|vacancy search", html_text + html2):
+            html3 = fetch_click(url, SEARCH_BUTTONS)       # 搜索表单式系统（如 iTrent、CoreHR）：先点"搜索"
+            jobs3, _ = _count_job_links(url, html3)
+            if len(jobs3) > best[0]:
+                best = (len(jobs3), ats, True, SEARCH_BUTTONS)
     except Exception:
         pass
-    return len(jobs), ats, False
+    return best[0], ats | best[1], best[2], best[3]
 
 
 def discover_university(name, info):
@@ -926,10 +1077,10 @@ def discover_university(name, info):
     ats_links = set()
     for u in dict.fromkeys(pages):
         tried.append(u)
-        n, ats, render = _probe_page(u)
+        n, ats, render, click = _probe_page(u)
         ats_links |= ats
         if n:
-            found.append({"type": "page", "url": u, "render": render, "count": n})
+            found.append({"type": "page", "url": u, "render": render, "count": n, **({"click": click} if click else {})})
         if n >= 10:
             break
     # 3) 外部招聘系统
@@ -950,9 +1101,9 @@ def discover_university(name, info):
         if re.search(DEFAULT_JOB_LINK, u) or re.search(r"(?i)apply|login|register|cookie|JOBDOC", u):
             continue                                       # 这是单个职位或申请页，不是职位列表
         tried.append(u)
-        n, _, render = _probe_page(u)
+        n, _, render, click = _probe_page(u)
         if n:
-            found.append({"type": "page", "url": u, "render": render, "count": n})
+            found.append({"type": "page", "url": u, "render": render, "count": n, **({"click": click} if click else {})})
     if found:
         best = max(found, key=lambda f: f["count"])
         if best["count"] >= 3:
@@ -960,21 +1111,32 @@ def discover_university(name, info):
     return {"type": None, "tried": tried[:30], "partial": found}
 
 
-def run_discovery():
-    """每周自动为没有手动配置来源的学校找招聘页（每次最多处理 N 所，分几次跑完）"""
+def run_discovery(health):
+    """为没有手动配置来源的学校找招聘页。一次处理完所有需要的学校：
+    · 从没探测过 / 你刚改了网址的学校：马上探测
+    · 已找到、但连续 2 次抓不到职位的：重新探测
+    · 上次没找到的：每周再试一次（避免每次运行都浪费时间）"""
     disc = load_json(DISC_PATH, {})
     targets = CFG.get("target_universities", {})
     manual = {x.get("employer") for x in CFG["sources"]
               if x.get("enabled", True) and x["type"] not in ("jobsac_search", "email_alerts") and not x.get("partial")}
     stale = (NOW - dt.timedelta(days=CFG.get("discovery", {}).get("refresh_days", 7))).isoformat()
+
     def sig(info):
         return json.dumps([info.get("seeds", []), info.get("domains", [])])
-    todo = [u for u, info in targets.items()
-            if info.get("include", True) and u not in manual
-            and (u not in disc or disc[u].get("checked", "") < stale or disc[u].get("sig") != sig(info))]
-    todo.sort(key=lambda u: (u in disc and disc[u].get("sig") == sig(targets[u]), u))   # 刚改过网址的学校优先
-    limit = CFG.get("discovery", {}).get("max_per_run", 12)
-    for u in todo[:limit]:
+
+    def need(u, info):
+        if not info.get("include", True) or u in manual:
+            return False
+        r = disc.get(u)
+        if not r or r.get("sig") != sig(info):
+            return True
+        if r.get("type"):
+            return health.get(f"{u} 官网（自动发现）", {}).get("fails", 0) >= 2
+        return r.get("checked", "") < stale
+
+    todo = [u for u, info in targets.items() if need(u, info)]
+    for u in todo:
         print(f"[discover] {u} ...")
         try:
             res = discover_university(u, targets[u])
@@ -999,7 +1161,7 @@ def discovered_sources(disc):
             continue
         if not CFG.get("target_universities", {}).get(u, {}).get("include", True):
             continue
-        src = {k: v for k, v in r.items() if k in ("type", "url", "host", "site", "render")}
+        src = {k: v for k, v in r.items() if k in ("type", "url", "host", "site", "render", "click")}
         src.update({"name": f"{u} 官网（自动发现）", "employer": u})
         out.append(src)
     return out
@@ -1022,6 +1184,8 @@ def gather_sources(sources):
 
     def run(src):
         try:
+            if _needs_browser(src) and (src.get("next_text") or src.get("click")):
+                return src["name"], None                       # 需要点按钮/翻页的，直接交给浏览器
             if _needs_browser(src):
                 quick = dict(src, render=False)               # 很多"需要浏览器"的页面其实普通请求就够了
                 try:
@@ -1053,6 +1217,8 @@ def _detail(src, key, c, render):
         return {"title": c["title"], "head": ctx, "body": ctx, "salary": "", "closes": "", "salary_src": ctx}
     if c.get("oracle"):
         return oracle_detail(c["oracle"], c["title"])
+    if c.get("workday"):
+        return workday_detail(c["workday"], c["title"])
     if "card_text" in c:
         try:
             d = parse_detail(c["url"], c["title"], render)
@@ -1115,7 +1281,7 @@ def main():
     by_dedup = {dedup_key(m["title"], m["employer"]): m for m in matches}
     new, fetched = [], 0
 
-    disc = run_discovery() if CFG.get("discovery", {}).get("enabled", True) else load_json(DISC_PATH, {})
+    disc = run_discovery(health) if CFG.get("discovery", {}).get("enabled", True) else load_json(DISC_PATH, {})
     all_sources = [x for x in CFG["sources"] + discovered_sources(disc) if x.get("enabled", True)]
 
     # ---- 第 1 步：并行抓取所有来源的职位列表（需要浏览器的放到最后依次处理）
@@ -1130,7 +1296,7 @@ def main():
             print(f"[warn] {name} 失败: {err[:200]}")
             continue
         h["last_count"] = len(cands)
-        empty_is_bad = kind in ("page", "rss", "oracle", "cards", "table", "corehr")
+        empty_is_bad = kind in ("page", "rss", "oracle", "cards", "table", "corehr", "workday")
         h["fails"] = h["fails"] + 1 if (not cands and empty_is_bad) else 0
         h["last_error"] = "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）" if (not cands and empty_is_bad) else ""
         h["note"] = EMAIL_STATS.get(name, "")
@@ -1243,12 +1409,22 @@ def main():
     (DATA / "latest.md").write_text(body, encoding="utf-8")
     render_dashboard(matches, health)
 
-    if new or warnings or CFG["notify"].get("notify_when_empty"):
-        prefix = ("【新规则重新筛选·当前在招】" if rescreen else "【首次运行·当前在招】") if first_run else ""
-        urgent = sum(1 for j in new if j.get("days_left") is not None and 0 <= j["days_left"] <= CFG["notify"].get("deadline_urgent_days", 3))
-        prefix += f"⏰{urgent} 个即将截止·" if urgent else ""
-        subject = (f"{prefix}Bioscience Teaching Fellow 新职位 {len(new)} 个（{STAMP}）" if new
-                   else f"⚠️ 职位监控来源异常（{STAMP}）")
+    ok, missing, jobsac_ok = coverage_report(all_sources, results)
+    open_jobs = [j for j in matches if j not in new and (deadline_info(j["closes"])[0] is None or deadline_info(j["closes"])[0] >= 0)]
+    email_note = next((EMAIL_STATS[k] for k in EMAIL_STATS), "")
+    urgent = sum(1 for j in new + open_jobs if j.get("days_left") is not None and 0 <= (deadline_info(j["closes"])[0] or 99) <= CFG["notify"].get("deadline_urgent_days", 3))
+    if CFG["notify"].get("every_run", True):
+        body = render_digest(new, open_jobs, warnings, ok, missing, jobsac_ok, email_note)
+        (DATA / "latest.md").write_text(body, encoding="utf-8")
+        subject = (f"职位日报 {NOW:%m/%d}：新 {len(new)} 个｜在招 {len(open_jobs) + len(new)} 个"
+                   + (f"｜⏰{urgent} 个即将截止" if urgent else "") + f"｜官网覆盖 {len(ok)}/{len(ok) + len(missing)} 所")
+        if CFG["notify"].get("github_issue"):
+            close_old_issues()                                # 只保留最新一份日报，旧的自动关闭
+            notify_github(subject, body)
+        if CFG["notify"].get("email"):
+            notify_email(subject, body)
+    elif new or warnings:
+        subject = f"Bioscience Teaching Fellow 新职位 {len(new)} 个（{STAMP}）" if new else f"⚠️ 职位监控来源异常（{STAMP}）"
         if CFG["notify"].get("github_issue"):
             notify_github(subject, body)
         if CFG["notify"].get("email"):
