@@ -108,28 +108,53 @@ def fetch_click(url, text):
         page.close()
 
 
-def browse_pages(url, next_text, max_pages=10):
-    """用浏览器打开列表页，反复点"下一页"，返回每一页的 HTML"""
+def _click_next(page, n, next_text):
+    """翻到第 n 页：先找页码 "n"，再找 "Next"/箭头按钮（箭头通常只有图标，文字是隐藏的）"""
+    cands = [
+        page.get_by_role("link", name=str(n), exact=True),
+        page.get_by_role("button", name=str(n), exact=True),
+        page.locator(f"a:text-is('{n}'), button:text-is('{n}')"),
+        page.locator(f"a:has-text('{next_text}'), button:has-text('{next_text}')"),
+        page.get_by_role("link", name=re.compile(r"next|›|»|→", re.I)),
+        page.get_by_role("button", name=re.compile(r"next|›|»|→", re.I)),
+        page.locator("a[rel=next], a[aria-label*='ext' i], button[aria-label*='ext' i], li.next a, "
+                     "[class*='next' i] a, a[class*='next' i], button[class*='next' i], "
+                     "a:has(svg[class*='right' i]), button:has(svg[class*='right' i]), "
+                     "a:has([class*='arrow-right' i]), button:has([class*='arrow-right' i])"),
+    ]
+    for loc in cands:
+        try:
+            if loc.count():
+                loc.first.scroll_into_view_if_needed(timeout=3000)
+                loc.first.click(timeout=5000, force=True)
+                return True
+        except Exception:
+            continue
+    return False
+
+
+def browse_pages(url, next_text="Next", max_pages=10):
+    """用浏览器打开列表页，逐页点击页码或"下一页"箭头，返回每一页的 HTML"""
     fetch("about:blank", True) if _browser is None else None
     page = _browser.new_page(user_agent=HEADERS["User-Agent"])
     pages = []
     try:
         page.goto(url, wait_until="domcontentloaded", timeout=45000)
         page.wait_for_timeout(2500)
-        for _ in range(max_pages):
+        for n in range(2, max_pages + 2):
             pages.append(page.content())
-            nxt = page.get_by_text(next_text, exact=True)
-            if nxt.count() == 0:
+            if not _click_next(page, n, next_text):
                 break
             try:
-                nxt.first.click(timeout=8000)
-                page.wait_for_timeout(2500)
+                page.wait_for_load_state("networkidle", timeout=8000)
             except Exception:
-                break
+                pass
+            page.wait_for_timeout(1500)
             if page.content() == pages[-1]:
                 break
     finally:
         page.close()
+    print(f"  [info] {url} 翻了 {len(pages)} 页")
     return pages
 
 
@@ -440,6 +465,7 @@ def src_rss(src):
 DEFAULT_JOB_LINK = r"(?i)(job|vacanc|requisition|/opp/|posting|position|detail).*\d{3,}|/\d{3,}/"
 
 
+SHARE_RE = re.compile(r"(?i)linkedin\.com/(sharing|shareArticle)|facebook\.com/sharer|twitter\.com/(intent|share)|x\.com/intent|whatsapp:|mailto:|/apply-app/|application-form")
 GENERIC_LINK_TEXT = re.compile(r"(?i)^(view( job| details| vacancy)?|more( details| info)?|read more|details|apply( now)?|find out more|see more|job details)$")
 
 
@@ -470,6 +496,8 @@ def _collect_links(url, html_text, pat, out):
         if href.startswith(("mailto:", "javascript:", "#", "tel:")):
             continue
         key = canonical(urljoin(url, href))
+        if not key.startswith("http") or SHARE_RE.search(key):
+            continue
         follow.append(key)
         if not pat.search(key):
             continue
@@ -493,6 +521,11 @@ def src_page(src):
         return out
     first = fetch_click(src["url"], src["click"]) if (render and src.get("click")) else fetch(src["url"], render)
     follow = _collect_links(src["url"], first, pat, out)
+    if render and not out and not src.get("click"):            # 什么都没抓到：可能要先点"搜索"
+        try:
+            _collect_links(src["url"], fetch_click(src["url"], SEARCH_BUTTONS), pat, out)
+        except Exception:
+            pass
     for param in src.get("paginate", []):                      # 翻页：?page=2、?page=3 ……直到没有新职位
         for n in range(2, src.get("max_pages", 10) + 1):
             before = len(out)
@@ -590,7 +623,10 @@ def src_corehr(src):
         rows = tb.find_all("tr")
         title = norm(rows[0].get_text(" ")) if rows else ""
         a = tb.find("a", href=re.compile(r"jobspec", re.I))
-        url = urljoin(used, a["href"]) if a else f"{base}erq_jobspec_version_4.jobspec?p_id={vid}"
+        if a and not a["href"].lower().startswith("javascript"):
+            url = urljoin(used, a["href"])
+        else:                                              # 链接是 javascript:viewTheJobSpec('190193')，自己拼详情页地址
+            url = src.get("detail_url", base + "erq_jobspec_version_4.jobspec?p_id={id}").format(id=vid)
         closes = re.search(r"Closing Date[^:]*:\s*(\d{1,2}-[A-Za-z]{3}-\d{4})", txt)
         sal = re.search(r"Salary[^:]*:\s*(.+?)(?=$)", txt)
         grade = re.search(r"Pay Scale\s*:\s*([A-Z0-9 ()/&-]+?)(?=\s+(?:Closing|Salary|$))", txt)
@@ -599,7 +635,9 @@ def src_corehr(src):
                     "card_salary": ((grade.group(1) + "；") if grade else "") + (norm(sal.group(1))[:150] if sal else "")}
     if not out:                                            # 页面格式不同：直接收集所有职位详情链接
         for a in soup.find_all("a", href=re.compile(r"(?i)jobspec|recruitment_id|p_id=")):
-            url = canonical(urljoin(used, a["href"]))
+            jm = re.search(r"\('?(\d{4,})'?\)", a["href"])
+            url = (src.get("detail_url", base + "erq_jobspec_version_4.jobspec?p_id={id}").format(id=jm.group(1))
+                   if a["href"].lower().startswith("javascript") and jm else canonical(urljoin(used, a["href"])))
             t = link_title(a, url)
             row = a.find_parent("tr")
             ctx = norm(row.get_text(" ")) if row else t
@@ -616,8 +654,13 @@ def src_workday(src):
     api = f"https://{host}/wday/cxs/{tenant}/{site}/jobs"
     out, offset = {}, 0
     while offset < 600:
-        r = requests.post(api, json={"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": src.get("search", "")},
-                          headers={**HEADERS, "Content-Type": "application/json", "Accept": "application/json"}, timeout=40)
+        for wait in (0, 5, 15, 30):                          # 被限流（429）时等一会儿再试
+            time.sleep(wait)
+            r = requests.post(api, json={"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": src.get("search", "")},
+                              headers={**HEADERS, "Content-Type": "application/json", "Accept": "application/json",
+                                       "Origin": f"https://{host}", "Referer": src["url"]}, timeout=40)
+            if r.status_code != 429:
+                break
         r.raise_for_status()
         posts = r.json().get("jobPostings", []) or []
         for p in posts:
