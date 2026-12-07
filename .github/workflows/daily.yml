@@ -2,8 +2,8 @@ name: Teaching Fellow Monitor
 
 on:
   schedule:
-    # 每 2 小时一次（UTC）。GitHub 高峰期可能延迟几分钟到几十分钟。
-    - cron: "23 */2 * * *"
+    # 每天两次：UTC 12:07 和 00:07（波士顿冬令时 7:07 / 19:07，夏令时 8:07 / 20:07）
+    - cron: "7 0,12 * * *"
   workflow_dispatch:
 
 permissions:
@@ -17,7 +17,7 @@ concurrency:
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,7 +25,6 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python -m playwright install --with-deps chromium
       - name: Run monitor
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -43,7 +42,7 @@ jobs:
         run: |
           git config user.name  "job-monitor-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data docs
+          git add data docs || true
           git diff --cached --quiet || git commit -m "update $(date -u '+%F %H:%M')"
           git pull --rebase -q || true
           git push
