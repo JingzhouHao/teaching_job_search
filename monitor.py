@@ -409,6 +409,28 @@ def src_rss(src):
 DEFAULT_JOB_LINK = r"(?i)(job|vacanc|requisition|/opp/|posting|position|detail).*\d{3,}|/\d{3,}/"
 
 
+GENERIC_LINK_TEXT = re.compile(r"(?i)^(view( job| details| vacancy)?|more( details| info)?|read more|details|apply( now)?|find out more|see more|job details)$")
+
+
+def link_title(a, url):
+    """职位名：优先用链接文字；如果是 "View Job" 这类通用字样或为空，就从附近标题或网址里找"""
+    t = norm(a.get_text(" ")) or norm(a.get("title", "")) or norm(a.get("aria-label", ""))
+    if len(t) >= 8 and not GENERIC_LINK_TEXT.match(t):
+        return t
+    m = re.search(r"/job/([^/]*[A-Za-z][^/]*-[^/]+)/\d", url) or re.search(r"/vacancy/([^/]+?)-\d+\.html", url)
+    if m:                                                # 例如 /job/Teaching-Associate-in-Biochemistry/3416-en_GB
+        return unquote(m.group(1)).replace("-", " ").strip()
+    box = a
+    for _ in range(4):                                   # 往上找同一张卡片里的标题（不跨到别的职位卡片）
+        box = box.parent
+        if box is None or len(box.find_all("a", href=True)) > 3:
+            break
+        h = box.find(["h1", "h2", "h3", "h4", "strong"])
+        if h and len(norm(h.get_text(" "))) >= 8 and not GENERIC_LINK_TEXT.match(norm(h.get_text(" "))):
+            return norm(h.get_text(" "))
+    return t
+
+
 def _collect_links(url, html_text, pat, out):
     soup = BeautifulSoup(html_text, "html.parser")
     follow = []
@@ -416,10 +438,12 @@ def _collect_links(url, html_text, pat, out):
         href = a["href"]
         if href.startswith(("mailto:", "javascript:", "#", "tel:")):
             continue
-        t = norm(a.get_text(" ")) or norm(a.get("title", "")) or norm(a.get("aria-label", ""))
         key = canonical(urljoin(url, href))
         follow.append(key)
-        if len(t) < 8 or not pat.search(key):
+        if not pat.search(key):
+            continue
+        t = link_title(a, key)
+        if len(t) < 8:
             continue
         if key not in out or len(t) > len(out[key]["title"]):
             out[key] = {"url": key, "title": t}
@@ -433,6 +457,17 @@ def src_page(src):
     pat = re.compile(src.get("link_pattern") or DEFAULT_JOB_LINK)
     render = src.get("render", False)
     follow = _collect_links(src["url"], fetch(src["url"], render), pat, out)
+    for param in src.get("paginate", []):                      # 翻页：?page=2、?page=3 ……直到没有新职位
+        for n in range(2, src.get("max_pages", 10) + 1):
+            before = len(out)
+            sep = "&" if "?" in src["url"] else "?"
+            try:
+                _collect_links(src["url"], fetch(f"{src['url']}{sep}{param}={n}", render), pat, out)
+            except Exception:
+                break
+            if len(out) == before:
+                break
+            time.sleep(0.3)
     if src.get("follow_pattern"):
         fpat = re.compile(src["follow_pattern"])
         for u in list(dict.fromkeys(x for x in follow if fpat.search(x) and x != src["url"]))[:src.get("follow_limit", 20)]:
@@ -816,8 +851,8 @@ def _count_job_links(url, html_text):
     jobs, ats = set(), set()
     for a in soup.find_all("a", href=True):
         u = canonical(urljoin(url, a["href"]))
-        t = norm(a.get_text(" "))
-        if len(t) >= 8 and pat.search(u) and not re.search(r"(?i)facebook|twitter|instagram|linkedin|youtube|tiktok", u):
+        t = link_title(a, u) if pat.search(u) else ""
+        if len(t) >= 8 and pat.search(u) and not re.search(r"(?i)facebook|twitter|instagram|linkedin|youtube|tiktok|JOBDOC|view_blob|apply|login", u):
             jobs.add(u)
         if ATS_RE.match(u):
             ats.add(u)
@@ -912,6 +947,8 @@ def discover_university(name, info):
             continue
         if any(f["type"] == "page" and f.get("url") == u for f in found):
             continue
+        if re.search(DEFAULT_JOB_LINK, u) or re.search(r"(?i)apply|login|register|cookie|JOBDOC", u):
+            continue                                       # 这是单个职位或申请页，不是职位列表
         tried.append(u)
         n, _, render = _probe_page(u)
         if n:
