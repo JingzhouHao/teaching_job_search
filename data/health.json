@@ -1,7 +1,7 @@
 {
  "jobs.ac.uk 搜索: teaching fellow biochemistry": {
   "fails": 0,
-  "last_count": 1,
+  "last_count": 0,
   "last_error": "",
   "note": ""
  },
@@ -31,7 +31,7 @@
  },
  "jobs.ac.uk 搜索: teaching fellow life sciences": {
   "fails": 0,
-  "last_count": 10,
+  "last_count": 9,
   "last_error": "",
   "note": ""
  },
@@ -43,7 +43,7 @@
  },
  "jobs.ac.uk 搜索: teaching associate biochemistry": {
   "fails": 0,
-  "last_count": 3,
+  "last_count": 2,
   "last_error": "",
   "note": ""
  },
@@ -69,7 +69,7 @@
  },
  "Leeds 官网 RSS": {
   "fails": 0,
-  "last_count": 43,
+  "last_count": 38,
   "last_error": "",
   "note": ""
  },
@@ -81,7 +81,7 @@
  },
  "Bath 官网 RSS": {
   "fails": 0,
-  "last_count": 24,
+  "last_count": 23,
   "last_error": "",
   "note": ""
  },
@@ -93,7 +93,7 @@
  },
  "Cambridge 官网": {
   "fails": 0,
-  "last_count": 177,
+  "last_count": 165,
   "last_error": "",
   "note": ""
  },
@@ -135,7 +135,7 @@
  },
  "QMUL 官网": {
   "fails": 0,
-  "last_count": 42,
+  "last_count": 38,
   "last_error": "",
   "note": ""
  },
@@ -171,7 +171,7 @@
  },
  "jobs.ac.uk 搜索: assistant professor biochemistry": {
   "fails": 0,
-  "last_count": 7,
+  "last_count": 4,
   "last_error": "",
   "note": ""
  },
@@ -184,7 +184,7 @@
  },
  "Birmingham 官网（Oracle 招聘系统）": {
   "fails": 0,
-  "last_count": 42,
+  "last_count": 46,
   "last_error": "",
   "note": ""
  },
@@ -201,11 +201,11 @@
   "note": ""
  },
  "Sheffield 官网（学术岗列表）": {
-  "fails": 7,
+  "fails": 8,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
-  "warned_on": "2026-12-06"
+  "warned_on": "2026-12-07"
  },
  "Newcastle 官网（学术岗列表）": {
   "fails": 0,
@@ -215,7 +215,7 @@
  },
  "York 官网（当前职位列表）": {
   "fails": 0,
-  "last_count": 36,
+  "last_count": 34,
   "last_error": "",
   "note": ""
  },
@@ -239,7 +239,7 @@
  },
  "Cambridge 各学院及附属机构招聘页": {
   "fails": 0,
-  "last_count": 62,
+  "last_count": 58,
   "last_error": "",
   "note": ""
  },
@@ -256,11 +256,11 @@
   "note": ""
  },
  "Liverpool 官网（CoreHR）": {
-  "fails": 7,
+  "fails": 8,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
-  "warned_on": "2026-12-06"
+  "warned_on": "2026-12-07"
  },
  "KCL 官网（全部职位，含分页）": {
   "fails": 0,
@@ -270,13 +270,13 @@
  },
  "Warwick 官网（搜索 teach）": {
   "fails": 0,
-  "last_count": 39,
+  "last_count": 34,
   "last_error": "",
   "note": ""
  },
  "Warwick 官网（搜索 assistant professor）": {
   "fails": 0,
-  "last_count": 35,
+  "last_count": 31,
   "last_error": "",
   "note": ""
  },
@@ -294,19 +294,19 @@
  },
  "Aston University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 19,
+  "last_count": 20,
   "last_error": "",
   "note": ""
  },
  "Birkbeck, University of London 官网（自动发现）": {
   "fails": 0,
-  "last_count": 6,
+  "last_count": 5,
   "last_error": "",
   "note": ""
  },
  "Heriot-Watt University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 18,
+  "last_count": 16,
   "last_error": "",
   "note": ""
  },
@@ -318,13 +318,13 @@
  },
  "Lancaster University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 21,
+  "last_count": 19,
   "last_error": "",
   "note": ""
  },
  "Swansea University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 36,
+  "last_count": 30,
   "last_error": "",
   "note": ""
  },
@@ -348,7 +348,7 @@
  },
  "University of Leicester 官网（自动发现）": {
   "fails": 0,
-  "last_count": 7,
+  "last_count": 6,
   "last_error": "",
   "note": ""
  },
@@ -361,13 +361,13 @@
  },
  "University of Surrey 官网（自动发现）": {
   "fails": 0,
-  "last_count": 29,
+  "last_count": 27,
   "last_error": "",
   "note": ""
  },
  "University of Sussex 官网（自动发现）": {
   "fails": 0,
-  "last_count": 16,
+  "last_count": 12,
   "last_error": "",
   "note": ""
  }
