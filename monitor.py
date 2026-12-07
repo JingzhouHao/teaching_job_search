@@ -32,7 +32,7 @@ DATA, DOCS = ROOT / "data", ROOT / "docs"
 HEADERS = {"User-Agent": "Mozilla/5.0 (personal job-alert script; low frequency)",
            "Accept-Language": "en-GB,en;q=0.9"}
 JOBSAC_RE = re.compile(r"https?://(?:www\.)?jobs\.ac\.uk/job/([A-Z]{3}\d{3})", re.I)
-LINKEDIN_RE = re.compile(r"linkedin\.com/(?:comm/)?jobs/view/(\d+)", re.I)
+LINKEDIN_RE = re.compile(r"linkedin\.com/(?:comm/)?jobs/view/(?:[^/?#]*?-)?(\d{6,})", re.I)
 NOW = dt.datetime.now(dt.timezone.utc)
 TODAY = NOW.date().isoformat()
 STAMP = NOW.strftime("%Y-%m-%d %H:%M UTC")
@@ -95,9 +95,15 @@ def fetch_click(url, text):
     try:
         page.goto(url, wait_until="domcontentloaded", timeout=45000)
         texts = text if isinstance(text, list) else [text]
-        for t in texts:
+        page.wait_for_timeout(1500)
+        for t in texts:                                   # 先看按钮在不在（立即返回），在才点，避免每个按钮空等 8 秒
+            loc = page.get_by_text(t, exact=True)
+            if loc.count() == 0:
+                loc = page.get_by_role("button", name=t, exact=True)
+            if loc.count() == 0:
+                continue
             try:
-                page.get_by_text(t, exact=True).first.click(timeout=8000)
+                loc.first.click(timeout=5000, force=True)
                 break
             except Exception:
                 continue
@@ -509,6 +515,29 @@ def _collect_links(url, html_text, pat, out):
     return follow
 
 
+def save_debug(src, html_text):
+    """抓不到职位时，把页面概况存到 data/debug/，方便排查（只含公开网页内容）"""
+    if DRY:
+        return
+    try:
+        soup = BeautifulSoup(html_text or "", "html.parser")
+        title = norm(soup.title.get_text(" ")) if soup.title else ""
+        for t in soup(["script", "style", "noscript"]):
+            t.decompose()
+        links = [(norm(a.get_text(" "))[:60], canonical(urljoin(src["url"], a["href"]))[:160])
+                 for a in soup.find_all("a", href=True)][:80]
+        iframes = [f.get("src", "") for f in soup.find_all("iframe")]
+        info = {"source": src["name"], "url": src["url"], "checked": STAMP, "html_length": len(html_text or ""),
+                "page_title": title, "iframes": iframes, "text_start": norm(soup.get_text(" "))[:1500], "links": links}
+        d = DATA / "debug"
+        d.mkdir(parents=True, exist_ok=True)
+        fname = (re.sub(r"[^A-Za-z0-9]+", "_", src["name"]).strip("_") or "src") + ".json"
+        (d / fname).write_text(
+            json.dumps(info, ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception as ex:
+        print(f"  [warn] 保存调试信息失败: {ex}")
+
+
 def src_page(src):
     """大学官网招聘列表页：只收"像职位详情页"的链接（导航、社交媒体链接不算）。
     follow_pattern：列表分在多个分类页时，先打开这些分类页再收集职位链接"""
@@ -521,11 +550,15 @@ def src_page(src):
         return out
     first = fetch_click(src["url"], src["click"]) if (render and src.get("click")) else fetch(src["url"], render)
     follow = _collect_links(src["url"], first, pat, out)
+    last_html = first
     if render and not out and not src.get("click"):            # 什么都没抓到：可能要先点"搜索"
         try:
-            _collect_links(src["url"], fetch_click(src["url"], SEARCH_BUTTONS), pat, out)
+            last_html = fetch_click(src["url"], SEARCH_BUTTONS)
+            _collect_links(src["url"], last_html, pat, out)
         except Exception:
             pass
+    if not out:
+        save_debug(src, last_html)
     for param in src.get("paginate", []):                      # 翻页：?page=2、?page=3 ……直到没有新职位
         for n in range(2, src.get("max_pages", 10) + 1):
             before = len(out)
@@ -654,7 +687,7 @@ def src_workday(src):
     api = f"https://{host}/wday/cxs/{tenant}/{site}/jobs"
     out, offset = {}, 0
     while offset < 600:
-        for wait in (0, 5, 15, 30):                          # 被限流（429）时等一会儿再试
+        for wait in (0, 8):                                   # 被限流（429）时等一会儿再试一次
             time.sleep(wait)
             r = requests.post(api, json={"appliedFacets": {}, "limit": 20, "offset": offset, "searchText": src.get("search", "")},
                               headers={**HEADERS, "Content-Type": "application/json", "Accept": "application/json",
@@ -687,6 +720,58 @@ def workday_detail(w, fallback_title):
         closes = mc.group(1) if mc else ""
     return {"title": norm(info.get("title") or fallback_title), "head": text[:2500], "body": text[:15000],
             "salary": norm(m.group(0)) if m else "", "closes": closes[:10] if re.match(r"\d{4}-", closes) else closes}
+
+
+LI_BASE = "https://www.linkedin.com/jobs-guest/jobs/api"
+
+
+def _li_get(url):
+    for wait in (0, 6):
+        time.sleep(wait or 1.5)                          # 慢一点，避免给 LinkedIn 造成压力或被拦
+        r = requests.get(url, headers={**HEADERS, "User-Agent":
+                         "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"},
+                         timeout=30)
+        if r.status_code not in (429, 999):
+            break
+    r.raise_for_status()
+    return r.text
+
+
+def src_linkedin(src):
+    """LinkedIn 公开职位搜索（不登录、不需要邮箱）。每个关键词只看第一页、最近 N 天发布的职位"""
+    from urllib.parse import quote
+    out = {}
+    days = src.get("days", 7)
+    for kw in src["keywords"]:
+        url = (f"{LI_BASE}/seeMoreJobPostings/search?keywords={quote(kw)}&location={quote(src.get('location', 'United Kingdom'))}"
+               f"&f_TPR=r{days * 86400}&start=0")
+        soup = BeautifulSoup(_li_get(url), "html.parser")
+        for card in soup.select("li"):
+            a = card.select_one("a.base-card__full-link, a[href*='/jobs/view/']")
+            if not a:
+                continue
+            key = canonical(a["href"])
+            if not LINKEDIN_RE.search(key):
+                continue
+            title = norm((card.select_one(".base-search-card__title") or a).get_text(" "))
+            company = norm((card.select_one(".base-search-card__subtitle") or card).get_text(" "))[:120]
+            loc = norm(card.select_one(".job-search-card__location").get_text(" ")) if card.select_one(".job-search-card__location") else ""
+            out.setdefault(key, {"url": key, "title": title, "company": company, "card_text": f"{company} {loc}",
+                                 "card_closes": "", "card_salary": "", "li_id": LINKEDIN_RE.search(key).group(1)})
+    return out
+
+
+def linkedin_detail(c):
+    try:
+        soup = BeautifulSoup(_li_get(f"{LI_BASE}/jobPosting/{c['li_id']}"), "html.parser")
+        body = norm((soup.select_one(".show-more-less-html__markup") or soup).get_text(" "))
+    except Exception:
+        body = ""
+    text = c["card_text"] + " " + body
+    m = re.search(r"£\s?\d[\d,]{3,}[^.]{0,80}", text)
+    mc = re.search(r"(?i)clos\w*\s*(?:date)?\s*:?\s*(\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]+\s+\d{4})", text)
+    return {"title": c["title"], "head": text[:2500], "body": text[:15000],
+            "salary": norm(m.group(0)) if m else "", "closes": mc.group(1) if mc else ""}
 
 
 def src_oracle(src):
@@ -846,7 +931,7 @@ def src_email_alerts(src):
     return out
 
 
-SOURCE_FUNCS = {"jobsac_search": src_jobsac_search, "rss": src_rss, "page": src_page, "cards": src_cards, "table": src_table, "corehr": src_corehr, "workday": src_workday,
+SOURCE_FUNCS = {"jobsac_search": src_jobsac_search, "rss": src_rss, "page": src_page, "cards": src_cards, "table": src_table, "corehr": src_corehr, "workday": src_workday, "linkedin": src_linkedin,
                 "oracle": src_oracle, "email_alerts": src_email_alerts}
 
 
@@ -922,17 +1007,21 @@ def coverage_report(all_sources, results):
             ok_emp.add(emp)
         else:
             bad_emp.setdefault(emp, err or "没有抓到职位链接")
-    targets = [u for u, i in CFG.get("target_universities", {}).items() if i.get("include", True)]
+    T = CFG.get("target_universities", {})
+    targets = [u for u, i in T.items() if i.get("include", True) and i.get("official_site") is not False]
     ok = [u for u in targets if u in ok_emp]
     missing = [u for u in targets if u not in ok_emp]
+    coverage_report.skipped = [u for u, i in T.items() if i.get("include", True) and i.get("official_site") is False]
     jobsac_ok = any(not results.get(x["name"], ({}, "x"))[1] for x in all_sources if x["type"] == "jobsac_search")
     return ok, missing, jobsac_ok
 
 
 def render_digest(new, open_jobs, warnings, ok, missing, jobsac_ok, email_note):
     total = len(ok) + len(missing)
-    lines = [f"**{STAMP} 例行检查**：{total} 所目标大学中，**{len(ok)}** 所官网抓取正常；"
-             f"jobs.ac.uk {'正常' if jobsac_ok else '⚠️ 异常'}；LinkedIn：{email_note or '未配置'}。", ""]
+    li = getattr(render_digest, "li_note", "")
+    lines = [f"**{STAMP} 例行检查**：{total} 所需查官网的目标大学中，**{len(ok)}** 所官网抓取正常；"
+             f"jobs.ac.uk {'正常' if jobsac_ok else '⚠️ 异常'}；LinkedIn 网页搜索：{li or '未启用'}"
+             + (f"；LinkedIn 邮件：{email_note}" if email_note else "") + "。", ""]
     lines.append(f"## 🆕 新出现的职位（{len(new)}）")
     if new:
         lines.append("\n".join(l for l in render_md(new, []).split("\n")[1:] if not l.startswith("cc @")))
@@ -948,6 +1037,9 @@ def render_digest(new, open_jobs, warnings, ok, missing, jobsac_ok, email_note):
         lines.append("（无）")
     lines += ["", f"## 🏫 官网未能抓取、只靠 jobs.ac.uk 覆盖的学校（{len(missing)}）",
               "、".join(missing) if missing else "（无）"]
+    skipped = getattr(coverage_report, "skipped", [])
+    if skipped:
+        lines += ["", f"## 📎 按你的要求不查官网、只看 jobs.ac.uk 和 LinkedIn 的学校（{len(skipped)}）", "、".join(skipped)]
     if warnings:
         lines += ["", "## ⚠️ 来源异常", *[f"- {w}" for w in warnings]]
     who = CFG["notify"].get("github_mention")
@@ -1169,7 +1261,7 @@ def run_discovery(health):
         return json.dumps([info.get("seeds", []), info.get("domains", [])])
 
     def need(u, info):
-        if not info.get("include", True) or u in manual:
+        if not info.get("include", True) or u in manual or info.get("official_site") is False:
             return False
         r = disc.get(u)
         if not r or r.get("sig") != sig(info):
@@ -1262,6 +1354,8 @@ def _detail(src, key, c, render):
         return oracle_detail(c["oracle"], c["title"])
     if c.get("workday"):
         return workday_detail(c["workday"], c["title"])
+    if c.get("li_id"):
+        return linkedin_detail(c)
     if "card_text" in c:
         try:
             d = parse_detail(c["url"], c["title"], render)
@@ -1285,6 +1379,8 @@ def fetch_details(todo):
 
     def run(item):
         src, key, c = item
+        if c.get("li_id"):
+            return key, ("LI", None)                        # LinkedIn 详情页单独、慢慢地打开
         try:
             d = _detail(src, key, c, False)
             if src.get("render") and len(d.get("body", "")) < 300:
@@ -1295,10 +1391,15 @@ def fetch_details(todo):
 
     with ThreadPoolExecutor(WORKERS) as ex:
         for key, d in ex.map(run, todo):
+            if isinstance(d, tuple) and d and d[0] == "LI":
+                continue
             if d is None or (isinstance(d, tuple) and d and d[0] == "ERR"):
                 retry.append(key)
             else:
                 out[key] = d
+    for src, key, c in todo:
+        if c.get("li_id"):
+            out[key] = linkedin_detail(c)
     for src, key, c in todo:
         if key in retry and src.get("render"):
             try:
@@ -1453,6 +1554,10 @@ def main():
     render_dashboard(matches, health)
 
     ok, missing, jobsac_ok = coverage_report(all_sources, results)
+    for x in all_sources:
+        if x["type"] == "linkedin":
+            cands, err = results.get(x["name"], ({}, ""))
+            render_digest.li_note = f"⚠️ 失败（{err[:60]}）" if err else f"正常，最近 {x.get('days', 7)} 天共 {len(cands)} 条结果"
     open_jobs = [j for j in matches if j not in new and (deadline_info(j["closes"])[0] is None or deadline_info(j["closes"])[0] >= 0)]
     email_note = next((EMAIL_STATS[k] for k in EMAIL_STATS), "")
     urgent = sum(1 for j in new + open_jobs if j.get("days_left") is not None and 0 <= (deadline_info(j["closes"])[0] or 99) <= CFG["notify"].get("deadline_urgent_days", 3))
