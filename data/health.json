@@ -357,61 +357,15 @@
   "last_error": "",
   "note": ""
  },
- "Essex 官网（iTrent）": {
-  "fails": 2,
-  "last_count": 0,
-  "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
-  "note": "",
-  "warned_on": "2026-12-07"
- },
- "Keele 官网（iTrent）": {
-  "fails": 1,
-  "last_count": 0,
-  "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
-  "note": ""
- },
- "St Andrews 官网（Engage）": {
-  "fails": 2,
-  "last_count": 0,
-  "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
-  "note": "",
-  "warned_on": "2026-12-07"
- },
- "Strathclyde 官网（Engage）": {
-  "fails": 2,
-  "last_count": 0,
-  "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
-  "note": "",
-  "warned_on": "2026-12-07"
- },
- "Dundee 官网": {
-  "fails": 2,
-  "last_count": 0,
-  "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
-  "note": "",
-  "warned_on": "2026-12-07"
- },
  "Bangor 官网": {
   "fails": 0,
   "last_count": 6,
   "last_error": "",
   "note": ""
  },
- "Hull 官网（Workday）": {
-  "fails": 2,
-  "last_count": 0,
-  "last_error": "429 Client Error: Too Many Requests for url: https://uoh.wd103.myworkdayjobs.com/wday/cxs/uoh/University_of_Hull_Careers/jobs",
-  "warned_on": "2026-12-07"
- },
  "Kent 官网（全部分类）": {
   "fails": 0,
   "last_count": 3,
-  "last_error": "",
-  "note": ""
- },
- "Brunel 官网（学术分类）": {
-  "fails": 0,
-  "last_count": 1,
   "last_error": "",
   "note": ""
  },
@@ -421,22 +375,10 @@
   "last_error": "",
   "note": ""
  },
- "Sheffield 官网（搜索 teaching）": {
-  "fails": 1,
-  "last_count": 0,
-  "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
-  "note": ""
- },
- "Sheffield 官网（搜索 lecturer）": {
-  "fails": 1,
-  "last_count": 0,
-  "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
-  "note": ""
- },
- "Sheffield 官网（搜索 biosciences）": {
-  "fails": 1,
-  "last_count": 0,
-  "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
+ "LinkedIn 网页搜索": {
+  "fails": 0,
+  "last_count": 49,
+  "last_error": "",
   "note": ""
  }
 }
