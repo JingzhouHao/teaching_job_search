@@ -69,19 +69,19 @@
  },
  "Leeds 官网 RSS": {
   "fails": 0,
-  "last_count": 40,
+  "last_count": 41,
   "last_error": "",
   "note": ""
  },
  "Southampton 官网 RSS": {
   "fails": 0,
-  "last_count": 41,
+  "last_count": 40,
   "last_error": "",
   "note": ""
  },
  "Bath 官网 RSS": {
   "fails": 0,
-  "last_count": 23,
+  "last_count": 21,
   "last_error": "",
   "note": ""
  },
@@ -93,7 +93,7 @@
  },
  "Cambridge 官网": {
   "fails": 0,
-  "last_count": 173,
+  "last_count": 167,
   "last_error": "",
   "note": ""
  },
@@ -135,7 +135,7 @@
  },
  "QMUL 官网": {
   "fails": 0,
-  "last_count": 45,
+  "last_count": 39,
   "last_error": "",
   "note": ""
  },
@@ -184,7 +184,7 @@
  },
  "Birmingham 官网（Oracle 招聘系统）": {
   "fails": 0,
-  "last_count": 46,
+  "last_count": 47,
   "last_error": "",
   "note": ""
  },
@@ -196,7 +196,7 @@
  },
  "Edinburgh 官网（Oracle 招聘系统）": {
   "fails": 0,
-  "last_count": 58,
+  "last_count": 55,
   "last_error": "",
   "note": ""
  },
@@ -220,19 +220,19 @@
  },
  "Nottingham 官网 RSS": {
   "fails": 0,
-  "last_count": 96,
+  "last_count": 95,
   "last_error": "",
   "note": ""
  },
  "Oxford 各学院联合招聘页（Conference of Colleges）": {
   "fails": 0,
-  "last_count": 17,
+  "last_count": 18,
   "last_error": "",
   "note": ""
  },
  "Cambridge 各学院及附属机构招聘页": {
   "fails": 0,
-  "last_count": 57,
+  "last_count": 52,
   "last_error": "",
   "note": ""
  },
@@ -263,7 +263,7 @@
  },
  "Warwick 官网（搜索 assistant professor）": {
   "fails": 0,
-  "last_count": 32,
+  "last_count": 31,
   "last_error": "",
   "note": ""
  },
@@ -287,19 +287,19 @@
  },
  "Heriot-Watt University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 19,
+  "last_count": 17,
   "last_error": "",
   "note": ""
  },
  "Queen's University Belfast 官网（自动发现）": {
   "fails": 0,
-  "last_count": 4,
+  "last_count": 2,
   "last_error": "",
   "note": ""
  },
  "Lancaster University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 19,
+  "last_count": 20,
   "last_error": "",
   "note": ""
  },
@@ -323,19 +323,19 @@
  },
  "University of Leicester 官网（自动发现）": {
   "fails": 0,
-  "last_count": 9,
+  "last_count": 8,
   "last_error": "",
   "note": ""
  },
  "University of Surrey 官网（自动发现）": {
   "fails": 0,
-  "last_count": 28,
+  "last_count": 26,
   "last_error": "",
   "note": ""
  },
  "University of Sussex 官网（自动发现）": {
   "fails": 0,
-  "last_count": 12,
+  "last_count": 10,
   "last_error": "",
   "note": ""
  },
@@ -347,7 +347,7 @@
  },
  "KCL 官网（全部职位，浏览器翻页）": {
   "fails": 0,
-  "last_count": 80,
+  "last_count": 75,
   "last_error": "",
   "note": ""
  },
@@ -359,7 +359,7 @@
  },
  "Bangor 官网": {
   "fails": 0,
-  "last_count": 6,
+  "last_count": 5,
   "last_error": "",
   "note": ""
  },
@@ -371,14 +371,14 @@
  },
  "Brunel 官网（全部职位）": {
   "fails": 0,
-  "last_count": 12,
+  "last_count": 11,
   "last_error": "",
   "note": ""
  },
  "LinkedIn 网页搜索": {
-  "fails": 0,
+  "fails": 1,
   "last_count": 49,
-  "last_error": "",
+  "last_error": "429 Client Error: Too Many Requests for url: https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=teaching%20fellow%20biochemistry&location=United%20Kingdom&f_TPR=r604800&st",
   "note": ""
  }
 }
