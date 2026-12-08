@@ -1061,6 +1061,30 @@ def close_old_issues():
         print(f"[warn] 关闭旧 Issue 失败: {ex}")
 
 
+def notify_github_rolling(title, body):
+    """只用一条固定的"职位日报" Issue：每次运行在下面加一条评论（= 1 封 GitHub 邮件），不再新建/关闭 Issue"""
+    token, repo = os.getenv("GITHUB_TOKEN"), os.getenv("GITHUB_REPOSITORY")
+    if not (token and repo):
+        print("[info] 非 GitHub Actions 环境，跳过 Issue")
+        return
+    H = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
+    api = f"https://api.github.com/repos/{repo}"
+    try:
+        r = requests.get(f"{api}/issues?labels=job-digest&state=open&per_page=5", headers=H, timeout=30)
+        items = r.json() if r.ok else []
+        if items:
+            num = items[0]["number"]
+            requests.patch(f"{api}/issues/{num}", headers=H, json={"body": body}, timeout=30)   # 正文 = 最新一份
+            c = requests.post(f"{api}/issues/{num}/comments", headers=H, json={"body": f"### {title}\n\n{body}"}, timeout=30)
+            print(f"[info] 日报评论 -> {c.status_code}")
+        else:
+            c = requests.post(f"{api}/issues", headers=H, json={"title": "📮 职位日报（每次运行在下面更新）",
+                                                                "body": body, "labels": ["job-digest"]}, timeout=30)
+            print(f"[info] 新建日报 Issue -> {c.status_code}")
+    except Exception as ex:
+        print(f"[warn] 日报 Issue 失败: {ex}")
+
+
 def notify_github(title, body):
     token, repo = os.getenv("GITHUB_TOKEN"), os.getenv("GITHUB_REPOSITORY")
     if not (token and repo):
@@ -1412,11 +1436,19 @@ def fetch_details(todo):
 
 
 # ================================================================ main
+_slot_t = NOW + dt.timedelta(hours=1)
+SLOT_NAME = "晚" if _slot_t.hour < 6 or _slot_t.hour >= 18 else "早"          # 波士顿时间的早/晚
+SLOT_KEY = f"{_slot_t.date()}-{SLOT_NAME}"
+
+
 def main():
     seen = load_json(DATA / "seen.json", {})
     matches = load_json(DATA / "matches.json", [])
     health = load_json(DATA / "health.json", {})
     state = load_json(DATA / "state.json", {})
+    if os.getenv("GITHUB_EVENT_NAME") == "schedule" and state.get("last_slot") == SLOT_KEY:
+        print(f"[info] {SLOT_KEY} 这一时段已经检查过（备用定时触发），直接退出")
+        return
     rescreen = state.get("filter_version") != CFG.get("filter_version")
     if rescreen and seen:
         print("[info] 筛选规则已更新：清空旧记录，按新规则重新筛选所有在招职位")
@@ -1561,22 +1593,22 @@ def main():
     open_jobs = [j for j in matches if j not in new and (deadline_info(j["closes"])[0] is None or deadline_info(j["closes"])[0] >= 0)]
     email_note = next((EMAIL_STATS[k] for k in EMAIL_STATS), "")
     urgent = sum(1 for j in new + open_jobs if j.get("days_left") is not None and 0 <= (deadline_info(j["closes"])[0] or 99) <= CFG["notify"].get("deadline_urgent_days", 3))
-    if CFG["notify"].get("every_run", True):
-        body = render_digest(new, open_jobs, warnings, ok, missing, jobsac_ok, email_note)
-        (DATA / "latest.md").write_text(body, encoding="utf-8")
-        subject = (f"职位日报 {NOW:%m/%d}：新 {len(new)} 个｜在招 {len(open_jobs) + len(new)} 个"
-                   + (f"｜⏰{urgent} 个即将截止" if urgent else "") + f"｜官网覆盖 {len(ok)}/{len(ok) + len(missing)} 所")
-        if CFG["notify"].get("github_issue"):
-            close_old_issues()                                # 只保留最新一份日报，旧的自动关闭
-            notify_github(subject, body)
-        if CFG["notify"].get("email"):
-            notify_email(subject, body)
-    elif new or warnings:
-        subject = f"Bioscience Teaching Fellow 新职位 {len(new)} 个（{STAMP}）" if new else f"⚠️ 职位监控来源异常（{STAMP}）"
-        if CFG["notify"].get("github_issue"):
-            notify_github(subject, body)
-        if CFG["notify"].get("email"):
-            notify_email(subject, body)
+    body_digest = render_digest(new, open_jobs, warnings, ok, missing, jobsac_ok, email_note)
+    (DATA / "latest.md").write_text(body_digest, encoding="utf-8")
+    subject = (f"职位日报 {NOW - dt.timedelta(hours=5):%m/%d} {SLOT_NAME}：新 {len(new)} 个｜在招 {len(open_jobs) + len(new)} 个"
+               + (f"｜⏰{urgent} 个即将截止" if urgent else "") + f"｜官网覆盖 {len(ok)}/{len(ok) + len(missing)} 所")
+    scheduled = os.getenv("GITHUB_EVENT_NAME", "schedule") == "schedule"
+    # 定时运行：每个时段发一份日报；手动运行：只有出现新职位才通知（避免测试时收到一堆邮件）
+    if (scheduled and CFG["notify"].get("every_run", True)) or new:
+        smtp_ready = all(os.getenv(k) for k in ("SMTP_HOST", "SMTP_USER", "SMTP_PASS", "ALERT_TO"))
+        channel = CFG["notify"].get("channel", "auto")
+        if channel in ("email", "both") or (channel == "auto" and smtp_ready):
+            notify_email(subject, body_digest)
+        if channel in ("github", "both") or (channel == "auto" and not smtp_ready):
+            notify_github_rolling(subject, body_digest)
+    if scheduled and not DRY:
+        state["last_slot"] = SLOT_KEY
+        (DATA / "state.json").write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 if __name__ == "__main__":
