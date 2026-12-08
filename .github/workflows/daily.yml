@@ -2,8 +2,9 @@ name: Teaching Fellow Monitor
 
 on:
   schedule:
-    # 每天两次：UTC 12:07 和 00:07（波士顿冬令时 7:07 / 19:07，夏令时 8:07 / 20:07）
-    - cron: "7 0,12 * * *"
+    # 早晚各一个时段，每个时段 3 次触发（GitHub 定时任务常延迟甚至丢失；程序保证每个时段只检查一次）
+    # UTC 11:43/12:43/13:43 = 波士顿早上 6:43/7:43/8:43；UTC 23:43/00:43/01:43 = 晚上 18:43/19:43/20:43（冬令时）
+    - cron: "43 11,12,13,23,0,1 * * *"
   workflow_dispatch:
 
 permissions:
@@ -42,7 +43,7 @@ jobs:
         run: |
           git config user.name  "job-monitor-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data docs || true
+          git add data docs
           git diff --cached --quiet || git commit -m "update $(date -u '+%F %H:%M')"
           git pull --rebase -q || true
           git push
