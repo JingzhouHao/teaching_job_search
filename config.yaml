@@ -758,15 +758,16 @@ target_universities:
     domains: ["cranfield.ac.uk"]
     note: "工程/管理类研究生院"
 
+# ---------- 签证薪资提醒（只提醒、不排除）----------
+# 英国 Skilled Worker 签证：大学讲师/教学岗通常按 SOC 2311（Higher education teaching professionals），going rate £52,600。
+# 持与岗位相关的 STEM 博士：薪资需 ≥ £33,400 且 ≥ 80% going rate，即 ≥ £42,080（全职）。规则会变，请以 GOV.UK 为准。
+visa:
+  min_salary: 42080
+
 # ---------- 6. 通知 ----------
 notify:
   github_issue: true          # 每天新职位开一个 Issue（GitHub 会发邮件给你）
   github_mention: "JingzhouHao"  # GitHub 用户名（不带@），确保收到邮件提醒
   email: true                 # 若配置了 SMTP secrets 则额外发邮件
-  every_run: true             # 每次运行（每天两次）都发一份日报：新职位 + 仍在招的职位 + 覆盖情况；旧日报自动关闭
-  notify_when_empty: false    # every_run 为 false 时才有用
-  warn_after_failures: 2      # 某来源连续失败几次后提醒你（防止静默漏报）
-  deadline_urgent_days: 3     # 距截止 ≤3 天：紧急提醒，排在最前面，邮件标题也会标出
-  deadline_warn_days: 10      # 距截止 ≤10 天：提醒
-  skip_expired: true          # 已截止的不通知
-max_detail_fetches: 150       # 每次最多打开多少个职位详情页（超出的下次继续）
+  every_run: true             # 每天早晚各发一份日报：新职位 + 仍在招的职位 + 覆盖情况
+  channel: auto               # auto：配置了 SMTP 就只发邮件，否则用 GitHub 日报 Issue（每次一条评论）；也可填 email / github / both
