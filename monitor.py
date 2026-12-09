@@ -56,8 +56,11 @@ _browser = None
 
 
 # ================================================================ utils
+INVISIBLE = re.compile("[\u034f\u200b\u200c\u200d\u2060\ufeff\u00ad]")
+
+
 def norm(s):
-    s = (s or "").replace("\u2019", "'").replace("\u2018", "'").replace("\xa0", " ")
+    s = INVISIBLE.sub("", (s or "")).replace("\u2019", "'").replace("\u2018", "'").replace("\xa0", " ")
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -902,10 +905,11 @@ def src_email_alerts(src):
             _, msg_data = M.fetch(i, "(RFC822)")
             msg = email.message_from_bytes(msg_data[0][1])
             subject = _decode(msg.get("Subject"))
+            has_html = any(p.get_content_type() == "text/html" for p in msg.walk())
             for part in msg.walk():
                 ctype = part.get_content_type()
-                if ctype not in ("text/html", "text/plain"):
-                    continue
+                if ctype not in ("text/html", "text/plain") or (ctype == "text/plain" and has_html):
+                    continue                              # 有 HTML 版就只读 HTML（职位名和公司名分得清楚）
                 raw = part.get_payload(decode=True)
                 if not raw:
                     continue
@@ -945,7 +949,11 @@ def src_email_alerts(src):
                             prev = [x for x in lines[max(0, k - 4):k] if x and not x.lower().startswith(("view job", "http"))]
                             rec = out.setdefault(key, {"url": key, "title": "", "context": "", "email_subject": subject})
                             if prev and not rec["title"]:
-                                rec["title"] = prev[0][:200]
+                                t0 = re.split(r"\s+·\s+|\s+<https?://", prev[0])[0]
+                                emp = find_employer(t0)
+                                if emp:                       # "Teaching Fellow University of Leeds" -> "Teaching Fellow"
+                                    t0 = re.split(r"\s+(?:The\s+)?(?:University|King's|Imperial|Queen|Royal|Birkbeck)\b", t0)[0] or t0
+                                rec["title"] = t0[:200]
                                 rec["context"] = " ".join(prev)
             if len(out) > before:
                 n_with_links += 1
