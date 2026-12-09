@@ -760,9 +760,12 @@ target_universities:
 
 # ---------- 签证薪资提醒（只提醒、不排除）----------
 # 英国 Skilled Worker 签证：大学讲师/教学岗通常按 SOC 2311（Higher education teaching professionals），going rate £52,600。
-# 持与岗位相关的 STEM 博士：薪资需 ≥ £33,400 且 ≥ 80% going rate，即 ≥ £42,080（全职）。规则会变，请以 GOV.UK 为准。
+# 路线 1（STEM 博士）：薪资 ≥ £33,400 且 ≥ 80% going rate，即 ≥ £42,080（全职）。
+# 路线 2（新入行者）：岗位是 SOC 2311 的“博士后岗位”（例如广告把博士列为必需条件）时，薪资 ≥ 70% going rate 即 ≥ £36,820；
+#                    以新入行者身份最多 4 年。是否认定为博士后岗位由雇主判断。规则会变，请以 GOV.UK 为准。
 visa:
   min_salary: 42080
+  new_entrant_min: 36820
 
 # ---------- 6. 通知 ----------
 notify:
@@ -771,3 +774,12 @@ notify:
   email: true                 # 若配置了 SMTP secrets 则额外发邮件
   every_run: true             # 每天早晚各发一份日报：新职位 + 仍在招的职位 + 覆盖情况
   channel: auto               # auto：配置了 SMTP 就只发邮件，否则用 GitHub 日报 Issue（每次一条评论）；也可填 email / github / both
+  notify_when_empty: false    # every_run 为 false 时才有用
+  warn_after_failures: 2      # 某来源连续失败几次后提醒你（防止静默漏报）
+  deadline_urgent_days: 3     # 距截止 ≤3 天：紧急提醒，排在最前面，邮件标题也会标出
+  deadline_warn_days: 10      # 距截止 ≤10 天：提醒
+  skip_expired: true          # 已截止的不通知
+max_detail_fetches: 150       # 每次最多打开多少个职位详情页（超出的下次继续）
+
+# ---------- 文件结束标记（请勿删除：用来检查文件是否完整上传）----------
+config_end: true
