@@ -27,7 +27,22 @@ import yaml
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent
-CFG = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
+CFG_TEXT = (ROOT / "config.yaml").read_text(encoding="utf-8")
+CFG = yaml.safe_load(CFG_TEXT)
+CONFIG_WARNINGS = []
+if "config_end" not in CFG:
+    CONFIG_WARNINGS.append("config.yaml 末尾缺少 config_end 标记，文件可能没有上传完整，已对缺失的设置使用默认值")
+_DEFAULTS = {"max_detail_fetches": 150, "grade_min": 6, "grade_max": 8, "salary_fallback_min": 31000,
+             "salary_fallback_max": 62000, "employer_filter": True, "title_exclude": [], "title_keywords": [],
+             "lecturer_title_keywords": ["lecturer", "lectureship", "assistant professor"]}
+for _k, _v in _DEFAULTS.items():
+    if _k not in CFG:
+        CFG[_k] = _v
+        CONFIG_WARNINGS.append(f"config.yaml 缺少设置 {_k}，已使用默认值")
+CFG.setdefault("notify", {})
+for _k, _v in {"github_issue": True, "email": True, "every_run": True, "channel": "auto", "warn_after_failures": 2,
+               "deadline_urgent_days": 3, "deadline_warn_days": 10, "skip_expired": True}.items():
+    CFG["notify"].setdefault(_k, _v)
 DATA, DOCS = ROOT / "data", ROOT / "docs"
 HEADERS = {"User-Agent": "Mozilla/5.0 (personal job-alert script; low frequency)",
            "Accept-Language": "en-GB,en;q=0.9"}
@@ -742,10 +757,22 @@ def src_linkedin(src):
     from urllib.parse import quote
     out = {}
     days = src.get("days", 7)
-    for kw in src["keywords"]:
+    kws = list(src["keywords"])
+    r = (NOW.timetuple().tm_yday * 2 + (NOW.hour >= 12)) % len(kws)   # 每次换一个起点，被限流时各关键词轮流有机会
+    kws = kws[r:] + kws[:r]
+    for i, kw in enumerate(kws):
+        if i:
+            time.sleep(src.get("delay", 4))
         url = (f"{LI_BASE}/seeMoreJobPostings/search?keywords={quote(kw)}&location={quote(src.get('location', 'United Kingdom'))}"
                f"&f_TPR=r{days * 86400}&start=0")
-        soup = BeautifulSoup(_li_get(url), "html.parser")
+        try:
+            html_text = _li_get(url)
+        except Exception as ex:
+            if out:                                       # 被限流：保留已拿到的结果，剩下的关键词下次再搜
+                EMAIL_STATS["LinkedIn 网页搜索"] = f"搜到第 {i} 个关键词时被 LinkedIn 限流，已保留前面的结果"
+                break
+            raise
+        soup = BeautifulSoup(html_text, "html.parser")
         for card in soup.select("li"):
             a = card.select_one("a.base-card__full-link, a[href*='/jobs/view/']")
             if not a:
@@ -1550,6 +1577,21 @@ def main():
                     m["sources"].append(name)
                 print(f"  = 重复（已由 {m['sources'][0]} 报告）: {d['title']}")
                 continue
+            vmin = CFG.get("visa", {}).get("min_salary")                   # STEM 博士路线：£42,080
+            vne = CFG.get("visa", {}).get("new_entrant_min", vmin)         # 新入行者（博士后岗位）路线：£36,820
+            if vmin:
+                sals = [int(a + b) for a, b in re.findall(r"£\s?(\d{2,3}),?(\d{3})", d["salary"] or d["head"][:1500])]
+                sals = [x for x in sals if 15000 <= x <= 150000]
+                phd_essential = bool(re.search(r"(?i)phd|doctorate|doctoral degree", d["body"][:8000]))
+                if sals and max(sals) < vne:
+                    flags.append(f"签证风险高：最高薪资 £{max(sals):,} 低于任何一种签证路线的门槛（最低 £{vne:,}），大概率无法担保")
+                elif sals and min(sals) < vne:
+                    flags.append(f"签证提醒：起薪 £{min(sals):,} 偏低。需对方从 ≥ £{vne:,}（按新入行者/博士后岗位认定）"
+                                 f"或 ≥ £{vmin:,}（按 STEM 博士认定）的薪点起薪")
+                elif sals and min(sals) < vmin:
+                    flags.append(f"签证提醒：起薪 £{min(sals):,} 够“新入行者”门槛 £{vne:,}，但前提是学校把它认定为 SOC 2311 的博士后岗位"
+                                 + ("（广告要求博士，有希望）" if phd_essential else "（广告没写要求博士，需确认）")
+                                 + f"，且新入行者身份最多 4 年；否则需起薪 ≥ £{vmin:,}")
             if re.search(r"(?i)pro rata|\(\d+(\.\d+)? hours?\)|\bhours per week\b|part[- ]time", d["title"] + " " + d["salary"] + " " + c.get("card_text", "")):
                 flags.append("兼职/按课时计薪的岗位：收入可能不足以单独满足英国工作签证的薪资要求，申请前请确认对方是否提供签证担保")
             job = {"url": c.get("url", key), "title": d["title"], "employer": employer, "salary": d["salary"],
@@ -1571,6 +1613,7 @@ def main():
             warnings.append(f"{n}：{h.get('last_error', '')}")
             h["warned_on"] = TODAY
 
+    warnings = CONFIG_WARNINGS[:1] + warnings
     new.sort(key=lambda j: (-(j.get("days_left") is not None and 0 <= j["days_left"] <= CFG["notify"].get("deadline_urgent_days", 3)), -j.get("score", 0)))
     body = render_md(new, warnings)
     print("\n" + body)
