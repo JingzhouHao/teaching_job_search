@@ -31,7 +31,7 @@
  },
  "jobs.ac.uk 搜索: teaching fellow life sciences": {
   "fails": 0,
-  "last_count": 11,
+  "last_count": 10,
   "last_error": "",
   "note": ""
  },
@@ -43,7 +43,7 @@
  },
  "jobs.ac.uk 搜索: teaching associate biochemistry": {
   "fails": 0,
-  "last_count": 2,
+  "last_count": 3,
   "last_error": "",
   "note": ""
  },
@@ -62,10 +62,10 @@
  },
  "LinkedIn 职位提醒邮件": {
   "fails": 0,
-  "last_count": 34,
+  "last_count": 47,
   "last_error": "",
   "warned_on": "2026-12-04",
-  "note": "最近 3 天找到 6 封 LinkedIn 相关邮件，其中 6 封含职位，共 34 个职位链接"
+  "note": "最近 3 天找到 9 封 LinkedIn 相关邮件，其中 9 封含职位，共 47 个职位链接"
  },
  "Leeds 官网 RSS": {
   "fails": 0,
@@ -75,7 +75,7 @@
  },
  "Southampton 官网 RSS": {
   "fails": 0,
-  "last_count": 34,
+  "last_count": 36,
   "last_error": "",
   "note": ""
  },
@@ -87,13 +87,13 @@
  },
  "Royal Holloway 官网 RSS": {
   "fails": 0,
-  "last_count": 13,
+  "last_count": 14,
   "last_error": "",
   "note": ""
  },
  "Cambridge 官网": {
   "fails": 0,
-  "last_count": 151,
+  "last_count": 156,
   "last_error": "",
   "note": ""
  },
@@ -135,13 +135,13 @@
  },
  "QMUL 官网": {
   "fails": 0,
-  "last_count": 39,
+  "last_count": 38,
   "last_error": "",
   "note": ""
  },
  "jobs.ac.uk 搜索: lecturer biochemistry": {
   "fails": 0,
-  "last_count": 3,
+  "last_count": 4,
   "last_error": "",
   "note": ""
  },
@@ -153,7 +153,7 @@
  },
  "jobs.ac.uk 搜索: lecturer molecular biology": {
   "fails": 0,
-  "last_count": 6,
+  "last_count": 7,
   "last_error": "",
   "note": ""
  },
@@ -165,7 +165,7 @@
  },
  "jobs.ac.uk 搜索: lecturer structural biology": {
   "fails": 0,
-  "last_count": 3,
+  "last_count": 4,
   "last_error": "",
   "note": ""
  },
@@ -184,13 +184,13 @@
  },
  "Birmingham 官网（Oracle 招聘系统）": {
   "fails": 0,
-  "last_count": 47,
+  "last_count": 45,
   "last_error": "",
   "note": ""
  },
  "Durham 官网（Oracle 招聘系统）": {
   "fails": 0,
-  "last_count": 8,
+  "last_count": 10,
   "last_error": "",
   "note": ""
  },
@@ -208,7 +208,7 @@
  },
  "York 官网（当前职位列表）": {
   "fails": 0,
-  "last_count": 39,
+  "last_count": 41,
   "last_error": "",
   "note": ""
  },
@@ -219,21 +219,21 @@
   "note": ""
  },
  "Nottingham 官网 RSS": {
-  "fails": 2,
-  "last_count": 95,
-  "last_error": "HTTPSConnectionPool(host='jobs.nottingham.ac.uk', port=443): Max retries exceeded with url: /RSS/rss.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='jobs.nottingham.ac.uk', port=443) at 0x7",
+  "fails": 0,
+  "last_count": 101,
+  "last_error": "",
   "note": "",
   "warned_on": "2026-12-10"
  },
  "Oxford 各学院联合招聘页（Conference of Colleges）": {
   "fails": 0,
-  "last_count": 18,
+  "last_count": 19,
   "last_error": "",
   "note": ""
  },
  "Cambridge 各学院及附属机构招聘页": {
   "fails": 0,
-  "last_count": 56,
+  "last_count": 57,
   "last_error": "",
   "note": ""
  },
@@ -258,13 +258,13 @@
  },
  "Warwick 官网（搜索 teach）": {
   "fails": 0,
-  "last_count": 35,
+  "last_count": 37,
   "last_error": "",
   "note": ""
  },
  "Warwick 官网（搜索 assistant professor）": {
   "fails": 0,
-  "last_count": 33,
+  "last_count": 37,
   "last_error": "",
   "note": ""
  },
@@ -276,7 +276,7 @@
  },
  "Aston University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 25,
+  "last_count": 26,
   "last_error": "",
   "note": ""
  },
@@ -288,7 +288,7 @@
  },
  "Heriot-Watt University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 16,
+  "last_count": 14,
   "last_error": "",
   "note": ""
  },
@@ -306,7 +306,7 @@
  },
  "Swansea University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 9,
+  "last_count": 8,
   "last_error": "",
   "note": ""
  },
@@ -318,25 +318,25 @@
  },
  "University of East Anglia 官网（自动发现）": {
   "fails": 0,
-  "last_count": 11,
+  "last_count": 9,
   "last_error": "",
   "note": ""
  },
  "University of Leicester 官网（自动发现）": {
   "fails": 0,
-  "last_count": 8,
+  "last_count": 11,
   "last_error": "",
   "note": ""
  },
  "University of Surrey 官网（自动发现）": {
   "fails": 0,
-  "last_count": 25,
+  "last_count": 28,
   "last_error": "",
   "note": ""
  },
  "University of Sussex 官网（自动发现）": {
   "fails": 0,
-  "last_count": 12,
+  "last_count": 10,
   "last_error": "",
   "note": ""
  },
@@ -348,7 +348,7 @@
  },
  "KCL 官网（全部职位，浏览器翻页）": {
   "fails": 0,
-  "last_count": 89,
+  "last_count": 88,
   "last_error": "",
   "note": ""
  },
@@ -366,19 +366,19 @@
  },
  "Kent 官网（全部分类）": {
   "fails": 0,
-  "last_count": 3,
+  "last_count": 4,
   "last_error": "",
   "note": ""
  },
  "Brunel 官网（全部职位）": {
   "fails": 0,
-  "last_count": 11,
+  "last_count": 10,
   "last_error": "",
   "note": ""
  },
  "LinkedIn 网页搜索": {
   "fails": 0,
-  "last_count": 50,
+  "last_count": 55,
   "last_error": "",
   "note": ""
  }
