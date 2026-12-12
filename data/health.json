@@ -7,7 +7,7 @@
  },
  "jobs.ac.uk 搜索: teaching fellow molecular biology": {
   "fails": 0,
-  "last_count": 3,
+  "last_count": 4,
   "last_error": "",
   "note": ""
  },
@@ -25,13 +25,13 @@
  },
  "jobs.ac.uk 搜索: teaching fellow biological sciences": {
   "fails": 0,
-  "last_count": 1,
+  "last_count": 3,
   "last_error": "",
   "note": ""
  },
  "jobs.ac.uk 搜索: teaching fellow life sciences": {
   "fails": 0,
-  "last_count": 10,
+  "last_count": 12,
   "last_error": "",
   "note": ""
  },
@@ -62,10 +62,10 @@
  },
  "LinkedIn 职位提醒邮件": {
   "fails": 0,
-  "last_count": 47,
+  "last_count": 45,
   "last_error": "",
   "warned_on": "2026-12-04",
-  "note": "最近 3 天找到 9 封 LinkedIn 相关邮件，其中 9 封含职位，共 47 个职位链接"
+  "note": "最近 3 天找到 9 封 LinkedIn 相关邮件，其中 9 封含职位，共 45 个职位链接"
  },
  "Leeds 官网 RSS": {
   "fails": 0,
@@ -81,26 +81,26 @@
  },
  "Bath 官网 RSS": {
   "fails": 0,
-  "last_count": 23,
+  "last_count": 21,
   "last_error": "",
   "note": ""
  },
  "Royal Holloway 官网 RSS": {
   "fails": 0,
-  "last_count": 14,
+  "last_count": 15,
   "last_error": "",
   "note": ""
  },
  "Cambridge 官网": {
   "fails": 0,
-  "last_count": 156,
+  "last_count": 158,
   "last_error": "",
   "note": ""
  },
  "Cambridge 生物科学学院 RSS": {
-  "fails": 0,
-  "last_count": 1,
-  "last_error": "",
+  "fails": 1,
+  "last_count": 0,
+  "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": ""
  },
  "UCL 官网": {
@@ -135,7 +135,7 @@
  },
  "QMUL 官网": {
   "fails": 0,
-  "last_count": 38,
+  "last_count": 42,
   "last_error": "",
   "note": ""
  },
@@ -147,19 +147,19 @@
  },
  "jobs.ac.uk 搜索: lecturer biophysics": {
   "fails": 0,
-  "last_count": 3,
+  "last_count": 2,
   "last_error": "",
   "note": ""
  },
  "jobs.ac.uk 搜索: lecturer molecular biology": {
   "fails": 0,
-  "last_count": 7,
+  "last_count": 8,
   "last_error": "",
   "note": ""
  },
  "jobs.ac.uk 搜索: lecturer biosciences": {
   "fails": 0,
-  "last_count": 5,
+  "last_count": 4,
   "last_error": "",
   "note": ""
  },
@@ -190,7 +190,7 @@
  },
  "Durham 官网（Oracle 招聘系统）": {
   "fails": 0,
-  "last_count": 10,
+  "last_count": 11,
   "last_error": "",
   "note": ""
  },
@@ -208,7 +208,7 @@
  },
  "York 官网（当前职位列表）": {
   "fails": 0,
-  "last_count": 41,
+  "last_count": 38,
   "last_error": "",
   "note": ""
  },
@@ -220,20 +220,20 @@
  },
  "Nottingham 官网 RSS": {
   "fails": 0,
-  "last_count": 101,
+  "last_count": 107,
   "last_error": "",
   "note": "",
   "warned_on": "2026-12-10"
  },
  "Oxford 各学院联合招聘页（Conference of Colleges）": {
   "fails": 0,
-  "last_count": 19,
+  "last_count": 18,
   "last_error": "",
   "note": ""
  },
  "Cambridge 各学院及附属机构招聘页": {
   "fails": 0,
-  "last_count": 57,
+  "last_count": 64,
   "last_error": "",
   "note": ""
  },
@@ -245,7 +245,7 @@
  },
  "Oxford 官网（CoreHR，学术岗）": {
   "fails": 0,
-  "last_count": 11,
+  "last_count": 13,
   "last_error": "",
   "note": ""
  },
@@ -258,13 +258,13 @@
  },
  "Warwick 官网（搜索 teach）": {
   "fails": 0,
-  "last_count": 37,
+  "last_count": 39,
   "last_error": "",
   "note": ""
  },
  "Warwick 官网（搜索 assistant professor）": {
   "fails": 0,
-  "last_count": 37,
+  "last_count": 40,
   "last_error": "",
   "note": ""
  },
@@ -276,7 +276,7 @@
  },
  "Aston University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 26,
+  "last_count": 24,
   "last_error": "",
   "note": ""
  },
@@ -288,7 +288,7 @@
  },
  "Heriot-Watt University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 14,
+  "last_count": 16,
   "last_error": "",
   "note": ""
  },
@@ -300,7 +300,7 @@
  },
  "Lancaster University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 19,
+  "last_count": 18,
   "last_error": "",
   "note": ""
  },
@@ -330,13 +330,13 @@
  },
  "University of Surrey 官网（自动发现）": {
   "fails": 0,
-  "last_count": 28,
+  "last_count": 29,
   "last_error": "",
   "note": ""
  },
  "University of Sussex 官网（自动发现）": {
   "fails": 0,
-  "last_count": 10,
+  "last_count": 17,
   "last_error": "",
   "note": ""
  },
@@ -348,7 +348,7 @@
  },
  "KCL 官网（全部职位，浏览器翻页）": {
   "fails": 0,
-  "last_count": 88,
+  "last_count": 92,
   "last_error": "",
   "note": ""
  },
