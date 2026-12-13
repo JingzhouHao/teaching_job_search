@@ -62,10 +62,10 @@
  },
  "LinkedIn 职位提醒邮件": {
   "fails": 0,
-  "last_count": 45,
+  "last_count": 48,
   "last_error": "",
   "warned_on": "2026-12-04",
-  "note": "最近 3 天找到 9 封 LinkedIn 相关邮件，其中 9 封含职位，共 45 个职位链接"
+  "note": "最近 3 天找到 9 封 LinkedIn 相关邮件，其中 9 封含职位，共 48 个职位链接"
  },
  "Leeds 官网 RSS": {
   "fails": 0,
@@ -75,7 +75,7 @@
  },
  "Southampton 官网 RSS": {
   "fails": 0,
-  "last_count": 36,
+  "last_count": 35,
   "last_error": "",
   "note": ""
  },
@@ -98,10 +98,11 @@
   "note": ""
  },
  "Cambridge 生物科学学院 RSS": {
-  "fails": 1,
+  "fails": 2,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
-  "note": ""
+  "note": "",
+  "warned_on": "2026-12-13"
  },
  "UCL 官网": {
   "fails": 0,
@@ -220,7 +221,7 @@
  },
  "Nottingham 官网 RSS": {
   "fails": 0,
-  "last_count": 107,
+  "last_count": 106,
   "last_error": "",
   "note": "",
   "warned_on": "2026-12-10"
@@ -288,7 +289,7 @@
  },
  "Heriot-Watt University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 16,
+  "last_count": 15,
   "last_error": "",
   "note": ""
  },
@@ -371,15 +372,15 @@
   "note": ""
  },
  "Brunel 官网（全部职位）": {
-  "fails": 0,
+  "fails": 1,
   "last_count": 10,
-  "last_error": "",
+  "last_error": "Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://careers.brunel.ac.uk/vacancies.html#filter=p_web_site_id%3D5975%26p_published_to%3DWWW%26p_language%3DDEFAULT%26p_direct%3DY%2",
   "note": ""
  },
  "LinkedIn 网页搜索": {
-  "fails": 0,
+  "fails": 1,
   "last_count": 55,
-  "last_error": "",
+  "last_error": "429 Client Error: Too Many Requests for url: https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=teaching%20fellow%20biosciences&location=United%20Kingdom&f_TPR=r604800&sta",
   "note": ""
  }
 }
