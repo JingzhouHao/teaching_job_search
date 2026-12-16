@@ -1,4 +1,4 @@
-**2026-12-15 08:56 UTC 例行检查**：39 所需查官网的目标大学中，**38** 所官网抓取正常；jobs.ac.uk 正常；LinkedIn 网页搜索：正常，最近 7 天共 51 条结果；LinkedIn 邮件：最近 3 天找到 8 封 LinkedIn 相关邮件，其中 8 封含职位，共 42 个职位链接。
+**2026-12-16 05:13 UTC 例行检查**：39 所需查官网的目标大学中，**38** 所官网抓取正常；jobs.ac.uk 正常；LinkedIn 网页搜索：⚠️ 失败（429 Client Error: Too Many Requests for url: https://www.lin）；LinkedIn 邮件：最近 3 天找到 8 封 LinkedIn 相关邮件，其中 8 封含职位，共 43 个职位链接。
 
 ## 🆕 新出现的职位（0）
 这次没有新的符合条件的职位。
@@ -14,5 +14,6 @@ University of Sheffield、University of St Andrews、University of Dundee、Univ
 
 ## ⚠️ 来源异常
 - Cambridge 生物科学学院 RSS：没有抓到任何职位链接（可能只抓到网站导航，需要换网址）
+- Queen's University Belfast 官网（自动发现）：没有抓到任何职位链接（可能只抓到网站导航，需要换网址）
 
 cc @JingzhouHao
