@@ -81,11 +81,25 @@
   "checked": "2026-12-04T22:02:55.240343+00:00"
  },
  "Queen's University Belfast": {
-  "type": "page",
-  "url": "https://www.qub.ac.uk/sites/QUBJobVacancies/AcademicOpportunities/",
-  "render": false,
-  "count": 4,
-  "checked": "2026-12-05T03:41:16.021217+00:00",
+  "type": null,
+  "tried": [
+   "https://jobs.qub.ac.uk/RSS/rss.aspx",
+   "https://vacancies.qub.ac.uk/RSS/rss.aspx",
+   "https://www.qub.ac.uk/jobs/RSS/rss.aspx",
+   "https://hr-jobs.qub.ac.uk/RSS/rss.aspx",
+   "https://recruitment.qub.ac.uk/RSS/rss.aspx",
+   "https://www.qub.ac.uk/sites/QUBJobVacancies/AcademicOpportunities/",
+   "https://jobs.qub.ac.uk/",
+   "https://www.qub.ac.uk/jobs",
+   "https://www.qub.ac.uk/jobs/vacancies",
+   "https://www.qub.ac.uk/vacancies",
+   "https://vacancies.qub.ac.uk/",
+   "https://www.qub.ac.uk/about/jobs",
+   "https://www.qub.ac.uk/work-with-us",
+   "https://hr-jobs.qub.ac.uk/"
+  ],
+  "partial": [],
+  "checked": "2026-12-16T20:25:14.422135+00:00",
   "sig": "[[\"https://www.qub.ac.uk/sites/QUBJobVacancies/AcademicOpportunities/\"], [\"qub.ac.uk\"]]"
  },
  "University of Warwick": {
