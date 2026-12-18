@@ -31,7 +31,7 @@
  },
  "jobs.ac.uk 搜索: teaching fellow life sciences": {
   "fails": 0,
-  "last_count": 10,
+  "last_count": 11,
   "last_error": "",
   "note": ""
  },
@@ -69,19 +69,19 @@
  },
  "Leeds 官网 RSS": {
   "fails": 0,
-  "last_count": 43,
+  "last_count": 50,
   "last_error": "",
   "note": ""
  },
  "Southampton 官网 RSS": {
   "fails": 0,
-  "last_count": 39,
+  "last_count": 40,
   "last_error": "",
   "note": ""
  },
  "Bath 官网 RSS": {
   "fails": 0,
-  "last_count": 32,
+  "last_count": 37,
   "last_error": "",
   "note": ""
  },
@@ -93,12 +93,12 @@
  },
  "Cambridge 官网": {
   "fails": 0,
-  "last_count": 190,
+  "last_count": 202,
   "last_error": "",
   "note": ""
  },
  "Cambridge 生物科学学院 RSS": {
-  "fails": 8,
+  "fails": 9,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
@@ -136,7 +136,7 @@
  },
  "QMUL 官网": {
   "fails": 0,
-  "last_count": 45,
+  "last_count": 46,
   "last_error": "",
   "note": ""
  },
@@ -172,7 +172,7 @@
  },
  "jobs.ac.uk 搜索: assistant professor biochemistry": {
   "fails": 0,
-  "last_count": 6,
+  "last_count": 7,
   "last_error": "",
   "note": ""
  },
@@ -185,19 +185,19 @@
  },
  "Birmingham 官网（Oracle 招聘系统）": {
   "fails": 0,
-  "last_count": 60,
+  "last_count": 69,
   "last_error": "",
   "note": ""
  },
  "Durham 官网（Oracle 招聘系统）": {
   "fails": 0,
-  "last_count": 21,
+  "last_count": 25,
   "last_error": "",
   "note": ""
  },
  "Edinburgh 官网（Oracle 招聘系统）": {
   "fails": 0,
-  "last_count": 52,
+  "last_count": 59,
   "last_error": "",
   "note": ""
  },
@@ -209,7 +209,7 @@
  },
  "York 官网（当前职位列表）": {
   "fails": 0,
-  "last_count": 44,
+  "last_count": 50,
   "last_error": "",
   "note": ""
  },
@@ -221,14 +221,14 @@
  },
  "Nottingham 官网 RSS": {
   "fails": 0,
-  "last_count": 114,
+  "last_count": 117,
   "last_error": "",
   "note": "",
   "warned_on": "2026-12-10"
  },
  "Oxford 各学院联合招聘页（Conference of Colleges）": {
   "fails": 0,
-  "last_count": 24,
+  "last_count": 25,
   "last_error": "",
   "note": ""
  },
@@ -246,7 +246,7 @@
  },
  "Oxford 官网（CoreHR，学术岗）": {
   "fails": 0,
-  "last_count": 17,
+  "last_count": 18,
   "last_error": "",
   "note": ""
  },
@@ -259,13 +259,13 @@
  },
  "Warwick 官网（搜索 teach）": {
   "fails": 0,
-  "last_count": 37,
+  "last_count": 39,
   "last_error": "",
   "note": ""
  },
  "Warwick 官网（搜索 assistant professor）": {
   "fails": 0,
-  "last_count": 44,
+  "last_count": 45,
   "last_error": "",
   "note": ""
  },
@@ -277,7 +277,7 @@
  },
  "Aston University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 19,
+  "last_count": 20,
   "last_error": "",
   "note": ""
  },
@@ -301,7 +301,7 @@
  },
  "Swansea University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 11,
+  "last_count": 12,
   "last_error": "",
   "note": ""
  },
@@ -325,7 +325,7 @@
  },
  "University of Surrey 官网（自动发现）": {
   "fails": 0,
-  "last_count": 33,
+  "last_count": 36,
   "last_error": "",
   "note": ""
  },
@@ -343,15 +343,16 @@
  },
  "KCL 官网（全部职位，浏览器翻页）": {
   "fails": 0,
-  "last_count": 101,
+  "last_count": 106,
   "last_error": "",
   "note": ""
  },
  "Reading 官网（iTrent）": {
-  "fails": 1,
+  "fails": 2,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
-  "note": ""
+  "note": "",
+  "warned_on": "2026-12-18"
  },
  "Bangor 官网": {
   "fails": 0,
@@ -367,15 +368,15 @@
  },
  "Brunel 官网（全部职位）": {
   "fails": 0,
-  "last_count": 11,
+  "last_count": 12,
   "last_error": "",
   "note": "",
   "warned_on": "2026-12-14"
  },
  "LinkedIn 网页搜索": {
-  "fails": 0,
+  "fails": 1,
   "last_count": 57,
-  "last_error": "",
+  "last_error": "429 Client Error: Too Many Requests for url: https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=teaching%20fellow%20biosciences&location=United%20Kingdom&f_TPR=r604800&sta",
   "note": ""
  }
 }
