@@ -69,7 +69,7 @@
  },
  "Leeds 官网 RSS": {
   "fails": 0,
-  "last_count": 48,
+  "last_count": 49,
   "last_error": "",
   "note": ""
  },
@@ -98,7 +98,7 @@
   "note": ""
  },
  "Cambridge 生物科学学院 RSS": {
-  "fails": 10,
+  "fails": 11,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
@@ -348,7 +348,7 @@
   "note": ""
  },
  "Reading 官网（iTrent）": {
-  "fails": 3,
+  "fails": 4,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
@@ -375,8 +375,8 @@
  },
  "LinkedIn 网页搜索": {
   "fails": 0,
-  "last_count": 58,
+  "last_count": 55,
   "last_error": "",
-  "note": ""
+  "note": "搜到第 9 个关键词时被 LinkedIn 限流，已保留前面的结果"
  }
 }
