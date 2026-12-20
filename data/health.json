@@ -62,15 +62,15 @@
  },
  "LinkedIn 职位提醒邮件": {
   "fails": 0,
-  "last_count": 35,
+  "last_count": 41,
   "last_error": "",
   "warned_on": "2026-12-04",
-  "note": "最近 3 天找到 6 封 LinkedIn 相关邮件，其中 6 封含职位，共 35 个职位链接"
+  "note": "最近 3 天找到 7 封 LinkedIn 相关邮件，其中 7 封含职位，共 41 个职位链接"
  },
  "Leeds 官网 RSS": {
-  "fails": 0,
+  "fails": 1,
   "last_count": 49,
-  "last_error": "",
+  "last_error": "HTTPSConnectionPool(host='jobs.leeds.ac.uk', port=443): Max retries exceeded with url: /rss/rss.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='jobs.leeds.ac.uk', port=443) at 0x7f8d2c4d883",
   "note": ""
  },
  "Southampton 官网 RSS": {
@@ -86,9 +86,9 @@
   "note": ""
  },
  "Royal Holloway 官网 RSS": {
-  "fails": 0,
+  "fails": 1,
   "last_count": 19,
-  "last_error": "",
+  "last_error": "HTTPSConnectionPool(host='jobs.royalholloway.ac.uk', port=443): Max retries exceeded with url: /RSS/rss.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='jobs.royalholloway.ac.uk', port=443) ",
   "note": ""
  },
  "Cambridge 官网": {
@@ -98,7 +98,7 @@
   "note": ""
  },
  "Cambridge 生物科学学院 RSS": {
-  "fails": 12,
+  "fails": 13,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
@@ -348,7 +348,7 @@
   "note": ""
  },
  "Reading 官网（iTrent）": {
-  "fails": 5,
+  "fails": 6,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
@@ -375,8 +375,8 @@
  },
  "LinkedIn 网页搜索": {
   "fails": 0,
-  "last_count": 58,
+  "last_count": 16,
   "last_error": "",
-  "note": ""
+  "note": "搜到第 2 个关键词时被 LinkedIn 限流，已保留前面的结果"
  }
 }
