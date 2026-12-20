@@ -62,10 +62,10 @@
  },
  "LinkedIn 职位提醒邮件": {
   "fails": 0,
-  "last_count": 36,
+  "last_count": 35,
   "last_error": "",
   "warned_on": "2026-12-04",
-  "note": "最近 3 天找到 6 封 LinkedIn 相关邮件，其中 6 封含职位，共 36 个职位链接"
+  "note": "最近 3 天找到 6 封 LinkedIn 相关邮件，其中 6 封含职位，共 35 个职位链接"
  },
  "Leeds 官网 RSS": {
   "fails": 0,
@@ -98,11 +98,11 @@
   "note": ""
  },
  "Cambridge 生物科学学院 RSS": {
-  "fails": 11,
+  "fails": 12,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
-  "warned_on": "2026-12-19"
+  "warned_on": "2026-12-20"
  },
  "UCL 官网": {
   "fails": 0,
@@ -221,14 +221,14 @@
  },
  "Nottingham 官网 RSS": {
   "fails": 0,
-  "last_count": 120,
+  "last_count": 118,
   "last_error": "",
   "note": "",
   "warned_on": "2026-12-10"
  },
  "Oxford 各学院联合招聘页（Conference of Colleges）": {
   "fails": 0,
-  "last_count": 25,
+  "last_count": 26,
   "last_error": "",
   "note": ""
  },
@@ -289,13 +289,13 @@
  },
  "Heriot-Watt University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 16,
+  "last_count": 15,
   "last_error": "",
   "note": ""
  },
  "Lancaster University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 18,
+  "last_count": 19,
   "last_error": "",
   "note": ""
  },
@@ -348,11 +348,11 @@
   "note": ""
  },
  "Reading 官网（iTrent）": {
-  "fails": 4,
+  "fails": 5,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
-  "warned_on": "2026-12-19"
+  "warned_on": "2026-12-20"
  },
  "Bangor 官网": {
   "fails": 0,
@@ -375,8 +375,8 @@
  },
  "LinkedIn 网页搜索": {
   "fails": 0,
-  "last_count": 55,
+  "last_count": 58,
   "last_error": "",
-  "note": "搜到第 9 个关键词时被 LinkedIn 限流，已保留前面的结果"
+  "note": ""
  }
 }
