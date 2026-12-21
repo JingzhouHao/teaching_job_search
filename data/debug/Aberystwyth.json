@@ -1,12 +1,76 @@
 {
  "source": "Aberystwyth 官网（职位列表）",
  "url": "https://jobs.aber.ac.uk/",
- "checked": "2026-12-20 16:18 UTC",
- "html_length": 27316,
+ "checked": "2026-12-21 02:38 UTC",
+ "html_length": 97343,
  "page_title": "Aberystwyth University - : Current Vacancies",
- "iframes": [],
- "text_start": "Aberystwyth University - : Current Vacancies We use cookies on our website. To learn more about the cookies we use, please see our cookie policy . You can manage cookies via your browser settings. By continuing to browse the site you are agreeing to our use of cookies. Accept and Close . Skip navigation & go straight to the main content. Toggle menu Study with us Course Search Undergraduate Aber Hub Postgraduate Open Days Fees and Finance Prospectus Accommodation Global Opportunities Online & Distance Learning Continuous Professional Development Professional and Executive MBAs Lifelong Learning Virtual Tour Current Students International How to Apply Your Country Fees & Scholarships Your English Visa Support & Advice Service äºä¼¯å¤§å¦ä¸æå®ç½ Research Aberystwyth Research Portal Find an expert Research Support Working with Us News Departmental News News Archive Alumni Alumni Services Support Aber Update your Details Old Students' Association Discover Aberystwyth Aberystwyth Arts Centre Conferences and Events Life on Campus Maps and Travel Music at Aber Sports Centre About Us Departments and Faculties Coleg Cymraeg Cenedlaethol Information for Staff Maps & Travel Jobs Contact Us Toggle Search Go Close Cymraeg Home Human Resources Jobs Current Vacancies Current Vacancies Filter By Job Category Academic Managerial, Administrative and Technical Additional free text Applications for these vacancies are by e-recruiter only. Any other type of application will not be accepted. I",
+ "iframes": [
+  "https://jobs.aber.ac.uk/platform/incl/js/easyXDM/upload-rpc.html?xdm_e=https%3A%2F%2Fjobs.aber.ac.uk%2Fen%2Fvacancies.html&xdm_c=default8339&xdm_p=4",
+  "",
+  "https://consentcdn.cookiebot.com/sdk/bc-v5.min.html"
+ ],
+ "text_start": "Aberystwyth University - : Current Vacancies Consent Details [#IABV2SETTINGS#] About This website uses cookies We use cookies to personalise content and ads, to provide social media features and to analyse our traffic. We also share information about your use of our site with our social media, advertising and analytics partners who may combine it with other information that you've provided to them or that they've collected from your use of their services. Show more [#GPC_BANNER_ICON#] [#GPC_TOAST_TEXT#] Consent Selection Necessary Preferences Statistics Marketing Show details Details Necessary 6 Necessary cookies help make a website usable by enabling basic functions like page navigation and access to secure areas of the website. The website cannot function properly without these cookies. Cookiebot 1 Learn more about this provider CookieConsent Stores the user's cookie consent state for the current domain Maximum Storage Duration : 1 year Type : HTTP Cookie Google 3 Learn more about this provider Some of the data collected by this provider is for the purposes of personalization and measuring advertising effectiveness. The provider may use the IP Addresses for ads measurement and ads personalization. _GRECAPTCHA This cookie is used to distinguish between humans and bots. This is beneficial for the website, in order to make valid reports on the use of their website. Maximum Storage Duration : 180 days Type : HTTP Cookie rc::a This cookie is used to distinguish between humans an",
  "links": [
+  [
+   "",
+   "https://www.cookiebot.com/en/what-is-behind-powered-by-cookiebot/?utm_source=banner_cb&utm_medium=referral&utm_content=v2"
+  ],
+  [
+   "Consent",
+   "https://jobs.aber.ac.uk/"
+  ],
+  [
+   "Details",
+   "https://jobs.aber.ac.uk/"
+  ],
+  [
+   "[#IABV2SETTINGS#]",
+   "https://jobs.aber.ac.uk/"
+  ],
+  [
+   "About",
+   "https://jobs.aber.ac.uk/"
+  ],
+  [
+   "Show details",
+   "https://jobs.aber.ac.uk/"
+  ],
+  [
+   "Cookiebot 1",
+   "https://jobs.aber.ac.uk/"
+  ],
+  [
+   "Learn more about this provider",
+   "https://www.cookiebot.com/goto/privacy-policy/"
+  ],
+  [
+   "Google 3",
+   "https://jobs.aber.ac.uk/"
+  ],
+  [
+   "Learn more about this provider",
+   "https://business.safety.google/privacy/"
+  ],
+  [
+   "aber.ac.uk 1",
+   "https://jobs.aber.ac.uk/"
+  ],
+  [
+   "jobs.aber.ac.uk 1",
+   "https://jobs.aber.ac.uk/"
+  ],
+  [
+   "jobs.aber.ac.uk 3",
+   "https://jobs.aber.ac.uk/"
+  ],
+  [
+   "Cross-domain consent [#BULK_CONSENT_DOMAINS_COUNT#]",
+   "https://jobs.aber.ac.uk/"
+  ],
+  [
+   "Cookiebot",
+   "https://www.cookiebot.com"
+  ],
   [
    "cookie policy",
    "https://www.aber.ac.uk/en/cookie-policy/"
@@ -124,7 +188,7 @@
    "https://www.aber.ac.uk/en/sscs/visa-support-advice/?from=globalnav"
   ],
   [
-   "äºä¼¯å¤§å¦ä¸æå®ç½",
+   "äºšä¼¯å¤§å¦ä¸æ–‡å®˜ç½'",
    "http://aberuni.cn"
   ],
   [
@@ -266,66 +330,6 @@
   [
    "",
    "https://www.aber.ac.uk/en/search/"
-  ],
-  [
-   "Cymraeg",
-   "https://jobs.aber.ac.uk/cy/vacancies.html"
-  ],
-  [
-   "Home",
-   "https://jobs.aber.ac.uk/en/"
-  ],
-  [
-   "Human Resources",
-   "https://www.aber.ac.uk/en/hr/"
-  ],
-  [
-   "Jobs",
-   "https://jobs.aber.ac.uk/en/vacancies.html"
-  ],
-  [
-   "hr@aber.ac.uk",
-   "mailto:hr@aber.ac.uk"
-  ],
-  [
-   "01970 628555",
-   "https://jobs.aber.ac.uk/+44:1970628555"
-  ],
-  [
-   "Current Vacancies",
-   "https://jobs.aber.ac.uk/en/vacancies.html"
-  ],
-  [
-   "Internal Vacancies",
-   "https://jobs.aber.ac.uk/en/internal/vacancies.html"
-  ],
-  [
-   "Employee Benefits",
-   "https://www.aber.ac.uk/en/hr/employee-benefits/"
-  ],
-  [
-   "About Aberystwyth University",
-   "https://www.aber.ac.uk/en/hr/about-university/"
-  ],
-  [
-   "Working & Living in Aberystwyth",
-   "https://www.aber.ac.uk/en/hr/work-live/"
-  ],
-  [
-   "Applicant Support - Frequently Asked Questions",
-   "https://www.aber.ac.uk/en/hr/application-faqs/"
-  ],
-  [
-   "Equality & Diversity",
-   "https://www.aber.ac.uk/en/equality/"
-  ],
-  [
-   "AberWorks",
-   "https://www.aber.ac.uk/en/hr/aberworks/"
-  ],
-  [
-   "Contact Us",
-   "https://www.aber.ac.uk/en/hr/contact-us/"
   ]
  ]
 }

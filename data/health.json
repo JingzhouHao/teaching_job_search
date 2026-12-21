@@ -62,15 +62,15 @@
  },
  "LinkedIn 职位提醒邮件": {
   "fails": 0,
-  "last_count": 41,
+  "last_count": 51,
   "last_error": "",
   "warned_on": "2026-12-04",
-  "note": "最近 3 天找到 7 封 LinkedIn 相关邮件，其中 7 封含职位，共 41 个职位链接"
+  "note": "最近 3 天找到 9 封 LinkedIn 相关邮件，其中 9 封含职位，共 51 个职位链接"
  },
  "Leeds 官网 RSS": {
-  "fails": 1,
-  "last_count": 49,
-  "last_error": "HTTPSConnectionPool(host='jobs.leeds.ac.uk', port=443): Max retries exceeded with url: /rss/rss.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='jobs.leeds.ac.uk', port=443) at 0x7f8d2c4d883",
+  "fails": 0,
+  "last_count": 44,
+  "last_error": "",
   "note": ""
  },
  "Southampton 官网 RSS": {
@@ -86,23 +86,23 @@
   "note": ""
  },
  "Royal Holloway 官网 RSS": {
-  "fails": 1,
+  "fails": 0,
   "last_count": 19,
-  "last_error": "HTTPSConnectionPool(host='jobs.royalholloway.ac.uk', port=443): Max retries exceeded with url: /RSS/rss.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='jobs.royalholloway.ac.uk', port=443) ",
+  "last_error": "",
   "note": ""
  },
  "Cambridge 官网": {
   "fails": 0,
-  "last_count": 200,
+  "last_count": 192,
   "last_error": "",
   "note": ""
  },
  "Cambridge 生物科学学院 RSS": {
-  "fails": 13,
+  "fails": 14,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
-  "warned_on": "2026-12-20"
+  "warned_on": "2026-12-21"
  },
  "UCL 官网": {
   "fails": 0,
@@ -185,13 +185,13 @@
  },
  "Birmingham 官网（Oracle 招聘系统）": {
   "fails": 0,
-  "last_count": 68,
+  "last_count": 70,
   "last_error": "",
   "note": ""
  },
  "Durham 官网（Oracle 招聘系统）": {
   "fails": 0,
-  "last_count": 26,
+  "last_count": 24,
   "last_error": "",
   "note": ""
  },
@@ -209,7 +209,7 @@
  },
  "York 官网（当前职位列表）": {
   "fails": 0,
-  "last_count": 49,
+  "last_count": 48,
   "last_error": "",
   "note": ""
  },
@@ -221,7 +221,7 @@
  },
  "Nottingham 官网 RSS": {
   "fails": 0,
-  "last_count": 118,
+  "last_count": 117,
   "last_error": "",
   "note": "",
   "warned_on": "2026-12-10"
@@ -259,13 +259,13 @@
  },
  "Warwick 官网（搜索 teach）": {
   "fails": 0,
-  "last_count": 39,
+  "last_count": 36,
   "last_error": "",
   "note": ""
  },
  "Warwick 官网（搜索 assistant professor）": {
   "fails": 0,
-  "last_count": 45,
+  "last_count": 44,
   "last_error": "",
   "note": ""
  },
@@ -277,7 +277,7 @@
  },
  "Aston University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 20,
+  "last_count": 22,
   "last_error": "",
   "note": ""
  },
@@ -289,19 +289,19 @@
  },
  "Heriot-Watt University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 15,
+  "last_count": 14,
   "last_error": "",
   "note": ""
  },
  "Lancaster University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 19,
+  "last_count": 20,
   "last_error": "",
   "note": ""
  },
  "Swansea University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 12,
+  "last_count": 10,
   "last_error": "",
   "note": ""
  },
@@ -331,14 +331,14 @@
  },
  "University of Sussex 官网（自动发现）": {
   "fails": 0,
-  "last_count": 30,
+  "last_count": 29,
   "last_error": "",
   "note": ""
  },
  "Aberystwyth 官网（职位列表）": {
-  "fails": 0,
-  "last_count": 1,
-  "last_error": "",
+  "fails": 1,
+  "last_count": 0,
+  "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": ""
  },
  "KCL 官网（全部职位，浏览器翻页）": {
@@ -348,11 +348,11 @@
   "note": ""
  },
  "Reading 官网（iTrent）": {
-  "fails": 6,
+  "fails": 7,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
-  "warned_on": "2026-12-20"
+  "warned_on": "2026-12-21"
  },
  "Bangor 官网": {
   "fails": 0,
@@ -368,15 +368,15 @@
  },
  "Brunel 官网（全部职位）": {
   "fails": 0,
-  "last_count": 12,
+  "last_count": 9,
   "last_error": "",
   "note": "",
   "warned_on": "2026-12-14"
  },
  "LinkedIn 网页搜索": {
   "fails": 0,
-  "last_count": 16,
+  "last_count": 58,
   "last_error": "",
-  "note": "搜到第 2 个关键词时被 LinkedIn 限流，已保留前面的结果"
+  "note": ""
  }
 }
