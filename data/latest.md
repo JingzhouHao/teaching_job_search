@@ -1,4 +1,4 @@
-**2026-12-23 03:39 UTC 例行检查**：39 所需查官网的目标大学中，**35** 所官网抓取正常；jobs.ac.uk 正常；LinkedIn 网页搜索：正常，最近 7 天共 60 条结果；LinkedIn 邮件：最近 3 天找到 9 封 LinkedIn 相关邮件，其中 9 封含职位，共 47 个职位链接。
+**2026-12-24 03:41 UTC 例行检查**：39 所需查官网的目标大学中，**35** 所官网抓取正常；jobs.ac.uk 正常；LinkedIn 网页搜索：正常，最近 7 天共 66 条结果；LinkedIn 邮件：最近 3 天找到 9 封 LinkedIn 相关邮件，其中 9 封含职位，共 47 个职位链接。
 
 ## 🆕 新出现的职位（0）
 这次没有新的符合条件的职位。
@@ -13,6 +13,10 @@ University of Exeter、Queen's University Belfast、University of Reading、Aber
 University of Sheffield、University of St Andrews、University of Dundee、University of Essex、University of Strathclyde、University of Hull、Keele University
 
 ## ⚠️ 来源异常
+- Exeter 官网：Page.goto: Timeout 45000ms exceeded.
+Call log:
+  - navigating to "https://jobs.exeter.ac.uk/", waiting until "domcontentloaded"
+
 - Aberystwyth 官网（职位列表）：没有抓到任何职位链接（可能只抓到网站导航，需要换网址）
 - Reading 官网（iTrent）：没有抓到任何职位链接（可能只抓到网站导航，需要换网址）
 
