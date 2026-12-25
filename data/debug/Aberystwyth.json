@@ -1,11 +1,11 @@
 {
  "source": "Aberystwyth 官网（职位列表）",
  "url": "https://jobs.aber.ac.uk/",
- "checked": "2026-12-24 03:41 UTC",
+ "checked": "2026-12-25 03:22 UTC",
  "html_length": 97343,
  "page_title": "Aberystwyth University - : Current Vacancies",
  "iframes": [
-  "https://jobs.aber.ac.uk/platform/incl/js/easyXDM/upload-rpc.html?xdm_e=https%3A%2F%2Fjobs.aber.ac.uk%2Fen%2Fvacancies.html&xdm_c=default3571&xdm_p=4",
+  "https://jobs.aber.ac.uk/platform/incl/js/easyXDM/upload-rpc.html?xdm_e=https%3A%2F%2Fjobs.aber.ac.uk%2Fen%2Fvacancies.html&xdm_c=default2906&xdm_p=4",
   "",
   "https://consentcdn.cookiebot.com/sdk/bc-v5.min.html"
  ],

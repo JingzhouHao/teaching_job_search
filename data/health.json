@@ -62,10 +62,10 @@
  },
  "LinkedIn 职位提醒邮件": {
   "fails": 0,
-  "last_count": 47,
+  "last_count": 49,
   "last_error": "",
   "warned_on": "2026-12-04",
-  "note": "最近 3 天找到 9 封 LinkedIn 相关邮件，其中 9 封含职位，共 47 个职位链接"
+  "note": "最近 3 天找到 9 封 LinkedIn 相关邮件，其中 9 封含职位，共 49 个职位链接"
  },
  "Leeds 官网 RSS": {
   "fails": 0,
@@ -93,7 +93,7 @@
  },
  "Cambridge 官网": {
   "fails": 0,
-  "last_count": 227,
+  "last_count": 225,
   "last_error": "",
   "note": ""
  },
@@ -123,11 +123,11 @@
   "note": ""
  },
  "Exeter 官网": {
-  "fails": 2,
+  "fails": 3,
   "last_count": 12,
   "last_error": "Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://jobs.exeter.ac.uk/\", waiting until \"domcontentloaded\"\n",
   "note": "",
-  "warned_on": "2026-12-24"
+  "warned_on": "2026-12-25"
  },
  "Cardiff 官网": {
   "fails": 0,
@@ -186,7 +186,7 @@
  },
  "Birmingham 官网（Oracle 招聘系统）": {
   "fails": 0,
-  "last_count": 68,
+  "last_count": 70,
   "last_error": "",
   "note": ""
  },
@@ -203,9 +203,9 @@
   "note": ""
  },
  "Newcastle 官网（学术岗列表）": {
-  "fails": 0,
+  "fails": 1,
   "last_count": 6,
-  "last_error": "",
+  "last_error": "Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://jobs.ncl.ac.uk/go/AcademicClinical-Academic-Careers/3963801/\", waiting until \"domcontentloaded\"\n",
   "note": ""
  },
  "York 官网（当前职位列表）": {
@@ -221,9 +221,9 @@
   "note": ""
  },
  "Nottingham 官网 RSS": {
-  "fails": 0,
+  "fails": 1,
   "last_count": 127,
-  "last_error": "",
+  "last_error": "HTTPSConnectionPool(host='jobs.nottingham.ac.uk', port=443): Max retries exceeded with url: /RSS/rss.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='jobs.nottingham.ac.uk', port=443) at 0x7",
   "note": "",
   "warned_on": "2026-12-10"
  },
@@ -259,21 +259,21 @@
   "warned_on": "2026-12-07"
  },
  "Warwick 官网（搜索 teach）": {
-  "fails": 0,
+  "fails": 1,
   "last_count": 42,
-  "last_error": "",
+  "last_error": "HTTPSConnectionPool(host='workwithus.warwick.ac.uk', port=443): Max retries exceeded with url: /search/?createNewAlert=false&q=Teach (Caused by ConnectTimeoutError(<HTTPSConnection(host='workwithus.wa",
   "note": ""
  },
  "Warwick 官网（搜索 assistant professor）": {
-  "fails": 0,
+  "fails": 1,
   "last_count": 50,
-  "last_error": "",
+  "last_error": "HTTPSConnectionPool(host='workwithus.warwick.ac.uk', port=443): Max retries exceeded with url: /search/?createNewAlert=false&q=Assistant+Professor (Caused by ConnectTimeoutError(<HTTPSConnection(host=",
   "note": ""
  },
  "Warwick 官网（搜索 life sciences）": {
-  "fails": 0,
+  "fails": 1,
   "last_count": 50,
-  "last_error": "",
+  "last_error": "HTTPSConnectionPool(host='workwithus.warwick.ac.uk', port=443): Max retries exceeded with url: /search/?createNewAlert=false&q=Life+Sciences (Caused by ConnectTimeoutError(<HTTPSConnection(host='workw",
   "note": ""
  },
  "Aston University 官网（自动发现）": {
@@ -307,9 +307,9 @@
   "note": ""
  },
  "University of Aberdeen 官网（自动发现）": {
-  "fails": 0,
+  "fails": 1,
   "last_count": 10,
-  "last_error": "",
+  "last_error": "HTTPSConnectionPool(host='www.abdn.ac.uk', port=443): Max retries exceeded with url: /jobs/vacancies (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.abdn.ac.uk', port=443) at 0x7f6934be4290>",
   "note": ""
  },
  "University of East Anglia 官网（自动发现）": {
@@ -337,11 +337,11 @@
   "note": ""
  },
  "Aberystwyth 官网（职位列表）": {
-  "fails": 4,
+  "fails": 5,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
-  "warned_on": "2026-12-24"
+  "warned_on": "2026-12-25"
  },
  "KCL 官网（全部职位，浏览器翻页）": {
   "fails": 0,
@@ -350,11 +350,11 @@
   "note": ""
  },
  "Reading 官网（iTrent）": {
-  "fails": 10,
+  "fails": 11,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
-  "warned_on": "2026-12-24"
+  "warned_on": "2026-12-25"
  },
  "Bangor 官网": {
   "fails": 0,
@@ -364,7 +364,7 @@
  },
  "Kent 官网（全部分类）": {
   "fails": 0,
-  "last_count": 11,
+  "last_count": 10,
   "last_error": "",
   "note": ""
  },
@@ -377,7 +377,7 @@
  },
  "LinkedIn 网页搜索": {
   "fails": 0,
-  "last_count": 66,
+  "last_count": 64,
   "last_error": "",
   "note": ""
  }
