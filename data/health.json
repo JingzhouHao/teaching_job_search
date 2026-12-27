@@ -62,10 +62,10 @@
  },
  "LinkedIn 职位提醒邮件": {
   "fails": 0,
-  "last_count": 46,
+  "last_count": 43,
   "last_error": "",
   "warned_on": "2026-12-04",
-  "note": "最近 3 天找到 9 封 LinkedIn 相关邮件，其中 9 封含职位，共 46 个职位链接"
+  "note": "最近 3 天找到 9 封 LinkedIn 相关邮件，其中 9 封含职位，共 43 个职位链接"
  },
  "Leeds 官网 RSS": {
   "fails": 0,
@@ -98,11 +98,11 @@
   "note": ""
  },
  "Cambridge 生物科学学院 RSS": {
-  "fails": 2,
+  "fails": 3,
   "last_count": 5,
   "last_error": "503 Server Error: Service Unavailable for url: https://www.jobs.cam.ac.uk:443/job/?unit=u00199&format=rss",
   "note": "",
-  "warned_on": "2026-12-26"
+  "warned_on": "2026-12-27"
  },
  "UCL 官网": {
   "fails": 0,
@@ -123,11 +123,11 @@
   "note": ""
  },
  "Exeter 官网": {
-  "fails": 5,
+  "fails": 6,
   "last_count": 12,
   "last_error": "Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://jobs.exeter.ac.uk/\", waiting until \"domcontentloaded\"\n",
   "note": "",
-  "warned_on": "2026-12-26"
+  "warned_on": "2026-12-27"
  },
  "Cardiff 官网": {
   "fails": 0,
@@ -137,7 +137,7 @@
  },
  "QMUL 官网": {
   "fails": 0,
-  "last_count": 48,
+  "last_count": 47,
   "last_error": "",
   "note": ""
  },
@@ -149,13 +149,13 @@
  },
  "jobs.ac.uk 搜索: lecturer biophysics": {
   "fails": 0,
-  "last_count": 3,
+  "last_count": 2,
   "last_error": "",
   "note": ""
  },
  "jobs.ac.uk 搜索: lecturer molecular biology": {
   "fails": 0,
-  "last_count": 8,
+  "last_count": 7,
   "last_error": "",
   "note": ""
  },
@@ -234,11 +234,11 @@
   "note": ""
  },
  "Cambridge 各学院及附属机构招聘页": {
-  "fails": 2,
+  "fails": 3,
   "last_count": 100,
   "last_error": "503 Server Error: Service Unavailable for url: https://www.jobs.cam.ac.uk/college/",
   "note": "",
-  "warned_on": "2026-12-26"
+  "warned_on": "2026-12-27"
  },
  "Imperial College London 官网（自动发现）": {
   "fails": 0,
@@ -338,11 +338,11 @@
   "note": ""
  },
  "Aberystwyth 官网（职位列表）": {
-  "fails": 7,
+  "fails": 8,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
-  "warned_on": "2026-12-26"
+  "warned_on": "2026-12-27"
  },
  "KCL 官网（全部职位，浏览器翻页）": {
   "fails": 0,
@@ -351,11 +351,11 @@
   "note": ""
  },
  "Reading 官网（iTrent）": {
-  "fails": 13,
+  "fails": 14,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
-  "warned_on": "2026-12-26"
+  "warned_on": "2026-12-27"
  },
  "Bangor 官网": {
   "fails": 0,
@@ -377,9 +377,9 @@
   "warned_on": "2026-12-14"
  },
  "LinkedIn 网页搜索": {
-  "fails": 1,
-  "last_count": 63,
-  "last_error": "429 Client Error: Too Many Requests for url: https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=lecturer%20biochemistry&location=United%20Kingdom&f_TPR=r604800&start=0",
+  "fails": 0,
+  "last_count": 64,
+  "last_error": "",
   "note": ""
  }
 }
