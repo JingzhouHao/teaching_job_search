@@ -62,10 +62,10 @@
  },
  "LinkedIn 职位提醒邮件": {
   "fails": 0,
-  "last_count": 43,
+  "last_count": 40,
   "last_error": "",
   "warned_on": "2026-12-04",
-  "note": "最近 3 天找到 9 封 LinkedIn 相关邮件，其中 9 封含职位，共 43 个职位链接"
+  "note": "最近 3 天找到 8 封 LinkedIn 相关邮件，其中 8 封含职位，共 40 个职位链接"
  },
  "Leeds 官网 RSS": {
   "fails": 0,
@@ -98,11 +98,11 @@
   "note": ""
  },
  "Cambridge 生物科学学院 RSS": {
-  "fails": 3,
+  "fails": 4,
   "last_count": 5,
   "last_error": "503 Server Error: Service Unavailable for url: https://www.jobs.cam.ac.uk:443/job/?unit=u00199&format=rss",
   "note": "",
-  "warned_on": "2026-12-27"
+  "warned_on": "2026-12-28"
  },
  "UCL 官网": {
   "fails": 0,
@@ -123,11 +123,11 @@
   "note": ""
  },
  "Exeter 官网": {
-  "fails": 6,
+  "fails": 7,
   "last_count": 12,
   "last_error": "Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://jobs.exeter.ac.uk/\", waiting until \"domcontentloaded\"\n",
   "note": "",
-  "warned_on": "2026-12-27"
+  "warned_on": "2026-12-28"
  },
  "Cardiff 官网": {
   "fails": 0,
@@ -186,7 +186,7 @@
  },
  "Birmingham 官网（Oracle 招聘系统）": {
   "fails": 0,
-  "last_count": 70,
+  "last_count": 72,
   "last_error": "",
   "note": ""
  },
@@ -234,11 +234,11 @@
   "note": ""
  },
  "Cambridge 各学院及附属机构招聘页": {
-  "fails": 3,
+  "fails": 4,
   "last_count": 100,
   "last_error": "503 Server Error: Service Unavailable for url: https://www.jobs.cam.ac.uk/college/",
   "note": "",
-  "warned_on": "2026-12-27"
+  "warned_on": "2026-12-28"
  },
  "Imperial College London 官网（自动发现）": {
   "fails": 0,
@@ -338,11 +338,11 @@
   "note": ""
  },
  "Aberystwyth 官网（职位列表）": {
-  "fails": 8,
+  "fails": 9,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
-  "warned_on": "2026-12-27"
+  "warned_on": "2026-12-28"
  },
  "KCL 官网（全部职位，浏览器翻页）": {
   "fails": 0,
@@ -351,11 +351,11 @@
   "note": ""
  },
  "Reading 官网（iTrent）": {
-  "fails": 14,
+  "fails": 15,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
-  "warned_on": "2026-12-27"
+  "warned_on": "2026-12-28"
  },
  "Bangor 官网": {
   "fails": 0,
