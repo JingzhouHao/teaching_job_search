@@ -62,20 +62,20 @@
  },
  "LinkedIn 职位提醒邮件": {
   "fails": 0,
-  "last_count": 40,
+  "last_count": 32,
   "last_error": "",
   "warned_on": "2026-12-04",
-  "note": "最近 3 天找到 8 封 LinkedIn 相关邮件，其中 8 封含职位，共 40 个职位链接"
+  "note": "最近 3 天找到 7 封 LinkedIn 相关邮件，其中 7 封含职位，共 32 个职位链接"
  },
  "Leeds 官网 RSS": {
   "fails": 0,
-  "last_count": 51,
+  "last_count": 50,
   "last_error": "",
   "note": ""
  },
  "Southampton 官网 RSS": {
   "fails": 0,
-  "last_count": 48,
+  "last_count": 46,
   "last_error": "",
   "note": ""
  },
@@ -87,7 +87,7 @@
  },
  "Royal Holloway 官网 RSS": {
   "fails": 0,
-  "last_count": 19,
+  "last_count": 18,
   "last_error": "",
   "note": ""
  },
@@ -98,11 +98,11 @@
   "note": ""
  },
  "Cambridge 生物科学学院 RSS": {
-  "fails": 4,
+  "fails": 5,
   "last_count": 5,
   "last_error": "503 Server Error: Service Unavailable for url: https://www.jobs.cam.ac.uk:443/job/?unit=u00199&format=rss",
   "note": "",
-  "warned_on": "2026-12-28"
+  "warned_on": "2026-12-29"
  },
  "UCL 官网": {
   "fails": 0,
@@ -123,11 +123,11 @@
   "note": ""
  },
  "Exeter 官网": {
-  "fails": 7,
+  "fails": 8,
   "last_count": 12,
   "last_error": "Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://jobs.exeter.ac.uk/\", waiting until \"domcontentloaded\"\n",
   "note": "",
-  "warned_on": "2026-12-28"
+  "warned_on": "2026-12-29"
  },
  "Cardiff 官网": {
   "fails": 0,
@@ -234,11 +234,11 @@
   "note": ""
  },
  "Cambridge 各学院及附属机构招聘页": {
-  "fails": 4,
+  "fails": 5,
   "last_count": 100,
   "last_error": "503 Server Error: Service Unavailable for url: https://www.jobs.cam.ac.uk/college/",
   "note": "",
-  "warned_on": "2026-12-28"
+  "warned_on": "2026-12-29"
  },
  "Imperial College London 官网（自动发现）": {
   "fails": 0,
@@ -285,7 +285,7 @@
  },
  "Birkbeck, University of London 官网（自动发现）": {
   "fails": 0,
-  "last_count": 6,
+  "last_count": 5,
   "last_error": "",
   "note": ""
  },
@@ -338,24 +338,24 @@
   "note": ""
  },
  "Aberystwyth 官网（职位列表）": {
-  "fails": 9,
+  "fails": 10,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
-  "warned_on": "2026-12-28"
+  "warned_on": "2026-12-29"
  },
  "KCL 官网（全部职位，浏览器翻页）": {
   "fails": 0,
-  "last_count": 116,
+  "last_count": 115,
   "last_error": "",
   "note": ""
  },
  "Reading 官网（iTrent）": {
-  "fails": 15,
+  "fails": 16,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
-  "warned_on": "2026-12-28"
+  "warned_on": "2026-12-29"
  },
  "Bangor 官网": {
   "fails": 0,
@@ -378,7 +378,7 @@
  },
  "LinkedIn 网页搜索": {
   "fails": 0,
-  "last_count": 64,
+  "last_count": 58,
   "last_error": "",
   "note": ""
  }
