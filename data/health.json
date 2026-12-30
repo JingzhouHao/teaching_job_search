@@ -62,10 +62,10 @@
  },
  "LinkedIn 职位提醒邮件": {
   "fails": 0,
-  "last_count": 32,
+  "last_count": 33,
   "last_error": "",
   "warned_on": "2026-12-04",
-  "note": "最近 3 天找到 7 封 LinkedIn 相关邮件，其中 7 封含职位，共 32 个职位链接"
+  "note": "最近 3 天找到 6 封 LinkedIn 相关邮件，其中 6 封含职位，共 33 个职位链接"
  },
  "Leeds 官网 RSS": {
   "fails": 0,
@@ -93,14 +93,14 @@
  },
  "Cambridge 官网": {
   "fails": 0,
-  "last_count": 225,
+  "last_count": 223,
   "last_error": "",
   "note": ""
  },
  "Cambridge 生物科学学院 RSS": {
-  "fails": 5,
+  "fails": 0,
   "last_count": 5,
-  "last_error": "503 Server Error: Service Unavailable for url: https://www.jobs.cam.ac.uk:443/job/?unit=u00199&format=rss",
+  "last_error": "",
   "note": "",
   "warned_on": "2026-12-29"
  },
@@ -123,11 +123,11 @@
   "note": ""
  },
  "Exeter 官网": {
-  "fails": 8,
+  "fails": 9,
   "last_count": 12,
   "last_error": "Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://jobs.exeter.ac.uk/\", waiting until \"domcontentloaded\"\n",
   "note": "",
-  "warned_on": "2026-12-29"
+  "warned_on": "2026-12-30"
  },
  "Cardiff 官网": {
   "fails": 0,
@@ -234,9 +234,9 @@
   "note": ""
  },
  "Cambridge 各学院及附属机构招聘页": {
-  "fails": 5,
+  "fails": 0,
   "last_count": 100,
-  "last_error": "503 Server Error: Service Unavailable for url: https://www.jobs.cam.ac.uk/college/",
+  "last_error": "",
   "note": "",
   "warned_on": "2026-12-29"
  },
@@ -338,11 +338,11 @@
   "note": ""
  },
  "Aberystwyth 官网（职位列表）": {
-  "fails": 10,
+  "fails": 11,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
-  "warned_on": "2026-12-29"
+  "warned_on": "2026-12-30"
  },
  "KCL 官网（全部职位，浏览器翻页）": {
   "fails": 0,
@@ -351,11 +351,11 @@
   "note": ""
  },
  "Reading 官网（iTrent）": {
-  "fails": 16,
+  "fails": 17,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
-  "warned_on": "2026-12-29"
+  "warned_on": "2026-12-30"
  },
  "Bangor 官网": {
   "fails": 0,
@@ -377,9 +377,9 @@
   "warned_on": "2026-12-14"
  },
  "LinkedIn 网页搜索": {
-  "fails": 0,
+  "fails": 1,
   "last_count": 58,
-  "last_error": "",
+  "last_error": "429 Client Error: Too Many Requests for url: https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=teaching%20fellow%20molecular%20biology&location=United%20Kingdom&f_TPR=r60",
   "note": ""
  }
 }
