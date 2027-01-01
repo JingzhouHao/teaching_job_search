@@ -62,10 +62,10 @@
  },
  "LinkedIn 职位提醒邮件": {
   "fails": 0,
-  "last_count": 38,
+  "last_count": 44,
   "last_error": "",
   "warned_on": "2026-12-04",
-  "note": "最近 3 天找到 7 封 LinkedIn 相关邮件，其中 7 封含职位，共 38 个职位链接"
+  "note": "最近 3 天找到 8 封 LinkedIn 相关邮件，其中 8 封含职位，共 44 个职位链接"
  },
  "Leeds 官网 RSS": {
   "fails": 0,
@@ -75,7 +75,7 @@
  },
  "Southampton 官网 RSS": {
   "fails": 0,
-  "last_count": 44,
+  "last_count": 41,
   "last_error": "",
   "note": ""
  },
@@ -87,13 +87,13 @@
  },
  "Royal Holloway 官网 RSS": {
   "fails": 0,
-  "last_count": 18,
+  "last_count": 17,
   "last_error": "",
   "note": ""
  },
  "Cambridge 官网": {
   "fails": 0,
-  "last_count": 219,
+  "last_count": 213,
   "last_error": "",
   "note": ""
  },
@@ -123,11 +123,11 @@
   "note": ""
  },
  "Exeter 官网": {
-  "fails": 10,
+  "fails": 11,
   "last_count": 12,
   "last_error": "Page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://jobs.exeter.ac.uk/\", waiting until \"domcontentloaded\"\n",
   "note": "",
-  "warned_on": "2026-12-31"
+  "warned_on": "2027-01-01"
  },
  "Cardiff 官网": {
   "fails": 0,
@@ -222,7 +222,7 @@
  },
  "Nottingham 官网 RSS": {
   "fails": 0,
-  "last_count": 127,
+  "last_count": 123,
   "last_error": "",
   "note": "",
   "warned_on": "2026-12-10"
@@ -235,7 +235,7 @@
  },
  "Cambridge 各学院及附属机构招聘页": {
   "fails": 0,
-  "last_count": 100,
+  "last_count": 96,
   "last_error": "",
   "note": "",
   "warned_on": "2026-12-29"
@@ -261,13 +261,13 @@
  },
  "Warwick 官网（搜索 teach）": {
   "fails": 0,
-  "last_count": 42,
+  "last_count": 40,
   "last_error": "",
   "note": ""
  },
  "Warwick 官网（搜索 assistant professor）": {
   "fails": 0,
-  "last_count": 50,
+  "last_count": 48,
   "last_error": "",
   "note": ""
  },
@@ -297,7 +297,7 @@
  },
  "Lancaster University 官网（自动发现）": {
   "fails": 0,
-  "last_count": 23,
+  "last_count": 22,
   "last_error": "",
   "note": ""
  },
@@ -338,24 +338,24 @@
   "note": ""
  },
  "Aberystwyth 官网（职位列表）": {
-  "fails": 12,
+  "fails": 13,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
-  "warned_on": "2026-12-31"
+  "warned_on": "2027-01-01"
  },
  "KCL 官网（全部职位，浏览器翻页）": {
   "fails": 0,
-  "last_count": 115,
+  "last_count": 114,
   "last_error": "",
   "note": ""
  },
  "Reading 官网（iTrent）": {
-  "fails": 18,
+  "fails": 19,
   "last_count": 0,
   "last_error": "没有抓到任何职位链接（可能只抓到网站导航，需要换网址）",
   "note": "",
-  "warned_on": "2026-12-31"
+  "warned_on": "2027-01-01"
  },
  "Bangor 官网": {
   "fails": 0,
@@ -377,10 +377,10 @@
   "warned_on": "2026-12-14"
  },
  "LinkedIn 网页搜索": {
-  "fails": 2,
+  "fails": 3,
   "last_count": 58,
-  "last_error": "429 Client Error: Too Many Requests for url: https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=teaching%20associate%20biology&location=United%20Kingdom&f_TPR=r604800&star",
+  "last_error": "429 Client Error: Too Many Requests for url: https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=teaching%20fellow%20molecular%20biology&location=United%20Kingdom&f_TPR=r60",
   "note": "",
-  "warned_on": "2026-12-31"
+  "warned_on": "2027-01-01"
  }
 }

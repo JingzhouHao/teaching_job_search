@@ -1,4 +1,4 @@
-**2026-12-31 03:52 UTC 例行检查**：39 所需查官网的目标大学中，**35** 所官网抓取正常；jobs.ac.uk 正常；LinkedIn 网页搜索：⚠️ 失败（429 Client Error: Too Many Requests for url: https://www.lin）；LinkedIn 邮件：最近 3 天找到 7 封 LinkedIn 相关邮件，其中 7 封含职位，共 38 个职位链接。
+**2027-01-01 04:00 UTC 例行检查**：39 所需查官网的目标大学中，**35** 所官网抓取正常；jobs.ac.uk 正常；LinkedIn 网页搜索：⚠️ 失败（429 Client Error: Too Many Requests for url: https://www.lin）；LinkedIn 邮件：最近 3 天找到 8 封 LinkedIn 相关邮件，其中 8 封含职位，共 44 个职位链接。
 
 ## 🆕 新出现的职位（0）
 这次没有新的符合条件的职位。
@@ -19,6 +19,6 @@ Call log:
 
 - Aberystwyth 官网（职位列表）：没有抓到任何职位链接（可能只抓到网站导航，需要换网址）
 - Reading 官网（iTrent）：没有抓到任何职位链接（可能只抓到网站导航，需要换网址）
-- LinkedIn 网页搜索：429 Client Error: Too Many Requests for url: https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=teaching%20associate%20biology&location=United%20Kingdom&f_TPR=r604800&star
+- LinkedIn 网页搜索：429 Client Error: Too Many Requests for url: https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords=teaching%20fellow%20molecular%20biology&location=United%20Kingdom&f_TPR=r60
 
 cc @JingzhouHao
